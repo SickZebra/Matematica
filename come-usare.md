@@ -1,0 +1,50 @@
+# 📱 Come usare il workspace
+
+## Installarlo come app su iPhone / iPad
+
+1. Apri il sito in **Safari**.
+2. Tocca **Condividi** (il quadrato con la freccia) → **Aggiungi alla schermata Home**.
+3. Si apre a schermo intero come un'app. Dopo la prima visita funziona anche **senza connessione**.
+
+Il tema chiaro o scuro segue automaticamente le impostazioni del telefono.
+
+## Chiedere modifiche a Claude dal telefono
+
+Il sito è un repository GitHub, quindi Claude può modificarlo anche quando non hai il PC:
+
+1. Apri l'app **Claude** → sezione **Code**.
+2. Avvia una sessione sul repository `SickZebra/Matematica`.
+3. Scrivi cosa ti serve. Alcuni esempi:
+   - *"Spiegami il teorema di Lagrange a mattoncini e aggiungilo a basi-teoria di Algebra I"*
+   - *"Ecco la foto dell'appello di giugno di Analisi II: svolgilo e aggiungilo a esami-svolti"*
+   - *"Creami 5 esercizi simili sulle serie di potenze"*
+   - *"Segna come fatti i primi 3 argomenti di Geometria I"*
+   - *"L'appello di Fisica I è il 3 febbraio"*
+4. Claude salva le modifiche su GitHub e dopo circa un minuto il sito si aggiorna da solo.
+
+Le regole di stile (formule LaTeX, riquadri, soluzioni a scomparsa) sono scritte nel file `CLAUDE.md`, quindi ogni sessione le segue in automatico.
+
+## Riquadri disponibili
+
+> [!DEF]
+> Per le definizioni: `> [!DEF]`
+
+> [!THM]
+> Per i teoremi: `> [!THM]`
+
+> [!PREREQ]
+> Per i mattoncini da sapere prima: `> [!PREREQ]`
+
+> [!TIP]
+> Per strategie e intuizioni: `> [!TIP]`
+
+> [!WARNING]
+> Per errori comuni e trappole d'esame: `> [!WARNING]`
+
+> [!NOTE]
+> Per note generiche: `> [!NOTE]`
+
+## Le spunte del programma
+
+- Le caselle che spunti dal sito restano salvate **sul dispositivo** che stai usando.
+- Per renderle valide ovunque (iPhone, iPad, PC), chiedi a Claude di segnarle nel file: `- [x]`.

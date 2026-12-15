@@ -1,0 +1,111 @@
+/* Stile del workspace – ottimizzato per iPhone / iPad, chiaro e scuro */
+:root {
+  --accent: #1f3a68;
+  --accent-soft: #e8eef8;
+  --ok: #2e8b57;
+  --soon: #b7791f;
+  --urgent: #c53030;
+  --card-bg: #ffffff;
+  --card-border: #e2e6ee;
+  --muted: #6b7280;
+  --theme-color: #1f3a68;
+  --base-font-size: 17px;
+  --content-max-width: 52em;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #8fb3ff;
+    --accent-soft: #1d2533;
+    --ok: #5cc28b;
+    --soon: #e0b050;
+    --urgent: #ff7b7b;
+    --card-bg: #1b1e25;
+    --card-border: #2c313c;
+    --muted: #9aa3b2;
+    --theme-color: #8fb3ff;
+  }
+}
+
+body { -webkit-text-size-adjust: 100%; }
+.markdown-section { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+.sidebar { padding-top: env(safe-area-inset-top); }
+
+/* Formule: mai fuori schermo su iPhone, scorrono in orizzontale se troppo lunghe */
+.math-block { display: block; overflow-x: auto; overflow-y: hidden; padding: .25em 0; -webkit-overflow-scrolling: touch; }
+.markdown-section .katex { font-size: 1.08em; }
+.markdown-section .katex-display { margin: .6em 0; }
+
+/* Riquadri aggiuntivi: Definizione / Teorema / Prerequisiti */
+.alert.callout.def    { border-left-color: #6f42c1 !important; }
+.alert.callout.def .title { color: #6f42c1; }
+.alert.callout.thm    { border-left-color: #1f3a68 !important; background: var(--accent-soft); }
+.alert.callout.thm .title { color: var(--accent); }
+.alert.callout.prereq { border-left-color: #0d9488 !important; }
+.alert.callout.prereq .title { color: #0d9488; }
+.alert.callout { border-color: var(--card-border); }
+@media (prefers-color-scheme: dark) {
+  .alert.callout.def .title { color: #b69cff; }
+  .alert.callout.def { border-left-color: #b69cff !important; }
+  .alert.callout.prereq .title { color: #4fd1c5; }
+  .alert.callout.prereq { border-left-color: #4fd1c5 !important; }
+}
+.alert .icon { display: none; }
+
+/* Soluzioni a scomparsa */
+.markdown-section details {
+  border: 1px solid var(--card-border); border-radius: 10px;
+  padding: .2em 1em; margin: 1em 0; background: var(--card-bg);
+}
+.markdown-section details[open] { padding-bottom: .8em; }
+.markdown-section summary {
+  cursor: pointer; font-weight: 600; color: var(--accent);
+  padding: .7em 0; min-height: 44px; list-style-position: inside;
+}
+
+/* Checklist del programma */
+.markdown-section li.task { list-style: none; margin-left: -1.2em; }
+.markdown-section li.task input { width: 1.2em; height: 1.2em; margin-right: .5em; vertical-align: -0.15em; accent-color: var(--ok); }
+.markdown-section li.task.done > p, .markdown-section li.task.done { color: var(--muted); }
+#page-progress { margin: .5em 0 1.5em; }
+
+/* Barre di avanzamento */
+.bar { height: 8px; border-radius: 99px; background: var(--card-border); overflow: hidden; margin: .5em 0 .3em; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--ok); border-radius: 99px; transition: width .6s ease; }
+
+/* Dashboard */
+#resume { padding: .9em 1em; border-radius: 12px; background: var(--accent-soft); margin: 1em 0; }
+.dash-summary { display: flex; flex-wrap: wrap; gap: .4em 1.4em; margin: .5em 0 1em; color: var(--muted); }
+.dash-summary b { color: var(--accent); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-bottom: 2em; }
+.markdown-section a.card {
+  display: block; padding: 14px 16px; border-radius: 14px; text-decoration: none !important;
+  background: var(--card-bg); border: 1px solid var(--card-border); color: inherit;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.markdown-section a.card:active { transform: scale(.98); }
+@media (hover: hover) { .markdown-section a.card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); transform: translateY(-1px); } }
+.card-top, .card-bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.card-name { font-weight: 600; color: var(--accent); }
+.cfu { font-size: .8em; color: var(--muted); white-space: nowrap; }
+.card-bottom small { color: var(--muted); }
+.date.soon { color: var(--soon); font-weight: 600; }
+.date.urgent { color: var(--urgent); font-weight: 700; }
+
+/* Tabelle scorrevoli su telefono */
+.markdown-section table { display: block; overflow-x: auto; }
+
+/* Sidebar più comoda al tocco */
+.sidebar-nav li a { padding-top: 6px; padding-bottom: 6px; }
+@media (max-width: 768px) {
+  :root { --base-font-size: 16px; }
+  .markdown-section { padding-top: 64px !important; }
+  .markdown-section h1, .markdown-section h2, .markdown-section h3 { scroll-margin-top: 64px; }
+  .markdown-section h1 { font-size: 1.7em; }
+}
+/* I riquadri senza etichetta mettono in evidenza il testo in grassetto iniziale */
+.alert.callout.tip strong:first-child { color: #28a745; }
+.alert.callout.warning strong:first-child { color: #d48806; }
+@media (prefers-color-scheme: dark) {
+  .alert.callout.tip strong:first-child { color: #5cc28b; }
+  .alert.callout.warning strong:first-child { color: #f0b450; }
+}

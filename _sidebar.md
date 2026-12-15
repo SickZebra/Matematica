@@ -1,0 +1,85 @@
+- [🏠 Home](/)
+- [📅 Piano esami e prerequisiti](piano-esami.md)
+- [📱 Come usare il workspace](come-usare.md)
+- [🗂️ Registro errori](registro-errori.md)
+
+- **Esami da preparare**
+
+  - Algebra I
+    - [📋 Programma](/algebra-1/)
+    - [🧱 Basi di teoria](/algebra-1/basi-teoria.md)
+    - [✅ Esami svolti](/algebra-1/esami-svolti.md)
+    - [🏋️ Esercizi simili](/algebra-1/esami-simili.md)
+    - [📄 Formulario](/algebra-1/formulario.md)
+  - Analisi II
+    - [📋 Programma](/analisi-2/)
+    - [🧱 Basi di teoria](/analisi-2/basi-teoria.md)
+    - [✅ Esami svolti](/analisi-2/esami-svolti.md)
+    - [🏋️ Esercizi simili](/analisi-2/esami-simili.md)
+    - [📄 Formulario](/analisi-2/formulario.md)
+  - Analisi reale
+    - [📋 Programma](/analisi-reale/)
+    - [🧱 Basi di teoria](/analisi-reale/basi-teoria.md)
+    - [✅ Esami svolti](/analisi-reale/esami-svolti.md)
+    - [🏋️ Esercizi simili](/analisi-reale/esami-simili.md)
+    - [📄 Formulario](/analisi-reale/formulario.md)
+  - Equazioni differenziali
+    - [📋 Programma](/equazioni-differenziali/)
+    - [🧱 Basi di teoria](/equazioni-differenziali/basi-teoria.md)
+    - [✅ Esami svolti](/equazioni-differenziali/esami-svolti.md)
+    - [🏋️ Esercizi simili](/equazioni-differenziali/esami-simili.md)
+    - [📄 Formulario](/equazioni-differenziali/formulario.md)
+  - Fisica generale I
+    - [📋 Programma](/fisica-1/)
+    - [🧱 Basi di teoria](/fisica-1/basi-teoria.md)
+    - [✅ Esami svolti](/fisica-1/esami-svolti.md)
+    - [🏋️ Esercizi simili](/fisica-1/esami-simili.md)
+    - [📄 Formulario](/fisica-1/formulario.md)
+  - Fisica generale II
+    - [📋 Programma](/fisica-2/)
+    - [🧱 Basi di teoria](/fisica-2/basi-teoria.md)
+    - [✅ Esami svolti](/fisica-2/esami-svolti.md)
+    - [🏋️ Esercizi simili](/fisica-2/esami-simili.md)
+    - [📄 Formulario](/fisica-2/formulario.md)
+  - Fisica matematica
+    - [📋 Programma](/fisica-matematica/)
+    - [🧱 Basi di teoria](/fisica-matematica/basi-teoria.md)
+    - [✅ Esami svolti](/fisica-matematica/esami-svolti.md)
+    - [🏋️ Esercizi simili](/fisica-matematica/esami-simili.md)
+    - [📄 Formulario](/fisica-matematica/formulario.md)
+  - Geometria I
+    - [📋 Programma](/geometria-1/)
+    - [🧱 Basi di teoria](/geometria-1/basi-teoria.md)
+    - [✅ Esami svolti](/geometria-1/esami-svolti.md)
+    - [🏋️ Esercizi simili](/geometria-1/esami-simili.md)
+    - [📄 Formulario](/geometria-1/formulario.md)
+  - Geometria II
+    - [📋 Programma](/geometria-2/)
+    - [🧱 Basi di teoria](/geometria-2/basi-teoria.md)
+    - [✅ Esami svolti](/geometria-2/esami-svolti.md)
+    - [🏋️ Esercizi simili](/geometria-2/esami-simili.md)
+    - [📄 Formulario](/geometria-2/formulario.md)
+  - Logica matematica
+    - [📋 Programma](/logica-matematica/)
+    - [🧱 Basi di teoria](/logica-matematica/basi-teoria.md)
+    - [✅ Esami svolti](/logica-matematica/esami-svolti.md)
+    - [🏋️ Esercizi simili](/logica-matematica/esami-simili.md)
+    - [📄 Formulario](/logica-matematica/formulario.md)
+  - Matlab
+    - [📋 Programma](/matlab/)
+    - [🧱 Basi di teoria](/matlab/basi-teoria.md)
+    - [✅ Esami svolti](/matlab/esami-svolti.md)
+    - [🏋️ Esercizi simili](/matlab/esami-simili.md)
+    - [📄 Formulario](/matlab/formulario.md)
+  - Probabilità II
+    - [📋 Programma](/probabilita-2/)
+    - [🧱 Basi di teoria](/probabilita-2/basi-teoria.md)
+    - [✅ Esami svolti](/probabilita-2/esami-svolti.md)
+    - [🏋️ Esercizi simili](/probabilita-2/esami-simili.md)
+    - [📄 Formulario](/probabilita-2/formulario.md)
+  - Storia della matematica
+    - [📋 Programma](/storia-della-matematica/)
+    - [🧱 Basi di teoria](/storia-della-matematica/basi-teoria.md)
+    - [✅ Esami svolti](/storia-della-matematica/esami-svolti.md)
+    - [🏋️ Esercizi simili](/storia-della-matematica/esami-simili.md)
+    - [📄 Formulario](/storia-della-matematica/formulario.md)
