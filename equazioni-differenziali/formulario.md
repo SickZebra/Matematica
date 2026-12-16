@@ -101,3 +101,32 @@ $$
 u(x,t)=\sum_{n\ge1}b_n\,e^{-n^2t}\sin nx,
 $$
 con $b_n=\frac2\pi\int_0^\pi g(x)\sin nx\dd x$.
+
+## Complementi (dagli appunti del corso)
+
+- **Riccati** $u' = au^2 + bu + c$ con $\bar u$ nota: $u = \bar u + w$, poi $z = 1/w$ dà $z' = -(2a\bar u + b)z - a$
+- **Forma esatta** $M\dd x + N\dd y$: su un rettangolo $\iff M_y = N_x$; soluzioni $F(x,y) = c$
+- **Fattore integrante** $\mu(x)$ se $\frac{M_y - N_x}{N}$ dipende solo da $x$: $\frac{\mu'}{\mu} = \frac{M_y - N_x}{N}$
+- **Autonome scalari:** gli equilibri non si attraversano; limite finito $q$ $\Rightarrow f(q) = 0$; $f$ pari e $x(0) = 0$ $\Rightarrow$ $x$ dispari
+- **Riduzione d'ordine:** $x_2 = x_1\int\frac{e^{-\int p}}{x_1^2}$
+- **Eulero** $at^2x'' + btx' + cx = 0$: $x = t^m$ con $am(m-1) + bm + c = 0$
+- **Somiglianza:** $x_p = t^rQ(t)e^{\lambda t}$, $r$ = molteplicità di $\lambda$ come radice caratteristica
+- **Sturm:** separazione (tra due zeri consecutivi di $x_1$ c'è esattamente uno zero di $x_2$); $p\le0$ $\Rightarrow$ al più uno zero; $p\to a > 0$ $\Rightarrow$ oscillatoria
+- **Lineari** $X' = AX$: $\operatorname{Re}\lambda < 0$ per ogni $\lambda$ $\iff$ tutte $\to0$; limitate $\iff$ $\operatorname{Re}\lambda\le0$ e regolari quelli con $\operatorname{Re}\lambda = 0$
+
+**Laplace**
+
+| Regola | Formula |
+|---|---|
+| derivata | $\mathcal L\{f'\} = sF - f(0)$ |
+| derivata seconda | $\mathcal L\{f''\} = s^2F - sf(0) - f'(0)$ |
+| traslazione in $s$ | $\mathcal L\{e^{\alpha t}f\} = F(s - \alpha)$ |
+| ritardo | $\mathcal L\{H(t-a)f(t-a)\} = e^{-as}F$ |
+| per $t^n$ | $\mathcal L\{t^nf\} = (-1)^nF^{(n)}$ |
+| convoluzione | $\mathcal L\{f*g\} = FG$ |
+| periodica | $F = \frac{\int_0^pfe^{-st}}{1 - e^{-ps}}$ |
+
+$\mathcal L\{t^n\} = \frac{n!}{s^{n+1}}$, $\ \mathcal L\{e^{\alpha t}\} = \frac{1}{s - \alpha}$, $\ \mathcal L\{\sin\omega t\} = \frac{\omega}{s^2 + \omega^2}$, $\ \mathcal L\{\cos\omega t\} = \frac{s}{s^2 + \omega^2}$, $\ \mathcal L\{\delta(t - c)\} = e^{-cs}$.
+
+**Lotka–Volterra** $x' = hx - axy$, $y' = -ky + bxy$: integrale primo $bx - k\ln x + ay - h\ln y$; medie su un periodo $\bar x = \frac kb$, $\bar y = \frac ha$.
+
