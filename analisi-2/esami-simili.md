@@ -15,7 +15,9 @@ Esercizi di allenamento ordinati come i capitoli delle dispense di Garroni e Mal
 - Capitolo 7 · Integrali doppi e teoremi nel piano: esercizi 13–14
 - Capitolo 8 · Analisi complessa e residui: esercizi 15–17
 - Capitolo 9 · Superfici, integrali tripli, Stokes e divergenza: esercizi 18–21
-- Complementi (fuori dalle dispense): esercizi 22–24
+- 🎯 Simulazione della prima prova in itinere: esercizi 22–25
+- 📝 Dai fogli di esercizi del corso: esercizi 26–34
+- Complementi (fuori dalle dispense): esercizi 35–37
 
 ---
 
@@ -831,9 +833,425 @@ Quindi $\Phi = \dfrac{3}{R}\cdot\dfrac{4\pi R^6}{5} = \dfrac{12\pi R^5}{5}$. ✓
 
 ---
 
+## 🎯 Simulazione della prima prova in itinere
+
+Quattro esercizi con la **stessa struttura** della [prova del 26/11/2026](/analisi-2/esami-svolti.md), ma con numeri nuovi. Tempo consigliato: 2 ore, senza aprire gli svolgimenti. Poi correggi con le soluzioni e segna gli errori nel [registro errori](/registro-errori.md).
+
+### Esercizio 22 ⭐
+
+Si consideri la curva $\varphi(t) = \big(t^2,\ \tfrac23 t^3\big)$, $t \in [0, \sqrt3]$.
+1. Calcolare la lunghezza della curva.
+2. Scrivere l'equazione cartesiana della retta tangente al sostegno in $\varphi(\sqrt3)$.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Lunghezza](/analisi-2/basi-teoria.md#_3-lunghezza-di-una-curva-e-ascissa-curvilinea), [curve regolari](/analisi-2/basi-teoria.md#_2-curve-regolari-e-versore-tangente).
+
+**Passo 1 – Velocità.** $\varphi'(t) = (2t,\ 2t^2)$ e $\norm{\varphi'(t)} = \sqrt{4t^2 + 4t^4} = 2t\sqrt{1 + t^2}$ per $t \ge 0$.
+
+**Passo 2 – Lunghezza.**
+$$
+\begin{aligned}
+L &= \int_0^{\sqrt3}2t\,(1 + t^2)^{1/2}\dd t \\
+&= \Big[\tfrac23(1 + t^2)^{3/2}\Big]_0^{\sqrt3} \\
+&= \tfrac23(8 - 1) = \tfrac{14}{3}.
+\end{aligned}
+$$
+
+**Passo 3 – Tangente.** $\varphi(\sqrt3) = (3,\ 2\sqrt3)$ e $\varphi'(\sqrt3) = (2\sqrt3,\ 6) = 2\sqrt3\,(1, \sqrt3) \ne 0$. La retta per $(3, 2\sqrt3)$ con direzione $(1,\sqrt3)$ ha pendenza $\sqrt3$:
+$$y - 2\sqrt3 = \sqrt3(x - 3) \iff y = \sqrt3\,x - \sqrt3 .$$
+
+**Controllo.** La corda da $(0,0)$ a $(3, 2\sqrt3)$ è lunga $\sqrt{9 + 12} = \sqrt{21} \approx 4{,}58 < \tfrac{14}{3} \approx 4{,}67$. ✓
+
+</details>
+
+### Esercizio 23 ⭐⭐
+
+Sia
+$$
+f(x,y) = \begin{cases} \dfrac{3x^2y}{2x^2 + y^2} + \sin(xy) & (x,y) \ne (0,0), \\ 0 & (x,y) = (0,0). \end{cases}
+$$
+1. Calcolare la derivata direzionale di $f$ in $(0,1)$ lungo $v = \big(\tfrac{1}{\sqrt2}, \tfrac{1}{\sqrt2}\big)$.
+2. Stabilire se $f$ è differenziabile in $(0,0)$.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Differenziabilità](/analisi-2/basi-teoria.md#_7-derivate-parziali-direzionali-e-differenziabilità), [formula del gradiente](/analisi-2/basi-teoria.md#_8-formula-del-gradiente-e-differenziale-totale).
+
+**Passo 1 – Vicino a (0,1)** il denominatore $2x^2 + y^2$ è positivo: $f$ è $C^\infty$ e differenziabile, e $f_v = \langle Df, v\rangle$.
+
+**Passo 2 – Gradiente in (0,1).** Il primo addendo ha derivata in $x$ pari a $\frac{6xy(2x^2 + y^2) - 3x^2y\cdot4x}{(2x^2+y^2)^2}$, nulla per $x = 0$; in $y$, per $x = 0$, il primo addendo è identicamente $0$. Per $\sin(xy)$: derivate $y\cos(xy)$ e $x\cos(xy)$. In $(0,1)$:
+$$Df(0,1) = (0 + 1,\ 0 + 0) = (1, 0), \qquad f_v(0,1) = \frac{1}{\sqrt2}.$$
+
+**Passo 3 – Nell'origine.** $f(h,0) = 0$ e $f(0,k) = 0$, quindi $Df(0,0) = (0,0)$. Lungo $y = x$, $x > 0$:
+$$
+\begin{aligned}
+\frac{f(x,x)}{\sqrt2\,x}
+&= \frac{1}{\sqrt2\,x}\Big(\frac{3x^3}{3x^2} + \sin(x^2)\Big) \\
+&= \frac{1}{\sqrt2} + \frac{1}{\sqrt2}\cdot\frac{\sin(x^2)}{x} \to \frac{1}{\sqrt2} \ne 0 .
+\end{aligned}
+$$
+$f$ non è differenziabile in $(0,0)$.
+
+**Controllo.** La derivata direzionale nell'origine lungo $\tfrac{1}{\sqrt2}(1,1)$ vale $\tfrac{1}{\sqrt2} \ne \langle Df(0,0), v\rangle = 0$: la formula del gradiente fallisce, quindi non può essere differenziabile. ✓
+
+</details>
+
+### Esercizio 24 ⭐⭐
+
+Sia $f(x,y) = \dfrac{e^{x^2 - xy + y^2}}{e^{2(x + y)}}$.
+1. Determinare e classificare i punti stazionari liberi di $f$.
+2. Determinare massimo e minimo assoluti di $f$ su $D = \{x^2 + y^2 \le 1,\ y \ge 0\}$.
+
+<details>
+<summary>💡 Suggerimento</summary>
+
+Scrivi $f = e^g$. Sull'arco usa $s = x + y$ e $2xy = s^2 - 1$.
+
+</details>
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Massimi e minimi liberi](/analisi-2/basi-teoria.md#_10-massimi-e-minimi-liberi), Weierstrass ([§5](/analisi-2/basi-teoria.md#_5-limiti-e-continuità-in-più-variabili)).
+
+**Passo 1 – Riduzione.** $f = e^g$, $g = x^2 - xy + y^2 - 2x - 2y$. Stessi punti stazionari, stessa natura, stessi punti di estremo.
+
+**Passo 2 – Stazionari.** $g_x = 2x - y - 2 = 0$, $g_y = 2y - x - 2 = 0$. Sottraendo: $3x - 3y = 0$, quindi $y = x$ e $x - 2 = 0$. Unico punto $P_0 = (2,2)$.
+$$D^2 g = \begin{pmatrix} 2 & -1 \\ -1 & 2\end{pmatrix}, \qquad \det = 3 > 0,\quad g_{xx} = 2 > 0 :$$
+**minimo** (assoluto su $\R^2$), $f(2,2) = e^{4 - 4 + 4 - 8} = e^{-4}$.
+
+**Passo 3 – Su D.** Compatto, $f$ continua: max e min esistono. $P_0 \notin D$: si cercano sul bordo.
+
+**Passo 4 – Segmento.** $g(x,0) = x^2 - 2x$, con $h'(x) = 2x - 2 < 0$ su $(-1,1)$: decrescente. $g(-1,0) = 3$, $g(1,0) = -1$.
+
+**Passo 5 – Arco.** $x^2 + y^2 = 1$ dà $g = 1 - xy - 2s$ con $s = x + y \in [-1, \sqrt2]$ e $xy = \tfrac{s^2 - 1}{2}$:
+$$\psi(s) = 1 - \frac{s^2 - 1}{2} - 2s = -\frac{s^2}{2} - 2s + \frac32 .$$
+$\psi'(s) = -s - 2 < 0$ su $[-1,\sqrt2]$: decrescente. $\psi(-1) = 3$ (in $(-1,0)$) e $\psi(\sqrt2) = \tfrac12 - 2\sqrt2$ (in $(\tfrac{\sqrt2}{2}, \tfrac{\sqrt2}{2})$).
+
+**Passo 6 – Confronto.** Candidati: $3$, $-1$, $\tfrac12 - 2\sqrt2 \approx -2{,}33$.
+
+**Risultato:** massimo $e^3$ in $(-1,0)$; minimo $e^{1/2 - 2\sqrt2}$ in $\big(\tfrac{\sqrt2}{2}, \tfrac{\sqrt2}{2}\big)$.
+
+**Controllo.** Campionando $g$ sul bordo di $D$ si ottengono minimo $-2{,}3284$ e massimo $3$. ✓
+
+</details>
+
+### Esercizio 25 ⭐⭐
+
+Si consideri l'equazione $f(x,y) = y^2 - ye^x + 2x = 0$.
+1. Mostrare che esistono esattamente due punti con ascissa $0$ intorno ai quali l'equazione definisce una funzione implicita $y = \varphi(x)$, e calcolare $\varphi'(0)$ in ciascuno.
+2. Detto $y = g(x)$ il ramo per $(0,0)$, calcolare $\displaystyle\lim_{x\to0}\frac{g(x) - 2x}{x^2}$.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Dini](/analisi-2/basi-teoria.md#_14-funzione-implicita-dini), [Taylor](/analisi-2/basi-teoria.md#_9-derivate-seconde-schwarz-e-taylor).
+
+**Passo 1 – Punti.** $f(0,y) = y^2 - y = y(y - 1)$: $P_1 = (0,0)$, $P_2 = (0,1)$.
+
+**Passo 2 – Dini.** $f_y = 2y - e^x$: $f_y(0,0) = -1$, $f_y(0,1) = 1$, entrambi non nulli.
+
+**Passo 3 – Derivate.** $f_x = -ye^x + 2$: $f_x(0,0) = 2$, $f_x(0,1) = 1$. Quindi $\varphi_1'(0) = -\tfrac{2}{-1} = 2$ e $\varphi_2'(0) = -\tfrac{1}{1} = -1$.
+
+**Passo 4 – Derivata seconda.** Da $g^2 - ge^x + 2x = 0$:
+$$
+\begin{aligned}
+&\text{(I)}\quad 2gg' - g'e^x - ge^x + 2 = 0, \\
+&\text{(II)}\quad 2(g')^2 + 2gg'' - g''e^x - 2g'e^x - ge^x = 0 .
+\end{aligned}
+$$
+In $0$, con $g = 0$ e $g' = 2$: $8 - g''(0) - 4 = 0$, quindi $g''(0) = 4$.
+
+**Passo 5 – Limite.** $\dfrac{g(x) - 2x}{x^2} \to \dfrac{g''(0)}{2} = 2$.
+
+**Controllo.** Con $g = 2x + cx^2$: $g^2 = 4x^2 + \dots$, $-ge^x = -2x - (2 + c)x^2 + \dots$, $+2x$. Coefficiente di $x^2$: $4 - 2 - c = 0$, cioè $c = 2$. ✓
+
+</details>
+
+---
+
+## 📝 Dai fogli di esercizi del corso
+
+Una selezione degli esercizi più istruttivi dei fogli 1–8 del corso, risolti per esteso. Accanto al numero trovi il foglio e l'esercizio originale, così puoi riprendere gli altri esercizi dello stesso foglio con lo stesso metodo.
+
+### Esercizio 26 ⭐⭐ (Foglio 1, Es. 7)
+
+Verificare che l'**astroide** $\varphi(t) = (\cos^3 t, \sin^3 t)$, $t \in [0, 2\pi]$, è regolare a tratti e calcolarne la lunghezza. Trovare poi i punti a distanza minima dall'origine.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Curve regolari a tratti](/analisi-2/basi-teoria.md#_2-curve-regolari-e-versore-tangente), [lunghezza](/analisi-2/basi-teoria.md#_3-lunghezza-di-una-curva-e-ascissa-curvilinea).
+
+**Passo 1 – Velocità.** $\varphi'(t) = (-3\cos^2 t\sin t,\ 3\sin^2 t\cos t) = 3\sin t\cos t\,(-\cos t, \sin t)$, quindi
+$$\norm{\varphi'(t)} = 3\abs{\sin t\cos t}.$$
+
+**Passo 2 – Regolarità a tratti.** $\varphi'(t) = 0$ se e solo se $\sin t\cos t = 0$, cioè $t = 0, \tfrac\pi2, \pi, \tfrac{3\pi}{2}, 2\pi$. Sui quattro intervalli aperti tra questi valori la curva è regolare: è il concatenamento di quattro archi regolari. Nei quattro punti $(\pm1, 0)$, $(0, \pm1)$ ci sono **cuspidi**.
+
+**Passo 3 – Lunghezza.** Per simmetria (i quattro archi sono uguali):
+$$
+\begin{aligned}
+L &= 4\int_0^{\pi/2}3\sin t\cos t\dd t \\
+&= 12\Big[\tfrac12\sin^2 t\Big]_0^{\pi/2} = 6 .
+\end{aligned}
+$$
+
+**Passo 4 – Distanza minima.** $\norm{\varphi(t)}^2 = \cos^6 t + \sin^6 t$. Con $\cos^6 + \sin^6 = (\cos^2 + \sin^2)^3 - 3\cos^2\sin^2(\cos^2 + \sin^2) = 1 - \tfrac34\sin^2(2t)$, il minimo è $\tfrac14$ per $\sin^2(2t) = 1$, cioè $t = \tfrac\pi4 + k\tfrac\pi2$. I punti più vicini sono $\big(\pm\tfrac{1}{2\sqrt2}, \pm\tfrac{1}{2\sqrt2}\big)$, a distanza $\tfrac12$.
+
+**Controllo.** L'astroide sta dentro il quadrato $\abs{x} + \abs{y} \le 1$, il cui bordo è lungo $4\sqrt2 \approx 5{,}66$, e fuori dal disco di raggio $\tfrac12$. Una lunghezza di $6$ è plausibile: la curva si "incurva verso l'interno". ✓
+
+</details>
+
+### Esercizio 27 ⭐⭐ (Foglio 3, Es. 3)
+
+Per quali $\alpha > 0$ la funzione $f(x,y) = \abs{xy}^\alpha$ è differenziabile in $(0,0)$?
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Differenziabilità](/analisi-2/basi-teoria.md#_7-derivate-parziali-direzionali-e-differenziabilità).
+
+**Passo 1 – Derivate parziali.** $f$ è nulla sugli assi: $f_x(0,0) = f_y(0,0) = 0$.
+
+**Passo 2 – Il rapporto.** $f$ è differenziabile se e solo se $\dfrac{\abs{xy}^\alpha}{\sqrt{x^2 + y^2}} \to 0$. In polari:
+$$\frac{\abs{xy}^\alpha}{\rho} = \rho^{2\alpha - 1}\abs{\cos\theta\sin\theta}^\alpha \le \rho^{2\alpha - 1}.$$
+
+**Passo 3 – Caso α > 1/2.** $\rho^{2\alpha - 1} \to 0$ uniformemente in $\theta$: differenziabile.
+
+**Passo 4 – Caso α ≤ 1/2.** Lungo $\theta = \tfrac\pi4$ il rapporto vale $\rho^{2\alpha - 1}2^{-\alpha}$, che tende a $2^{-1/2}$ (se $\alpha = \tfrac12$) o a $+\infty$ (se $\alpha < \tfrac12$): non tende a $0$. Non differenziabile.
+
+**Risultato:** differenziabile in $(0,0)$ se e solo se $\alpha > \tfrac12$.
+
+> [!TIP]
+> **Intuizione:** $\abs{xy}^\alpha$ è "omogenea di grado $2\alpha$". Per essere differenziabile con differenziale nullo deve andare a zero più in fretta di $\rho$, cioè grado $> 1$.
+
+</details>
+
+### Esercizio 28 ⭐⭐ (Foglio 3, Es. 11 – Teorema di Eulero)
+
+Sia $\Omega \subseteq \R^n$ un cono aperto ($x \in \Omega \Rightarrow tx \in \Omega$ per $t > 0$) e $f$ differenziabile in $\Omega$. Dimostrare che $f$ è positivamente omogenea di grado $\alpha$ ($f(tx) = t^\alpha f(x)$ per $t > 0$) se e solo se
+$$\langle Df(x), x\rangle = \alpha f(x) \quad \text{per ogni } x \in \Omega .$$
+
+<details>
+<summary>💡 Suggerimento</summary>
+
+Fissato $x$, studia $F(t) = t^{-\alpha}f(tx)$ per $t > 0$.
+
+</details>
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Derivata delle restrizioni](/analisi-2/basi-teoria.md#_8-formula-del-gradiente-e-differenziale-totale).
+
+**Passo 1 – La funzione ausiliaria.** Fissato $x \in \Omega$, $F(t) = t^{-\alpha}f(tx)$ è definita per $t > 0$ (perché $\Omega$ è un cono) e, per la derivata delle restrizioni lungo $t \mapsto tx$,
+$$
+\begin{aligned}
+F'(t) &= -\alpha t^{-\alpha - 1}f(tx) + t^{-\alpha}\langle Df(tx), x\rangle \\
+&= t^{-\alpha - 1}\big(\langle Df(tx), tx\rangle - \alpha f(tx)\big).
+\end{aligned}
+$$
+
+**Passo 2 – (⇒).** Se $f$ è omogenea, $F(t) = f(x)$ è costante, quindi $F'(1) = 0$: $\langle Df(x), x\rangle = \alpha f(x)$.
+
+**Passo 3 – (⇐).** Se vale l'identità in ogni punto, applicandola nel punto $tx$ la parentesi in $F'(t)$ è nulla: $F' = 0$ su $(0, +\infty)$, quindi $F(t) = F(1) = f(x)$, cioè $f(tx) = t^\alpha f(x)$. $\square$
+
+**Esempio.** $f(x,y) = \dfrac{x^3}{x^2 + y^2}$ è omogenea di grado $1$ e infatti $xf_x + yf_y = f$ (verificalo).
+
+</details>
+
+### Esercizio 29 ⭐⭐ (Foglio 4, Es. 3)
+
+Sia $\varphi \in C^2(\R)$ e $f(x) = \varphi(\norm{x})$ su $\R^n \setminus \{0\}$, $n \ge 2$. Calcolare $\Delta f$ e trovare tutte le $\varphi$ per cui $f$ è armonica.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Laplaciano](/analisi-2/basi-teoria.md#_9-derivate-seconde-schwarz-e-taylor), [regola della catena](/analisi-2/basi-teoria.md#_12-matrice-jacobiana-e-funzioni-composte).
+
+**Passo 1 – Derivate prime.** Con $r = \norm{x}$ si ha $\partial_{x_i}r = \dfrac{x_i}{r}$, quindi $f_{x_i} = \varphi'(r)\dfrac{x_i}{r}$.
+
+**Passo 2 – Derivate seconde.**
+$$
+\begin{aligned}
+f_{x_ix_i} &= \varphi''(r)\frac{x_i^2}{r^2} + \varphi'(r)\,\partial_{x_i}\Big(\frac{x_i}{r}\Big) \\
+&= \varphi''(r)\frac{x_i^2}{r^2} + \varphi'(r)\Big(\frac1r - \frac{x_i^2}{r^3}\Big).
+\end{aligned}
+$$
+
+**Passo 3 – Somma su i.** Con $\sum_i x_i^2 = r^2$:
+$$\Delta f = \varphi''(r) + \frac{n - 1}{r}\,\varphi'(r).$$
+
+**Passo 4 – Armoniche radiali.** $\Delta f = 0$ significa $\varphi'' = -\frac{n-1}{r}\varphi'$. Posto $\psi = \varphi'$: $\frac{\psi'}{\psi} = -\frac{n-1}{r}$, quindi $\psi = c\,r^{1-n}$. Integrando:
+$$
+\varphi(r) = \begin{cases} a + b\ln r & n = 2, \\ a + b\,r^{2-n} & n \ge 3. \end{cases}
+$$
+
+**Controllo.** Per $n = 3$, $\varphi = \frac1r$: $\varphi'' + \frac2r\varphi' = \frac{2}{r^3} - \frac{2}{r^3} = 0$. ✓ È il potenziale newtoniano (o coulombiano).
+
+</details>
+
+### Esercizio 30 ⭐⭐⭐ (Foglio 4, Es. 10)
+
+Determinare gli estremi relativi di $f(x,y) = y^2 - 3x^2y + 2x^4$.
+
+<details>
+<summary>💡 Suggerimento</summary>
+
+Fattorizza $f$ come prodotto di due fattori e studiane il segno.
+
+</details>
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Massimi e minimi liberi](/analisi-2/basi-teoria.md#_10-massimi-e-minimi-liberi).
+
+**Passo 1 – Punti critici.** $f_x = -6xy + 8x^3 = 2x(4x^2 - 3y)$, $f_y = 2y - 3x^2$. Da $f_y = 0$: $y = \tfrac32x^2$; sostituendo, $2x(4x^2 - \tfrac92x^2) = -x^3 = 0$. Unico punto critico: $(0,0)$.
+
+**Passo 2 – La Hessiana non decide.** $D^2 f(0,0) = \begin{pmatrix} 0 & 0 \\ 0 & 2\end{pmatrix}$, con $\det = 0$.
+
+**Passo 3 – Le restrizioni alle rette ingannano.** Lungo $y = mx$: $f = m^2x^2 - 3mx^3 + 2x^4$, con minimo in $0$ per ogni $m \ne 0$; lungo $x = 0$: $f = y^2$; lungo $y = 0$: $f = 2x^4$. **Su ogni retta** l'origine è un minimo!
+
+**Passo 4 – Il segno.** $f = (y - x^2)(y - 2x^2)$. Tra le due parabole, cioè per $x^2 < y < 2x^2$, i fattori hanno segni opposti e $f < 0$; fuori $f \ge 0$. In ogni intorno di $(0,0)$ ci sono punti con $f < 0 = f(0,0)$ (per esempio $(x, \tfrac32x^2)$, dove $f = -\tfrac14x^4$) e punti con $f > 0$.
+
+**Risultato:** $(0,0)$ **non** è un punto di estremo (è un punto di sella), e $f$ non ha estremi relativi.
+
+> [!WARNING]
+> **Attenzione:** è l'esempio classico (di Peano) che mostra che "minimo lungo tutte le rette" **non** implica "minimo". Le rette per l'origine entrano nella regione negativa solo dopo esserne uscite: la regione $x^2 < y < 2x^2$ è troppo sottile per contenere un segmento di retta per $0$.
+
+</details>
+
+### Esercizio 31 ⭐⭐ (Foglio 5, Es. 4)
+
+Data $f(x,y) = xy^2 + y + \sin(xy) + 3e^x - 3$, verificare che vicino a $(0,0)$ l'insieme $\{f = 0\}$ è il grafico di una funzione $y = g(x)$ e calcolare
+$$\lim_{x\to0}\frac{g(x) + 3x}{x}, \qquad \lim_{x\to0}\frac{g(x) + 3x}{x^2}.$$
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Dini](/analisi-2/basi-teoria.md#_14-funzione-implicita-dini).
+
+**Passo 1 – Dini.** $f(0,0) = 0 + 0 + 0 + 3 - 3 = 0$, e $f_y = 2xy + 1 + x\cos(xy)$ vale $1$ in $(0,0)$. Esiste $g \in C^\infty$ con $g(0) = 0$.
+
+**Passo 2 – Derivata prima.** $f_x = y^2 + y\cos(xy) + 3e^x$ vale $3$ in $(0,0)$: $g'(0) = -3$. Quindi $g(x) + 3x = o(x)$ e il **primo limite è 0**.
+
+**Passo 3 – Derivata seconda.** Sostituiamo $g = -3x + cx^2 + o(x^2)$:
+- $xg^2 = 9x^3 + \dots = o(x^2)$;
+- $\sin(xg) = xg + o(x^2) = -3x^2 + o(x^2)$;
+- $3e^x - 3 = 3x + \tfrac32x^2 + o(x^2)$.
+
+La somma $f(x, g(x)) = (-3x + cx^2) - 3x^2 + 3x + \tfrac32x^2 + o(x^2) = \big(c - \tfrac32\big)x^2 + o(x^2)$ deve essere nulla: $c = \tfrac32$.
+
+**Risultato:** i limiti valgono $0$ e $\tfrac32$.
+
+**Controllo.** Lo sviluppo in serie calcolato con SymPy dà $g(x) = -3x + \tfrac32x^2 - 11x^3 + \dots$ ✓
+
+</details>
+
+### Esercizio 32 ⭐ (Foglio 6, Es. 3)
+
+Determinare tutte le funzioni intere $f$ tali che (1) $\operatorname{Re} f(z) = \operatorname{Re} z$; (2) $\operatorname{Re} f(z) = \operatorname{Im} z$.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Cauchy–Riemann](/analisi-2/basi-teoria.md#_17-derivata-complessa-e-cauchyriemann).
+
+**(1)** $u = x$. Cauchy–Riemann: $v_y = u_x = 1$ e $v_x = -u_y = 0$, quindi $v = y + c$. Allora $f = x + i(y + c) = z + ic$, $c \in \R$.
+
+**(2)** $u = y$. $v_y = u_x = 0$ e $v_x = -u_y = -1$, quindi $v = -x + c$. Allora $f = y - ix + ic = -i(x + iy) + ic = -iz + ic$.
+
+**Controllo.** $\operatorname{Re}(-iz) = \operatorname{Re}(-ix + y) = y$. ✓ In entrambi i casi la soluzione è unica a meno di una costante immaginaria pura, come previsto dalla caratterizzazione delle olomorfe costanti (📖 Prop. 5.1.11): due olomorfe con la stessa parte reale differiscono per una costante immaginaria.
+
+</details>
+
+### Esercizio 33 ⭐⭐ (Foglio 7, Es. 10 – fattore integrante)
+
+Sia $\omega = \Big(6y - \dfrac{2}{1 + x^4}\Big)\dd x + 3x\dd y$.
+1. Mostrare che $\omega$ non è esatta.
+2. Trovare le $\varphi \in C^1(\R)$ per cui $\varphi(x)\,\omega$ è chiusa, e una primitiva della forma ottenuta.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Forme chiuse ed esatte](/analisi-2/basi-teoria.md#_21-forme-chiuse-rotore-e-omotopia).
+
+**Passo 1 – Non esatta.** $A_y = 6 \ne 3 = B_x$: non è chiusa, quindi non è esatta.
+
+**Passo 2 – Condizione su φ.** Per $\varphi\omega = \varphi A\dd x + \varphi B\dd y$ la chiusura è $(\varphi A)_y = (\varphi B)_x$:
+$$6\varphi(x) = 3\varphi(x) + 3x\varphi'(x) \iff x\varphi'(x) = \varphi(x).$$
+Le soluzioni $C^1$ su tutto $\R$ sono $\varphi(x) = cx$.
+
+**Passo 3 – Primitiva.** Con $\varphi(x) = x$: $\varphi\omega = \Big(6xy - \dfrac{2x}{1 + x^4}\Big)\dd x + 3x^2\dd y$, chiusa su $\R^2$ (stellato), quindi esatta. Integrando in $y$: $U = 3x^2y + c(x)$; da $U_x = 6xy + c'(x) = 6xy - \frac{2x}{1 + x^4}$ segue $c(x) = -\arctan(x^2)$:
+$$U(x,y) = 3x^2y - \arctan(x^2).$$
+
+**Controllo.** $U_x = 6xy - \frac{2x}{1 + x^4}$ e $U_y = 3x^2$. ✓
+
+</details>
+
+### Esercizio 34 ⭐⭐ (Foglio 8, Es. 5 e 12)
+
+1. Calcolare l'area della regione definita in coordinate polari da $\tfrac12 \le \rho \le 1 + \cos\theta$.
+2. Calcolare l'area racchiusa dall'astroide $\varphi(t) = (\cos^3 t, \sin^3 t)$.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+> [!PREREQ]
+> [Coordinate polari](/analisi-2/basi-teoria.md#_23-cambiamento-di-variabili-e-simmetrie), [calcolo delle aree con Gauss–Green](/analisi-2/basi-teoria.md#_24-formule-di-gaussgreen-stokes-e-divergenza-nel-piano).
+
+**Punto 1 – Dove la regione esiste.** Serve $\tfrac12 \le 1 + \cos\theta$, cioè $\cos\theta \ge -\tfrac12$: $\theta \in \big[-\tfrac{2\pi}{3}, \tfrac{2\pi}{3}\big]$.
+
+**Area in polari** ($\dd x\dd y = \rho\dd\rho\dd\theta$):
+$$
+\begin{aligned}
+A &= \int_{-2\pi/3}^{2\pi/3}\int_{1/2}^{1 + \cos\theta}\rho\dd\rho\dd\theta \\
+&= \frac12\int_{-2\pi/3}^{2\pi/3}\Big((1 + \cos\theta)^2 - \frac14\Big)\dd\theta .
+\end{aligned}
+$$
+Con $(1 + \cos\theta)^2 = \tfrac32 + 2\cos\theta + \tfrac12\cos2\theta$, la primitiva è $\tfrac54\theta + 2\sin\theta + \tfrac14\sin2\theta$:
+$$
+\begin{aligned}
+A &= \frac12\Big[\frac54\theta + 2\sin\theta + \frac14\sin2\theta\Big]_{-2\pi/3}^{2\pi/3} \\
+&= \frac54\cdot\frac{2\pi}{3} + 2\cdot\frac{\sqrt3}{2} - \frac14\cdot\frac{\sqrt3}{2} \\
+&= \frac{5\pi}{6} + \frac{7\sqrt3}{8}.
+\end{aligned}
+$$
+
+**Punto 2 – Astroide con Gauss–Green.** Area $= \tfrac12\int_{\partial\Omega^+}x\dd y - y\dd x$, con $\varphi$ antioraria:
+$$
+\begin{aligned}
+x\,y' - y\,x' &= \cos^3 t\cdot3\sin^2 t\cos t + \sin^3 t\cdot3\cos^2 t\sin t \\
+&= 3\sin^2 t\cos^2 t = \tfrac34\sin^2(2t).
+\end{aligned}
+$$
+Quindi $A = \tfrac12\int_0^{2\pi}\tfrac34\sin^2(2t)\dd t = \tfrac38\cdot\pi = \tfrac{3\pi}{8}$.
+
+**Controllo.** L'area dell'astroide ($\approx 1{,}18$) sta tra quella del disco di raggio $\tfrac12$ ($\approx 0{,}79$) e quella del quadrato $\abs{x} + \abs{y} \le 1$ ($= 2$). ✓ Entrambi i risultati sono stati verificati con SymPy.
+
+</details>
+
+---
+
 ## Complementi (fuori dalle dispense)
 
-### Esercizio 22 ⭐⭐
+### Esercizio 35 ⭐⭐
 
 Studiare la convergenza puntuale e uniforme di $f_n(x) = nx\,e^{-nx}$ su $[0, +\infty)$ e su $[a, +\infty)$ con $a > 0$.
 
@@ -865,7 +1283,7 @@ Convergenza **uniforme**.
 
 </details>
 
-### Esercizio 23 ⭐⭐⭐
+### Esercizio 36 ⭐⭐⭐
 
 Calcolare la serie di Fourier di $f(x) = x$ su $(-\pi, \pi)$, prolungata per periodicità. Usarla per dimostrare che
 $$\sum_{n\ge1}\frac{1}{n^2} = \frac{\pi^2}{6}.$$
@@ -911,7 +1329,7 @@ $$
 
 </details>
 
-### Esercizio 24 ⭐⭐
+### Esercizio 37 ⭐⭐
 
 Risolvere il problema di Cauchy
 $$y'' - 3y' + 2y = e^x, \qquad y(0) = 0,\quad y'(0) = 0.$$

@@ -230,6 +230,10 @@ $$L = \int_0^{2\pi}\sqrt2\dd t = 2\sqrt2\,\pi.$$
 > [!WARNING]
 > **Attenzione:** la lunghezza dipende dalla curva, non dal sostegno: la circonferenza percorsa due volte ha lunghezza $4\pi$, non $2\pi$. Ed esistono curve continue **non** rettificabili (per esempio il grafico di $t\sin(1/t)$ vicino a $0$): la sola continuità non basta.
 
+
+> [!NOTE]
+> **Curvatura** (📖 Foglio 1, Es. 10). Se $\varphi$ è $C^2$ e parametrizzata con l'ascissa curvilinea, $T(s)$ ha norma $1$, quindi $T'(s) \perp T(s)$ (vettori a norma costante). Detto $N(s)$ il versore ottenuto ruotando $T(s)$ di $\pi/2$ in senso orario, esiste un unico $\kappa(s)$ con $T'(s) = -\kappa(s)N(s)$: la **curvatura**. Una retta ha $\kappa = 0$; una circonferenza di raggio $R$ percorsa in senso antiorario, $\varphi(s) = R(\cos\frac sR, \sin\frac sR)$, ha $T' = -\frac1R(\cos\frac sR, \sin\frac sR)$ e $\abs{\kappa} = \frac1R$. Più la curva gira stretta, più la curvatura è grande.
+
 ---
 
 ## 4. Connessione per archi
@@ -563,6 +567,28 @@ Il Taylor di Analisi I con resto di Lagrange per $g$ su $[0,1]$ dà $g(1) = g(0)
 
 In due variabili, con $h = (h, k)$, la forma quadratica è $\tfrac12\big(f_{xx}h^2 + 2f_{xy}hk + f_{yy}k^2\big)$.
 
+
+### Le prime equazioni alle derivate parziali
+
+📖 Foglio 4 del corso. Con le derivate seconde si possono già "risolvere a mano" alcune equazioni famose.
+
+| Equazione | Soluzioni | Perché |
+|---|---|---|
+| $f_y = 0$ su $\R^2$ | $f(x,y) = a(x)$ | in $y$ la funzione è costante su ogni retta verticale |
+| $f_{xy} = 0$ su $\R^2$ | $f = a(x) + b(y)$ | $f_x$ non dipende da $y$; integra in $x$ |
+| $f_x = f_y$ su $\R^2$ | $f = a(x + y)$ | $f$ è costante lungo le rette $x + y = c$ |
+| onde $u_{tt} = c^2u_{xx}$ | $u = F(x + ct) + G(x - ct)$ | due onde che viaggiano a velocità $\pm c$ |
+| calore $u_t = u_{xx}$ | per esempio $u = \frac{1}{\sqrt t}e^{-(x - m)^2/(4t)}$ | una "campana" che si allarga col tempo |
+
+<details>
+<summary>📜 Verifica per l'equazione delle onde e per f_x = f_y</summary>
+
+**Onde.** Con la catena, $u_t = cF'(x + ct) - cG'(x - ct)$ e $u_{tt} = c^2F'' + c^2G''$; invece $u_{xx} = F'' + G''$. Quindi $u_{tt} = c^2u_{xx}$.
+
+**$f_x = f_y$.** Cambiando variabili $p = x + y$, $q = x - y$, cioè $f(x,y) = h(x + y, x - y)$, si ha $f_x = h_p + h_q$ e $f_y = h_p - h_q$. L'equazione diventa $h_q = 0$: $h$ dipende solo da $p$, quindi $f = a(x + y)$. $\square$
+
+</details>
+
 ---
 
 ## 10. Massimi e minimi liberi
@@ -573,6 +599,7 @@ In due variabili, con $h = (h, k)$, la forma quadratica è $\tfrac12\big(f_{xx}h
 > [Taylor](#_9-derivate-seconde-schwarz-e-taylor), algebra lineare: autovalori di una matrice simmetrica.
 
 > [!THM]
+> <!-- rif: alias = Fermat, teorema di Fermat -->
 > **Fermat in $\R^n$** (📖 Teor. 3.3.2). Se $x_0$ è interno ad $\Omega$, punto di massimo o minimo relativo, e $f$ è derivabile in $x_0$, allora $Df(x_0) = 0$ ($x_0$ è **punto critico**).
 
 <details>
@@ -777,6 +804,7 @@ Siccome $DT_y(x) = I - A^{-1}Df(x)$ è piccola vicino a $x_0$ (per continuità d
 > [Invertibilità locale](#_13-invertibilità-locale), [formula del gradiente](#_8-formula-del-gradiente-e-differenziale-totale).
 
 > [!THM]
+> <!-- rif: alias = Dini, teorema del Dini, funzione implicita -->
 > **Dini, caso $n = m = 1$** (📖 Teor. 4.2.8). Sia $f \in C^1(\Omega)$, $\Omega \subseteq \R^2$ aperto, con
 > 1. $f(x_0, y_0) = 0$;
 > 2. $f_y(x_0, y_0) \ne 0$.
@@ -1269,6 +1297,25 @@ $$
 &= \frac{e - 1}{2}.
 \end{aligned}
 $$
+
+
+> [!WARNING]
+> **Attenzione – senza ipotesi l'ordine non si scambia** (controesempio del corso, C. Mascia). Su $Q = [0,1]^2$ sia $f(x,y) = \dfrac{x^2 - y^2}{(x^2 + y^2)^2}$ (e $f(0,0) = 0$). Allora
+> $$\int_0^1\!\!\Big(\int_0^1 f\dd y\Big)\dd x = \frac\pi4, \qquad \int_0^1\!\!\Big(\int_0^1 f\dd x\Big)\dd y = -\frac\pi4 .$$
+> Il problema è che $f$ **non è limitata** vicino all'origine: le formule di riduzione valgono per funzioni continue (quindi limitate) su domini chiusi e limitati.
+
+<details>
+<summary>📜 Il calcolo del controesempio</summary>
+
+Una primitiva in $y$ si indovina: $\dfrac{\partial}{\partial y}\Big(\dfrac{y}{x^2 + y^2}\Big) = \dfrac{x^2 + y^2 - 2y^2}{(x^2 + y^2)^2} = f(x,y)$. Quindi, per $x > 0$,
+$$\int_0^1 f(x,y)\dd y = \Big[\frac{y}{x^2 + y^2}\Big]_{y=0}^{y=1} = \frac{1}{1 + x^2},$$
+e $\int_0^1\frac{\dd x}{1 + x^2} = \arctan 1 = \frac\pi4$.
+
+Nell'altro ordine, $f(x,y) = -f(y,x)$ (la funzione è antisimmetrica), quindi lo stesso conto dà $\int_0^1 f(x,y)\dd x = -\frac{1}{1 + y^2}$ e il risultato è $-\frac\pi4$.
+
+La dispensa del corso arriva allo stesso risultato con la sostituzione $t = y/x$ e un'integrazione per parti. $\square$
+
+</details>
 
 ---
 
