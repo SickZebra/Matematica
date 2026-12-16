@@ -7,7 +7,9 @@
 **Materiale:** [🧱 Basi di teoria](/logica-matematica/basi-teoria.md) · [✅ Esami svolti](/logica-matematica/esami-svolti.md) · [🏋️ Esercizi simili](/logica-matematica/esami-simili.md) · [📄 Formulario](/logica-matematica/formulario.md)
 
 > [!NOTE]
-> Programma ricostruito sui contenuti standard del corso. **Da verificare** sul catalogo ufficiale Sapienza (codice 1022365) e sulla pagina del docente dell'anno in corso; spunta o modifica le voci di conseguenza.
+> Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice 1022365) e sulla pagina del docente dell'anno in corso. Se hai il programma ufficiale, chiedi a Claude di sostituirlo.
+>
+> Teoria in 15 mattoncini, 13 esercizi svolti e formulario completo: parti dal [percorso dei mattoncini](/logica-matematica/basi-teoria.md).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
