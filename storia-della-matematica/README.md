@@ -7,7 +7,9 @@
 **Materiale:** [🧱 Basi di teoria](/storia-della-matematica/basi-teoria.md) · [✅ Esami svolti](/storia-della-matematica/esami-svolti.md) · [🏋️ Esercizi simili](/storia-della-matematica/esami-simili.md) · [📄 Formulario](/storia-della-matematica/formulario.md)
 
 > [!NOTE]
-> Programma ricostruito sui contenuti standard del corso. **Da verificare** sul catalogo ufficiale Sapienza (codice 1051921) e sulla pagina del docente dell'anno in corso; spunta o modifica le voci di conseguenza.
+> Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice 1051921) e sulla pagina del docente dell'anno in corso. Se hai il programma ufficiale, chiedi a Claude di sostituirlo.
+>
+> Teoria in 16 mattoncini, 12 esercizi (calcoli storici e domande d'orale con traccia di risposta) e una cronologia completa nel formulario: parti dal [percorso dei mattoncini](/storia-della-matematica/basi-teoria.md).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
