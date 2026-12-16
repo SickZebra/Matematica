@@ -7,7 +7,9 @@
 **Materiale:** [🧱 Basi di teoria](/algebra-1/basi-teoria.md) · [✅ Esami svolti](/algebra-1/esami-svolti.md) · [🏋️ Esercizi simili](/algebra-1/esami-simili.md) · [📄 Formulario](/algebra-1/formulario.md)
 
 > [!NOTE]
-> Programma ricostruito sui contenuti standard del corso. **Da verificare** sul catalogo ufficiale Sapienza (codice 10600126) e sulla pagina del docente dell'anno in corso; spunta o modifica le voci di conseguenza.
+> Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice 10600126) e sulla pagina del docente dell'anno in corso. Se hai il programma ufficiale, chiedi a Claude di sostituirlo.
+>
+> La teoria completa è in [🧱 Basi di teoria](/algebra-1/basi-teoria.md) (19 mattoncini, da aritmetica a Galois), gli esercizi in [🏋️ Esercizi simili](/algebra-1/esami-simili.md) (12 esercizi svolti).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
