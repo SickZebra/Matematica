@@ -7,7 +7,9 @@
 **Materiale:** [🧱 Basi di teoria](/fisica-1/basi-teoria.md) · [✅ Esami svolti](/fisica-1/esami-svolti.md) · [🏋️ Esercizi simili](/fisica-1/esami-simili.md) · [📄 Formulario](/fisica-1/formulario.md)
 
 > [!NOTE]
-> Programma ricostruito sui contenuti standard del corso. **Da verificare** sul catalogo ufficiale Sapienza (codice 1035136) e sulla pagina del docente dell'anno in corso; spunta o modifica le voci di conseguenza.
+> Programma allineato alla scheda ufficiale Sapienza del corso di laurea in Matematica (L-35): meccanica del punto, meccanica dei sistemi e dei fluidi, termodinamica. Controlla comunque la pagina del docente dell'anno in corso e spunta o modifica le voci di conseguenza.
+>
+> La teoria completa è in [🧱 Basi di teoria](/fisica-1/basi-teoria.md) (16 mattoncini con dimostrazioni), gli esercizi di allenamento in [🏋️ Esercizi simili](/fisica-1/esami-simili.md) (13 esercizi svolti).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
