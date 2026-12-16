@@ -7,7 +7,9 @@
 **Materiale:** [🧱 Basi di teoria](/matlab/basi-teoria.md) · [✅ Esami svolti](/matlab/esami-svolti.md) · [🏋️ Esercizi simili](/matlab/esami-simili.md) · [📄 Formulario](/matlab/formulario.md)
 
 > [!NOTE]
-> Programma ricostruito sui contenuti standard del corso. **Da verificare** sul catalogo ufficiale Sapienza (codice AAF1299) e sulla pagina del docente dell'anno in corso; spunta o modifica le voci di conseguenza.
+> Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice AAF1299) e sulla pagina del docente dell'anno in corso. Se hai il programma ufficiale, chiedi a Claude di sostituirlo.
+>
+> La teoria completa è in [🧱 Basi di teoria](/matlab/basi-teoria.md) (13 mattoncini, dal linguaggio ai metodi numerici), gli esercizi in [🏋️ Esercizi simili](/matlab/esami-simili.md) (11 esercizi con codice eseguito e verificato).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
