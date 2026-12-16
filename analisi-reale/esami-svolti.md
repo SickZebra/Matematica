@@ -34,11 +34,11 @@ $$ ... $$
 
 **Indice**
 
-- Spazi di Hilbert e proiezioni: [Esonero 2025 Es. 3](#esonero-2025--esercizio-3) · [Giugno 2024 Es. 4](#appello-di-giugno-2024--esercizio-4) · [Luglio 2024 Es. 4](#appello-di-luglio-2024--esercizio-4) · [Pre-esonero II 2024 Es. 3](#pre-esonero-ii-2024--esercizio-3) · [Giugno 2025 Es. 4](#appello-di-giugno-2025--esercizio-4)
-- Convoluzione: [Scritto di giugno 2025 Es. 2](#scritto-di-giugno-2025--esercizio-2)
-- Successioni in $L^p$: [Secondo esonero 2025 Es. 2 (A)](#secondo-esonero-2025--esercizio-2-versione-a) · [Secondo esonero 2025 Es. 2 (B)](#secondo-esonero-2025--esercizio-2-versione-b)
-- Integrali multipli e integrabilità: [Terzo esonero 2025 Es. 2](#terzo-esonero-2025--esercizio-2)
-- Integrali con parametro: [Secondo esonero 2025 Es. 3 (A)](#secondo-esonero-2025--esercizio-3-versione-a) · [Secondo esonero 2025 Es. 3 (B)](#secondo-esonero-2025--esercizio-3-versione-b) · [Giugno 2025 Es. 3](#appello-di-giugno-2025--esercizio-3)
+- Spazi di Hilbert e proiezioni: [Esonero 2025 Es. 3](#esonero-2025-esercizio-3) · [Giugno 2024 Es. 4](#appello-di-giugno-2024-esercizio-4) · [Luglio 2024 Es. 4](#appello-di-luglio-2024-esercizio-4) · [Pre-esonero II 2024 Es. 3](#pre-esonero-ii-2024-esercizio-3) · [Giugno 2025 Es. 4](#appello-di-giugno-2025-esercizio-4)
+- Convoluzione: [Scritto di giugno 2025 Es. 2](#scritto-di-giugno-2025-esercizio-2)
+- Successioni in $L^p$: [Secondo esonero 2025 Es. 2 (A)](#secondo-esonero-2025-esercizio-2-versione-a) · [Secondo esonero 2025 Es. 2 (B)](#secondo-esonero-2025-esercizio-2-versione-b)
+- Integrali multipli e integrabilità: [Terzo esonero 2025 Es. 2](#terzo-esonero-2025-esercizio-2)
+- Integrali con parametro: [Secondo esonero 2025 Es. 3 (A)](#secondo-esonero-2025-esercizio-3-versione-a) · [Secondo esonero 2025 Es. 3 (B)](#secondo-esonero-2025-esercizio-3-versione-b) · [Giugno 2025 Es. 3](#appello-di-giugno-2025-esercizio-3)
 
 ---
 
