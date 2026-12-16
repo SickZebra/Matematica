@@ -239,7 +239,7 @@ $$
 ## 9. Spazi metrici e completezza
 
 > [!PREREQ]
-> [Mattoncino 1](#_1-spazi-topologici-e-basi); [Analisi reale](/analisi-reale/README.md).
+> [Mattoncino 1](#_1-spazi-topologici-e-basi); successioni di Cauchy e completezza di $L^p$: [Analisi reale – Completezza e densità](/analisi-reale/basi-teoria.md#_11-completezza-e-densità).
 
 > [!DEF]
 > Uno spazio metrico $(X,d)$ è **completo** se ogni successione di Cauchy converge in $X$.
@@ -285,7 +285,7 @@ La successione è di Cauchy e converge a un $x^*$. $T$ è continua, quindi $Tx^*
 ## 11. Gruppo fondamentale
 
 > [!PREREQ]
-> [Mattoncino 10](#_10-omotopia-e-spazi-contraibili); gruppi: [Algebra I](/algebra-1/README.md).
+> [Mattoncino 10](#_10-omotopia-e-spazi-contraibili); gruppi: [Algebra I – Gruppi e sottogruppi](/algebra-1/basi-teoria.md#_4-gruppi-e-sottogruppi), [omomorfismi](rif:algebra-1/omomorfismo).
 
 > [!DEF]
 > Un **laccio** in $x_0$ è un cammino $\gamma:[0,1]\to X$ con $\gamma(0)=\gamma(1)=x_0$. Due lacci sono omotopi se esiste un'omotopia **che tiene fissi gli estremi** in ogni istante.

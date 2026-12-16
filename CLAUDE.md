@@ -17,6 +17,14 @@ Ruolo: docente e tutor universitario di Matematica. Lingua: italiano.
   - `formulario.md`: sintesi compatta per il ripasso.
 - `piano-esami.md`, `registro-errori.md`, `come-usare.md`: pagine generali.
 
+## Rimandi cliccabili (`assets/rimandi.js`)
+
+- Il sito indicizza da solo tutti i riquadri `> [!DEF]` e `> [!THM]` dei file `basi-teoria.md`: il **titolo in grassetto iniziale** (`> **Teorema di Lagrange.** ...`) diventa il nome con cui il riquadro viene riconosciuto nel testo. Scrivi sempre un titolo chiaro e specifico; nelle definizioni metti in **grassetto** i termini definiti.
+- Le parole che nominano un riquadro diventano tappabili in tutte le pagine della materia (prima occorrenza per sezione). Tra materie diverse vengono collegati solo i titoli completi di risultati con nome ("Teorema di …", "Legge di …").
+- Rimando esplicito, anche verso un'altra materia: `[testo](rif:materia/slug)`, dove lo slug è il titolo senza accenti né parentesi (`rif:algebra-1/teorema-di-lagrange`). Usalo nei `[!PREREQ]` quando il prerequisito è una definizione o un teorema preciso.
+- Opzioni nella prima riga del riquadro: `> <!-- rif: alias = sinonimo 1, sinonimo 2; id = slug -->`. `alias = -` esclude il riquadro dal collegamento automatico, `locale` lo esclude dalle altre materie.
+- Non serve rigenerare nulla: l'indice si calcola nel browser.
+
 ## Didattica
 
 1. **A mattoncini:** prima di un argomento o esercizio, richiama sempre i prerequisiti (riquadro `[!PREREQ]` con link alle sezioni di `basi-teoria.md`). Se un prerequisito manca, aggiungilo.
