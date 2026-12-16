@@ -51,22 +51,57 @@
 
   /* ───────── 2. Checklist cliccabili (programma d'esame) ─────────
      "- [ ] argomento" diventa una casella che puoi spuntare. Lo stato resta salvato
-     su questo dispositivo. "- [x]" nel file = fatto per sempre, su tutti i dispositivi. */
-  function keyFor(path, i) { return 'studio:check:' + path + ':' + i; }
+     su questo dispositivo, legato al TESTO dell'argomento (non alla posizione), così
+     aggiungere o riordinare voci non sposta le spunte.
+     "- [x]" nel file = fatto per sempre, su tutti i dispositivi: vince sempre sul
+     dispositivo e la casella non si può togliere dal sito. */
+  var TASK_RE = /^\s*[-*+]\s+\[( |x|X)\]\s+(.*)$/;
+
+  // Righe "- [ ]" / "- [x]" del Markdown sorgente, saltando i blocchi di codice.
+  function parseTasks(md) {
+    var tasks = [], inFence = false;
+    md.split('\n').forEach(function (line) {
+      if (/^\s*(```|~~~)/.test(line)) { inFence = !inFence; return; }
+      if (inFence) return;
+      var m = line.match(TASK_RE);
+      if (m) tasks.push({ text: m[2].replace(/\s+/g, ' ').trim(), fileDone: m[1] !== ' ' });
+    });
+    return tasks;
+  }
+  function keyFor(file, text) { return 'studio:task:' + file + ':' + text; }
+  function oldKeyFor(file, i) { return 'studio:check:' + file + ':' + i; }
+
+  // Stato di una voce: il file vince; altrimenti lo stato salvato sul dispositivo.
+  // Migra una volta le vecchie chiavi per posizione (studio:check:file:i).
+  function taskDone(file, i, task) {
+    if (task.fileDone) return true;
+    var key = keyFor(file, task.text);
+    var saved = store.get(key);
+    if (saved === null) {
+      var old = store.get(oldKeyFor(file, i));
+      if (old !== null) { store.set(key, old); saved = old; }
+    }
+    return saved === '1';
+  }
   function routeOf(vm) { return (vm.route.file || '').replace(/^\//, ''); }
 
   function checklistPlugin(hook, vm) {
+    var tasks = [];
+    // Gira prima del plugin delle formule: legge il testo originale delle voci.
+    hook.beforeEach(function (md) { tasks = parseTasks(md); return md; });
     hook.doneEach(function () {
       var file = routeOf(vm);
       var boxes = document.querySelectorAll('.markdown-section input[type=checkbox]');
+      if (boxes.length !== tasks.length) return; // struttura inattesa: non salvare nulla di sbagliato
       boxes.forEach(function (box, i) {
-        var saved = store.get(keyFor(file, i));
-        if (saved !== null) box.checked = saved === '1';
-        box.disabled = false;
+        var task = tasks[i];
+        box.checked = taskDone(file, i, task);
+        box.disabled = task.fileDone;
+        if (task.fileDone) box.title = 'Segnato come fatto nel file';
         var li = box.closest('li');
         if (li) { li.classList.add('task'); li.classList.toggle('done', box.checked); }
         box.addEventListener('change', function () {
-          store.set(keyFor(file, i), box.checked ? '1' : '0');
+          store.set(keyFor(file, task.text), box.checked ? '1' : '0');
           if (li) li.classList.toggle('done', box.checked);
           updateLocalBar(boxes);
         });
@@ -101,16 +136,9 @@
 
   function progressOf(slug, md) {
     var file = slug + '/README.md';
-    var i = 0, done = 0;
-    md.split('\n').forEach(function (line) {
-      var m = line.match(/^\s*[-*]\s+\[( |x|X)\]/);
-      if (!m) return;
-      var saved = store.get(keyFor(file, i));
-      var checked = saved !== null ? saved === '1' : m[1] !== ' ';
-      if (checked) done++;
-      i++;
-    });
-    return { done: done, total: i };
+    var tasks = parseTasks(md), done = 0;
+    tasks.forEach(function (t, i) { if (taskDone(file, i, t)) done++; });
+    return { done: done, total: tasks.length };
   }
 
   function dashboardPlugin(hook, vm) {
@@ -175,5 +203,5 @@
     });
   }
 
-  cfg.plugins = (cfg.plugins || []).concat([mathPlugin, checklistPlugin, dashboardPlugin]);
+  cfg.plugins = (cfg.plugins || []).concat([checklistPlugin, mathPlugin, dashboardPlugin]);
 })();

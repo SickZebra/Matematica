@@ -35,7 +35,7 @@ La teoria è costruita **a mattoncini**: ogni argomento richiama esplicitamente 
 ## 1. Spazi topologici e basi
 
 > [!PREREQ]
-> Insiemi aperti in $\R^n$: [Analisi II – Topologia dello spazio euclideo](/analisi-2/basi-teoria.md#_1-topologia-dello-spazio-euclideo).
+> Insiemi aperti in $\R^n$: [Analisi II – Topologia dello spazio euclideo](/analisi-2/basi-teoria.md#_5-limiti-e-continuità-in-più-variabili).
 
 > [!DEF]
 > Una **topologia** su un insieme $X$ è una famiglia $\tau$ di sottoinsiemi (gli **aperti**) tale che:
@@ -420,7 +420,7 @@ L'abelianizzato di $\pi_1$ della superficie orientabile di genere $g$ è $\Z^{2g
 ## 16. Curve nello spazio
 
 > [!PREREQ]
-> Curve e lunghezza: [Analisi II – Curve e integrali curvilinei](/analisi-2/basi-teoria.md#_18-curve-e-integrali-curvilinei); prodotto vettoriale.
+> Curve e lunghezza: [Analisi II – Curve e integrali curvilinei](/analisi-2/basi-teoria.md#_19-integrali-curvilinei-di-funzioni); prodotto vettoriale.
 
 Sia $\gamma:I\to\R^3$ regolare ($\gamma'\neq0$). Si riparametrizza per **lunghezza d'arco** $s$, così $\abs{\gamma'(s)}=1$.
 
@@ -459,7 +459,7 @@ Fatti da ricordare: $\kappa\equiv0$ se e solo se la curva è un segmento di rett
 ## 17. Superfici e curvatura di Gauss
 
 > [!PREREQ]
-> [Mattoncino 16](#_16-curve-nello-spazio); [Analisi II – Superfici](/analisi-2/basi-teoria.md#_21-superfici-e-integrali-di-superficie); forme quadratiche e autovalori: [Geometria I – Teorema spettrale](/geometria-1/basi-teoria.md#_8-teorema-spettrale).
+> [Mattoncino 16](#_16-curve-nello-spazio); [Analisi II – Superfici](/analisi-2/basi-teoria.md#_30-superfici-area-e-flusso); forme quadratiche e autovalori: [Geometria I – Teorema spettrale](/geometria-1/basi-teoria.md#_8-teorema-spettrale).
 
 Sia $\mathbf x(u,v)$ una superficie regolare ($\mathbf x_u\times\mathbf x_v\neq0$), con normale unitaria $\mathbf n=\frac{\mathbf x_u\times\mathbf x_v}{\abs{\mathbf x_u\times\mathbf x_v}}$.
 

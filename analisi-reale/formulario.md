@@ -64,6 +64,17 @@ Le formule e gli enunciati da avere sempre sotto mano, in forma compatta per il 
 - Completo $\iff$ Parseval $\iff$ $x = \sum\langle x,e_k\rangle e_k$
 - $\{e^{ikx}/\sqrt{2\pi}\}$ completo in $L^2(-\pi,\pi)$
 
+## Integrali con parametro, convoluzione, proiezioni
+
+- Continuità di $F(t) = \int f(x,t)$: continuità in $t$ + dominante $g(x)$ **locale** in $t$
+- $F'(t) = \int\partial_tf$ se $\abs{\partial_tf}\le h\in L^1$ per $t$ in un intorno; derivata negli estremi: rapporto incrementale + convergenza monotona (spesso $\pm\infty$)
+- $\norm{f*g}_1\le\norm f_1\norm g_1$; $\ \norm{f*g}_\infty\le\norm f_1\norm g_\infty$ e $f*g$ continua
+- $(\chi_{(a,b)}*g)(x) = \int_{x-b}^{x-a}g$
+- $M = \{\langle f, g\rangle = 0\}$: $M^\perp = \operatorname{span}\{g\}$, $P_Mf = f - \frac{\langle f, g\rangle}{\norm g^2}g$
+- Semispazio $\{\langle f, g\rangle\le0\}$: $P f = f - \frac{\max\{\langle f, g\rangle, 0\}}{\norm g^2}g$; cono $\{f\ge0\}$: $Pf = f^+$
+- Proiezione su convesso: $\langle x - y, c - y\rangle\le0$ per ogni $c\in C$
+- Sottospazio che contiene $C_c$: denso, quindi $M^\perp = \{0\}$
+
 ## Derivazione
 
 - BV $\iff$ differenza di crescenti; monotone derivabili q.o.

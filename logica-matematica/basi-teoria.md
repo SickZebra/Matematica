@@ -25,6 +25,13 @@ La teoria è costruita **a mattoncini**: ogni argomento richiama esplicitamente 
 14. [Calcolabilità](#_14-calcolabilità)
 15. [Teoremi di incompletezza](#_15-teoremi-di-incompletezza)
 
+**📚 Complementi di logica proposizionale (dagli appunti del corso)**
+- A1. [Teorie, soddisfacibilità e coerenza](#a1-teorie-soddisfacibilità-e-coerenza)
+- A2. [Codificare problemi in logica proposizionale](#a2-codificare-problemi-in-logica-proposizionale)
+- A3. [Compattezza semantica e sue applicazioni](#a3-compattezza-semantica-e-sue-applicazioni)
+- A4. [Algoritmi e decidibilità](#a4-algoritmi-e-decidibilità)
+- A5. [Il calcolo alla Hilbert e la completezza](#a5-il-calcolo-alla-hilbert-e-la-completezza)
+
 > [!TIP]
 > **Come usare questa pagina:** leggi in ordine la prima volta; durante il ripasso usa la ricerca (in alto a sinistra) per saltare al teorema che ti serve.
 
@@ -446,3 +453,307 @@ $\gamma$ è **vero** in $\N$ (non è dimostrabile, ed è proprio ciò che afferm
 
 > [!WARNING]
 > **Attenzione:** l'incompletezza **non** dice che "esistono verità indimostrabili in assoluto". Dice che ogni teoria ricorsivamente assiomatizzabile, consistente e abbastanza forte lascia fuori qualche enunciato. Aggiungere $\gamma$ come assioma produce una nuova teoria, con un nuovo enunciato indecidibile.
+
+
+---
+
+## 📚 Complementi
+
+Approfondimenti sulla logica proposizionale nello stile del corso: le teorie come insiemi di formule, la codifica di problemi combinatori, la compattezza dimostrata **semanticamente** (senza passare dalle dimostrazioni), gli aspetti algoritmici e il calcolo alla Hilbert con la sua completezza. Gli esercizi sono nella [Parte D degli esercizi simili](/logica-matematica/esami-simili.md#parte-d-dagli-appunti-logica-proposizionale).
+
+📖 _Fonte: appunti di F. Mondelli (A.A. 2025-2026), rielaborati._
+
+> [!NOTE]
+> **Notazione dei Complementi.** Come negli appunti del corso, un **linguaggio** $L$ è un insieme di variabili proposizionali, $\mathrm{PROP}(L)$ l'insieme delle formule, una **teoria** $T$ è un insieme di formule e le formule si indicano con $A, B, F, G$. Un'**assegnazione** è $\alpha\colon L\to\{0,1\}$, estesa a tutte le formule come nel [mattoncino 2](#_2-semantica-e-tavole-di-verità). $T$ è soddisfacibile ($T\in\mathrm{SAT}$) se esiste $\alpha$ che rende vere tutte le formule di $T$.
+
+## A1. Teorie, soddisfacibilità e coerenza
+
+> [!PREREQ]
+> [Conseguenza logica e forme normali](#_3-conseguenza-logica-e-forme-normali).
+
+> [!NOTE]
+> **🎯 Il mattoncino in 30 secondi.** Conseguenza, tautologie e insoddisfacibilità sono tre facce della stessa cosa: $T\models A$ vuol dire che $T\cup\{\neg A\}$ non ha modelli. E una teoria è soddisfacibile esattamente quando non "dimostra tutto".
+
+> [!THM]
+> **Le variabili che non compaiono non contano.** Se $\alpha$ e $\beta$ coincidono sulle variabili che compaiono in $A$, allora $\alpha(A) = \beta(A)$. Il viceversa è falso: $\alpha(x\lor y) = \beta(x\lor y) = 1$ con $\alpha = (1,0)$ e $\beta = (0,1)$.
+
+> [!THM]
+> **Conseguenza da un numero finito di ipotesi.** Per $A_1, \dots, A_n, A$ formule, sono equivalenti:
+> 1. $A_1, \dots, A_n\models A$;
+> 2. $(A_1\land\dots\land A_n)\to A$ è una tautologia;
+> 3. $A_1\land\dots\land A_n\land\neg A$ è insoddisfacibile.
+>
+> In particolare $\emptyset\models A$ se e solo se $A$ è una tautologia.
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+**(1 ⇒ 2)** Se $\alpha$ rende vera la congiunzione, rende vere tutte le $A_i$, quindi $\alpha(A) = 1$; altrimenti l'implicazione è vera perché l'antecedente è falso.
+
+**(2 ⇒ 3)** Se $\alpha$ soddisfacesse $A_1\land\dots\land A_n\land\neg A$, renderebbe vero l'antecedente e falso il conseguente dell'implicazione.
+
+**(3 ⇒ 1)** Se $\alpha$ rende vere le $A_i$, non può rendere vero $\neg A$, quindi $\alpha(A) = 1$. $\square$
+
+</details>
+
+> [!DEF]
+> **Teoria coerente.** $T$ è *coerente* se non esiste alcuna $A$ con $T\models A$ e $T\models\neg A$.
+
+> [!THM]
+> **Soddisfacibile, coerente, non banale.** Per una teoria $T$ sono equivalenti:
+> 1. $T$ è soddisfacibile;
+> 2. $T$ è coerente;
+> 3. esiste una formula $A$ con $T\not\models A$.
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+**(1 ⇒ 2)** Se $\alpha$ soddisfa $T$ e fosse $T\models A$ e $T\models\neg A$, si avrebbe $\alpha(A) = \alpha(\neg A) = 1$: impossibile.
+
+**(2 ⇒ 3)** Se $T\models A$ per ogni $A$, in particolare $T\models p$ e $T\models\neg p$: $T$ non sarebbe coerente.
+
+**(3 ⇒ 1)** Se $T$ non avesse modelli, la condizione "ogni modello di $T$ rende vera $A$" sarebbe vera a vuoto per ogni $A$, cioè $T\models A$ per ogni $A$. $\square$
+
+</details>
+
+> [!THM]
+> **Una teoria soddisfacibile decide ogni formula in almeno un modo.** Se $T\in\mathrm{SAT}$, allora per ogni $A$ almeno una tra $T\cup\{A\}$ e $T\cup\{\neg A\}$ è soddisfacibile.
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+Sia $\alpha$ un modello di $T$. Se $\alpha(A) = 1$, $\alpha$ soddisfa $T\cup\{A\}$; altrimenti $\alpha(\neg A) = 1$ e soddisfa $T\cup\{\neg A\}$. $\square$
+
+</details>
+
+> [!TIP]
+> **Strategia di attacco per "$T\models A$?":** cerca un'assegnazione che renda vera $T$ e falsa $A$. Se la costruzione si blocca in ogni caso, hai dimostrato la conseguenza (è il metodo dell'[esercizio 1](/logica-matematica/esami-simili.md#esercizio-1-⭐-transitività-dellimplicazione)).
+
+<details>
+<summary>📜 Completezza funzionale per induzione (la dimostrazione degli appunti)</summary>
+
+Il [mattoncino 3](#_3-conseguenza-logica-e-forme-normali) costruisce la FND riga per riga. Una seconda dimostrazione, per induzione sul numero $n$ di variabili, è più adatta all'orale.
+
+- **Base $n = 1$:** le quattro funzioni $\{0,1\}\to\{0,1\}$ sono le tavole di $p\land\neg p$, $p$, $\neg p$, $p\lor\neg p$.
+- **Passo:** data $f\colon\{0,1\}^{n+1}\to\{0,1\}$, siano $f_1(x_2,\dots) = f(1,x_2,\dots)$ e $f_0(x_2,\dots) = f(0,x_2,\dots)$, funzioni di $n$ variabili. Per ipotesi induttiva esistono $A_1, A_0$ con quelle tavole. Allora
+$$A = (p_1\land A_1)\lor(\neg p_1\land A_0)$$
+ha tavola $f$: se $p_1$ è vera conta solo il primo disgiunto, se è falsa solo il secondo. $\square$
+
+</details>
+
+## A2. Codificare problemi in logica proposizionale
+
+> [!PREREQ]
+> [A1](#a1-teorie-soddisfacibilità-e-coerenza).
+
+> [!NOTE]
+> **🎯 Il mattoncino in 30 secondi.** Una variabile per ogni "fatto elementare" ($p_{im}$ = "il paese $i$ ha il colore $m$"), una formula per ogni regola. Allora i modelli della teoria sono **esattamente** le soluzioni del problema. Dove nel linguaggio naturale c'è "per ogni" si scrive $\bigwedge$, dove c'è "esiste" si scrive $\bigvee$.
+
+> [!THM]
+> **Teoria della colorabilità.** Sia $M$ una mappa (un grafo) con paesi $1, \dots, n$ e colori $1, \dots, k$. Con le variabili $p_{im}$ ("il paese $i$ ha il colore $m$"), sia $T_M$ la teoria formata da:
+> 1. $p_{i1}\lor\dots\lor p_{ik}$ per ogni $i$ (ogni paese ha almeno un colore);
+> 2. $\neg(p_{im}\land p_{il})$ per ogni $i$ e $m\ne l$ (al più un colore);
+> 3. $\neg(p_{im}\land p_{jm})$ per ogni coppia di paesi confinanti $i, j$ e ogni $m$.
+>
+> Allora $T_M\in\mathrm{SAT}$ se e solo se $M$ è $k$-colorabile, e i modelli di $T_M$ corrispondono alle colorazioni.
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+Data una colorazione $c$, l'assegnazione $\alpha(p_{im}) = 1\iff c(i) = m$ soddisfa le tre famiglie. Viceversa, da un modello $\alpha$ le famiglie 1 e 2 dicono che per ogni $i$ esiste un unico $m$ con $\alpha(p_{im}) = 1$: si pone $c(i) = m$, e la famiglia 3 dice che paesi confinanti hanno colori diversi. Le due costruzioni sono una l'inversa dell'altra. $\square$
+
+</details>
+
+> [!TIP]
+> **Esempio piccolo.** Italia, Austria e Ungheria con due colori (rosso, blu): Italia e Austria confinano, Austria e Ungheria confinano, Italia e Ungheria no. $T_M$ è soddisfacibile (Austria rossa, le altre blu), mentre se tutti e tre confinassero a due a due (un triangolo) con due colori sarebbe insoddisfacibile.
+
+> [!THM]
+> **Principio dei cassetti come tautologia.** Con le variabili $p_{im}$ = "il piccione $i$ sta nel buco $m$", per $n + 1$ piccioni e $n$ buchi la formula
+> $$\bigwedge_{i=1}^{n+1}\ \bigvee_{m=1}^{n}p_{im}\ \longrightarrow\ \bigvee_{m=1}^{n}\ \bigvee_{i\ne j}\big(p_{im}\land p_{jm}\big)$$
+> è una tautologia: "se ogni piccione sta in un buco, qualche buco contiene due piccioni".
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+Se $\alpha$ rende vero l'antecedente, per ogni piccione $i$ si sceglie un buco $m(i)$ con $\alpha(p_{i\,m(i)}) = 1$. La funzione $i\mapsto m(i)$ va da un insieme di $n + 1$ elementi a uno di $n$: non è iniettiva, quindi esistono $i\ne j$ con $m(i) = m(j) = m$, e il disgiunto $p_{im}\land p_{jm}$ è vero. $\square$
+
+</details>
+
+> [!THM]
+> **Teoria degli ordini totali stretti.** Sia $X$ un insieme e $L = \{p_{xy} : x, y\in X\}$ ("$x$ precede $y$"). La teoria $T_X$ formata da
+> - $\neg p_{xx}$ (irriflessività),
+> - $p_{xy}\lor p_{yx}$ per $x\ne y$ (totalità),
+> - $p_{xy}\to\neg p_{yx}$ (asimmetria),
+> - $(p_{xy}\land p_{yz})\to p_{xz}$ (transitività)
+>
+> ha come modelli esattamente gli ordini totali stretti su $X$: $\alpha\mapsto\{(x,y) : \alpha(p_{xy}) = 1\}$ è una biezione tra modelli di $T_X$ e ordini totali stretti su $X$.
+
+> [!WARNING]
+> **Attenzione:** la biezione è tra **modelli** e ordini, e conta anche le variabili: per $X$ finito con $\abs X = n$ i modelli di $T_X$ sono esattamente $n!$. Se dimentichi la totalità, i modelli diventano gli ordini **parziali** stretti, molti di più.
+
+## A3. Compattezza semantica e sue applicazioni
+
+> [!PREREQ]
+> [A1](#a1-teorie-soddisfacibilità-e-coerenza), [A2](#a2-codificare-problemi-in-logica-proposizionale); lemma di Zorn per il caso generale.
+
+> [!NOTE]
+> **🎯 Il mattoncino in 30 secondi.** Il [mattoncino 5](#_5-completezza-e-compattezza-proposizionale) ricava la compattezza dalla completezza. Qui la si dimostra **direttamente**, solo con le assegnazioni: si estende la teoria una variabile alla volta, scegliendo $p$ o $\neg p$ in modo da restare finitamente soddisfacibile.
+
+> [!DEF]
+> **Finitamente soddisfacibile.** $T\in\mathrm{FINSAT}$ se ogni sottoinsieme finito di $T$ è soddisfacibile.
+
+> [!THM]
+> **Teorema di compattezza (due forme equivalenti).**
+> 1. Se $T\in\mathrm{FINSAT}$ allora $T\in\mathrm{SAT}$.
+> 2. Se $T\models A$, esiste $T_0\subseteq T$ finito con $T_0\models A$.
+
+<details>
+<summary>📜 Le due forme sono equivalenti</summary>
+
+**(1 ⇒ 2)** Se nessun $T_0$ finito soddisfa $T_0\models A$, ogni $T_0\cup\{\neg A\}$ finito è soddisfacibile: $T\cup\{\neg A\}\in\mathrm{FINSAT}$. Per la forma 1 è soddisfacibile, quindi $T\not\models A$.
+
+**(2 ⇒ 1)** Se $T\notin\mathrm{SAT}$, allora $T\models p\land\neg p$ (a vuoto). Per la forma 2 esiste $T_0$ finito con $T_0\models p\land\neg p$, cioè $T_0$ insoddisfacibile: $T\notin\mathrm{FINSAT}$. $\square$
+
+</details>
+
+> [!THM]
+> **Lemma di estensione finitamente soddisfacibile.** Se $T\in\mathrm{FINSAT}$, per ogni formula $A$ almeno una tra $T\cup\{A\}$ e $T\cup\{\neg A\}$ sta in $\mathrm{FINSAT}$.
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+Se nessuna delle due lo fosse, esisterebbero $T_1, T_2\subseteq T$ finiti con $T_1\cup\{A\}$ e $T_2\cup\{\neg A\}$ insoddisfacibili. Ma $T_1\cup T_2$ è un sottoinsieme finito di $T$, quindi ha un modello $\alpha$. Se $\alpha(A) = 1$, $\alpha$ soddisfa $T_1\cup\{A\}$; altrimenti soddisfa $T_2\cup\{\neg A\}$. Assurdo. $\square$
+
+</details>
+
+**Dimostrazione della compattezza, $L$ numerabile.** Sia $L = \{p_0, p_1, \dots\}$ e $T\in\mathrm{FINSAT}$.
+1. Si pone $T_0 = T$ e $T_{n+1} = T_n\cup\{p_n\}$ se questa è in $\mathrm{FINSAT}$, altrimenti $T_{n+1} = T_n\cup\{\neg p_n\}$. Per il lemma, ogni $T_n$ è in $\mathrm{FINSAT}$.
+2. $T^* = \bigcup_nT_n$ è in $\mathrm{FINSAT}$: un suo sottoinsieme finito sta in qualche $T_n$.
+3. Si definisce $\alpha^*(p_n) = 1$ se e solo se $p_n\in T^*$.
+4. $\alpha^*$ soddisfa $T$: data $A\in T$ con variabili tra $p_0, \dots, p_k$, l'insieme finito $\{A, \ell_0, \dots, \ell_k\}\subseteq T^*$ (dove $\ell_i$ è $p_i$ o $\neg p_i$, quello che sta in $T^*$) ha un modello. Questo modello coincide con $\alpha^*$ sulle variabili di $A$, quindi $\alpha^*(A) = 1$. $\square$
+
+**Dimostrazione della compattezza, $L$ qualsiasi (lemma di Zorn).** L'insieme delle teorie in $\mathrm{FINSAT}$ che contengono $T$, ordinato per inclusione, ha la proprietà che ogni catena ha un maggiorante (l'unione, per lo stesso argomento del punto 2). Per Zorn esiste un elemento massimale $T^*$. Per il lemma e la massimalità, per ogni $A$ vale $A\in T^*$ oppure $\neg A\in T^*$; inoltre $T^*$ è chiusa per conseguenza e $F\lor G\in T^*$ se e solo se $F\in T^*$ o $G\in T^*$. Allora $\alpha^*(p) = 1\iff p\in T^*$ verifica, per induzione sulle formule, $\alpha^*(A) = 1\iff A\in T^*$. $\square$
+
+> [!THM]
+> **Conseguenze della compattezza.**
+> 1. **Disgiunzione finita.** Se $T = \{A_0, A_1, \dots\}$ e ogni assegnazione rende vera almeno una $A_i$, allora una disgiunzione finita $A_{i_1}\lor\dots\lor A_{i_k}$ è una tautologia.
+> 2. **Teorema di de Bruijn–Erdős.** Un grafo è $k$-colorabile se e solo se lo è ogni suo sottografo finito.
+> 3. **Estensione degli ordini.** Ogni ordine parziale su un insieme $X$ si estende a un ordine totale.
+> 4. **Lemma di König.** Ogni albero infinito a ramificazione finita (per esempio binario) ha un ramo infinito.
+
+<details>
+<summary>📜 Dimostrazioni</summary>
+
+**1.** $\{\neg A_0, \neg A_1, \dots\}$ non è soddisfacibile, quindi per compattezza un suo sottoinsieme finito $\{\neg A_{i_1}, \dots, \neg A_{i_k}\}$ non lo è: la disgiunzione delle $A_{i_j}$ è vera in ogni assegnazione.
+
+**2.** È la [teoria della colorabilità](#a2-codificare-problemi-in-logica-proposizionale): un sottoinsieme finito di $T_M$ parla di finiti vertici, ed è soddisfatto da una colorazione del sottografo finito corrispondente (vedi anche l'[esercizio 6](/logica-matematica/esami-simili.md#esercizio-6-⭐⭐⭐-colorazione-di-grafi-infiniti)).
+
+**3.** Si aggiungono alla teoria degli ordini totali $T_X$ le formule $p_{xy}$ per ogni $x < y$ nell'ordine parziale. Un sottoinsieme finito parla di un insieme finito $X_0$; ogni ordine parziale su un insieme finito si estende a un ordine totale (si toglie un elemento minimale alla volta), quindi è soddisfacibile. Per compattezza la teoria ha un modello, che per la biezione di A2 è un ordine totale che estende quello dato.
+
+**4.** Per un albero $A$ (di livelli finiti), una variabile $p_s$ per ogni nodo $s$ ("$s$ sta sul ramo"). La teoria $T_A$ dice: per ogni livello $n$ almeno un nodo di livello $n$ è sul ramo (disgiunzione finita), al più uno lo è, e se $s$ è sul ramo lo è anche il padre di $s$. Un sottoinsieme finito parla di livelli $\le N$; poiché l'albero è infinito, ha un nodo di livello $N$, e il cammino dalla radice a quel nodo lo soddisfa. Un modello di $T_A$ è un ramo infinito. $\square$
+
+</details>
+
+> [!TIP]
+> **Intuizione:** per $L$ numerabile la compattezza **equivale** al lemma di König: la costruzione della catena $T_0\subseteq T_1\subseteq\dots$ è proprio la scelta di un ramo infinito nell'albero delle assegnazioni parziali che non falsificano ancora nessuna formula.
+
+## A4. Algoritmi e decidibilità
+
+> [!PREREQ]
+> [A3](#a3-compattezza-semantica-e-sue-applicazioni), [Calcolabilità](#_14-calcolabilità).
+
+> [!DEF]
+> **Teoria completa e teoria enumerabile.** $T$ è *semanticamente completa* se per ogni $A$ vale $T\models A$ oppure $T\models\neg A$. $T$ è *computabilmente enumerabile* se esiste un algoritmo che ne elenca, una dopo l'altra, tutte le formule.
+
+> [!THM]
+> **Decidibilità della conseguenza proposizionale.**
+> 1. Per $T$ finita, "$T\models A$?" è decidibile: basta la tavola di verità sulle variabili che compaiono.
+> 2. Per $T$ computabilmente enumerabile, "$T\models A$?" è **semidecidibile**: esiste un algoritmo che termina con risposta "sì" se e solo se $T\models A$.
+> 3. Se inoltre $T$ è semanticamente completa e coerente, "$T\models A$?" è **decidibile**.
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+**2.** Si elencano $A_0, A_1, \dots$ e al passo $n$ si controlla con le tavole se $\{A_0, \dots, A_n\}\models A$. Se $T\models A$, per compattezza basta un sottoinsieme finito, contenuto in qualche $\{A_0, \dots, A_n\}$: l'algoritmo si ferma. Se $T\not\models A$, nessun sottoinsieme finito ha $A$ per conseguenza e l'algoritmo non si ferma mai.
+
+**3.** Si fanno girare in parallelo le procedure del punto 2 per $A$ e per $\neg A$. Per la completezza una delle due termina; per la coerenza non possono terminare entrambe. Si risponde in base a quale termina. $\square$
+
+</details>
+
+> [!NOTE]
+> **Non tutte le teorie sono enumerabili.** Gli algoritmi sono un'infinità **numerabile** (sono stringhe finite), mentre le teorie su un linguaggio numerabile sono i sottoinsiemi di $\mathrm{PROP}(L)$, un'infinità **non numerabile** ($2^{\aleph_0}$). Quindi esistono teorie, anche infinite, che nessun algoritmo può elencare.
+
+## A5. Il calcolo alla Hilbert e la completezza
+
+> [!PREREQ]
+> [A1](#a1-teorie-soddisfacibilità-e-coerenza), [A3](#a3-compattezza-semantica-e-sue-applicazioni). Confronta con la [deduzione naturale](#_4-deduzione-naturale).
+
+> [!NOTE]
+> **🎯 Il mattoncino in 30 secondi.** Tre schemi di assiomi e una sola regola, il *modus ponens*. Il **teorema di deduzione** permette di "spostare un'ipotesi a destra di $\to$"; il **lemma di Kalmár** fa simulare a una derivazione una riga della tavola di verità. Insieme danno: ogni tautologia è un teorema, e $T\models A\iff T\vdash A$.
+
+> [!DEF]
+> **Calcolo alla Hilbert.** Si usano solo $\neg$ e $\to$ (gli altri connettivi sono abbreviazioni: $A\lor B$ è $\neg A\to B$, $A\land B$ è $\neg(A\to\neg B)$). Gli *assiomi* sono tutte le istanze di
+> 1. $X\to(Y\to X)$;
+> 2. $\big(X\to(Y\to Z)\big)\to\big((X\to Y)\to(X\to Z)\big)$;
+> 3. $(\neg X\to\neg Y)\to(Y\to X)$.
+>
+> Una *deduzione* di $A$ da $T$ è una successione finita $B_1, \dots, B_n = A$ in cui ogni $B_i$ è un'ipotesi (in $T$), un assioma, oppure segue per **modus ponens** da $B_j$ e $B_k = (B_j\to B_i)$ con $j, k < i$. Si scrive $T\vdash A$.
+
+> [!TIP]
+> **Proprietà immediate:** *monotonia* (se $T\subseteq T'$ e $T\vdash A$ allora $T'\vdash A$) e *finitezza* (se $T\vdash A$ allora $T_0\vdash A$ per un $T_0\subseteq T$ finito: una deduzione usa finite ipotesi).
+
+> [!THM]
+> **Ogni formula implica se stessa.** $\vdash B\to B$.
+
+<details>
+<summary>📜 Dimostrazione (la deduzione in cinque righe)</summary>
+
+1. $\big(B\to((B\to B)\to B)\big)\to\big((B\to(B\to B))\to(B\to B)\big)$ (assioma 2)
+2. $B\to((B\to B)\to B)$ (assioma 1)
+3. $(B\to(B\to B))\to(B\to B)$ (MP da 2 e 1)
+4. $B\to(B\to B)$ (assioma 1)
+5. $B\to B$ (MP da 4 e 3) $\square$
+
+</details>
+
+> [!THM]
+> **Teorema di deduzione (Herbrand).** $T\cup\{B\}\vdash A$ se e solo se $T\vdash B\to A$.
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+($\Leftarrow$) Da $T\vdash B\to A$ e dall'ipotesi $B$, modus ponens dà $A$.
+
+($\Rightarrow$) Sia $C_1, \dots, C_n = A$ una deduzione da $T\cup\{B\}$. Si mostra per induzione su $i$ che $T\vdash B\to C_i$.
+- Se $C_i$ è un assioma o sta in $T$: da $C_i$ e dall'assioma 1 $C_i\to(B\to C_i)$, per MP $T\vdash B\to C_i$.
+- Se $C_i = B$: $\vdash B\to B$ per il teorema precedente.
+- Se $C_i$ viene per MP da $C_j$ e $C_k = (C_j\to C_i)$: per ipotesi induttiva $T\vdash B\to C_j$ e $T\vdash B\to(C_j\to C_i)$. L'assioma 2 dà $(B\to(C_j\to C_i))\to((B\to C_j)\to(B\to C_i))$, e due MP danno $T\vdash B\to C_i$. $\square$
+
+</details>
+
+> [!THM]
+> **Lemma di Kalmár.** Sia $B$ una formula con variabili $p_1, \dots, p_k$ e $\alpha$ un'assegnazione. Posto $p^\alpha = p$ se $\alpha(p) = 1$ e $p^\alpha = \neg p$ se $\alpha(p) = 0$, e analogamente $B^\alpha = B$ o $\neg B$:
+> $$p_1^\alpha, \dots, p_k^\alpha\vdash B^\alpha .$$
+
+**Idea della dimostrazione.** Induzione sulla costruzione di $B$. Per $B = \neg C$ e $B = C\to D$ servono alcuni teoremi ausiliari del calcolo, tutti ottenibili con il teorema di deduzione: $\vdash\neg\neg C\to C$, $\vdash C\to\neg\neg C$, $\vdash\neg C\to(C\to D)$, $\vdash C\to(\neg D\to\neg(C\to D))$. Ognuno corrisponde a una riga della tavola di verità di $\neg$ o di $\to$.
+
+> [!THM]
+> **Teorema di completezza per il calcolo alla Hilbert.**
+> 1. Ogni tautologia è un teorema: se $\models A$ allora $\vdash A$.
+> 2. Per ogni teoria $T$: $T\models A$ se e solo se $T\vdash A$.
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+**1.** Se $A$ è una tautologia con variabili $p_1, \dots, p_k$, per Kalmár $p_1^\alpha, \dots, p_k^\alpha\vdash A$ per **ogni** $\alpha$. Prese due assegnazioni che differiscono solo su $p_k$, si ha $\Gamma, p_k\vdash A$ e $\Gamma, \neg p_k\vdash A$ (con $\Gamma = p_1^\alpha, \dots, p_{k-1}^\alpha$). Per il teorema di deduzione e il teorema ausiliario $\vdash(p\to A)\to((\neg p\to A)\to A)$ si ottiene $\Gamma\vdash A$: la variabile $p_k$ è eliminata. Ripetendo $k$ volte, $\vdash A$.
+
+**2.** ($\Leftarrow$, *correttezza*) Gli assiomi sono tautologie e il modus ponens conserva la verità: per induzione sulla lunghezza della deduzione, ogni modello di $T$ rende vera $A$.
+
+($\Rightarrow$) Se $T\models A$, per [compattezza](#a3-compattezza-semantica-e-sue-applicazioni) esistono $A_1, \dots, A_n\in T$ con $A_1, \dots, A_n\models A$. Allora $A_1\to(A_2\to\dots\to(A_n\to A))$ è una tautologia (per A1), quindi un teorema (punto 1). Con $n$ modus ponens dalle ipotesi $A_1, \dots, A_n$ si ottiene $T\vdash A$. $\square$
+
+</details>
+
+> [!WARNING]
+> **Attenzione:** nel calcolo alla Hilbert il teorema di deduzione **non** è una regola: è un teorema *sul* calcolo (un metateorema). Negli esercizi lo si usa per accorciare le deduzioni, ma ogni sua applicazione si potrebbe tradurre in una deduzione esplicita, molto più lunga.
+
+✅ **Verifica veloce (Complementi).** Conseguenza, tautologia dell'implicazione e insoddisfacibilità della congiunzione con la negazione sono la stessa cosa; soddisfacibile, coerente e non banale anche. I problemi combinatori si codificano con una variabile per fatto elementare. La compattezza si dimostra estendendo la teoria variabile per variabile e dà de Bruijn–Erdős, l'estensione degli ordini e König. La conseguenza da teorie enumerabili è semidecidibile, e decidibile se la teoria è completa. Nel calcolo alla Hilbert, deduzione più Kalmár più compattezza danno la completezza.

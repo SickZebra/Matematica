@@ -18,6 +18,17 @@ Le formule e gli enunciati da avere sempre sotto mano, in forma compatta per il 
 - $\Gamma\models\varphi\iff\Gamma\cup\{\neg\varphi\}$ insoddisfacibile.
 - FND dalle righe vere, FNC dalle righe false; $\{\neg,\land\}$ e NAND sono adeguati.
 
+## Teorie proposizionali, compattezza, Hilbert
+
+- $A_1,\dots,A_n\models A$ $\iff$ $\models(A_1\land\dots\land A_n)\to A$ $\iff$ $A_1\land\dots\land A_n\land\neg A$ insoddisfacibile
+- $T$ soddisfacibile $\iff$ coerente $\iff$ esiste $A$ con $T\not\models A$
+- Codifiche: $\bigwedge$ per "per ogni", $\bigvee$ per "esiste"; colorabilità, cassetti, ordini totali ($n!$ modelli su $n$ elementi)
+- Compattezza: $\mathrm{FINSAT}\Rightarrow\mathrm{SAT}$; equivalente a "$T\models A\Rightarrow T_0\models A$ con $T_0$ finito"
+- Applicazioni: de Bruijn–Erdős, estensione degli ordini, lemma di König
+- $T$ enumerabile: $T\models A$ semidecidibile; se anche completa e coerente, decidibile
+- Assiomi di Hilbert: $X\to(Y\to X)$; $\ (X\to(Y\to Z))\to((X\to Y)\to(X\to Z))$; $\ (\neg X\to\neg Y)\to(Y\to X)$; regola: modus ponens
+- Deduzione: $T\cup\{B\}\vdash A\iff T\vdash B\to A$; Kalmár: $p_1^\alpha,\dots,p_k^\alpha\vdash B^\alpha$; completezza: $T\models A\iff T\vdash A$
+
 ## Quantificatori
 
 | Regola | Equivalenza |

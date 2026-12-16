@@ -61,4 +61,5 @@ Viene collegata solo la **prima** occorrenza di ogni termine in ciascuna sezione
 ## Le spunte del programma
 
 - Le caselle che spunti dal sito restano salvate **sul dispositivo** che stai usando.
-- Per renderle valide ovunque (iPhone, iPad, PC), chiedi a Claude di segnarle nel file: `- [x]`.
+- Per renderle valide ovunque (iPhone, iPad, PC), chiedi a Claude di segnarle nel file: `- [x]`. Le voci segnate nel file restano spuntate su tutti i dispositivi e non si possono togliere dal sito.
+- Le spunte sono legate al testo dell'argomento: se aggiungi o riordini voci nel programma, restano al loro posto. Se invece riscrivi il testo di una voce, la sua spunta locale va rimessa.

@@ -54,7 +54,7 @@ Ruolo: docente e tutor universitario di Matematica. Lingua: italiano.
   ```
   Facoltativo, prima della soluzione: `<summary>💡 Suggerimento</summary>`.
 - Difficoltà negli esercizi: ⭐ / ⭐⭐ / ⭐⭐⭐.
-- Link interni assoluti dalla radice: `/analisi-2/basi-teoria.md#_14-cambio-di-variabili-e-jacobiano`. Docsify antepone `_` agli id che iniziano con una cifra.
+- Link interni assoluti dalla radice: `/analisi-2/basi-teoria.md#_23-cambiamento-di-variabili-e-simmetrie`. Docsify antepone `_` agli id che iniziano con una cifra.
 
 ## Operazioni frequenti
 
