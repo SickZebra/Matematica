@@ -418,7 +418,7 @@ $$a\,u_{xx} + 2b\,u_{xy} + c\,u_{yy} + (\text{termini di ordine} \le 1) = 0.$$
 
 ## 📚 Complementi
 
-Approfondimenti costruiti sugli appunti del corso: le dimostrazioni complete dei teoremi di esistenza, lo studio qualitativo, le equazioni del secondo ordine (con la teoria di Sturm) e la trasformata di Laplace. Gli esercizi delle schede del corso sono nella [Parte E degli esercizi simili](/equazioni-differenziali/esami-simili.md#parte-e--dalle-schede-del-corso).
+Approfondimenti costruiti sugli appunti del corso: le dimostrazioni complete dei teoremi di esistenza, lo studio qualitativo, le equazioni del secondo ordine (con la teoria di Sturm) e la trasformata di Laplace. Gli esercizi delle schede del corso sono nella [Parte E degli esercizi simili](/equazioni-differenziali/esami-simili.md#parte-e-dalle-schede-del-corso).
 
 📖 _Fonte: appunti di F. Mondelli (A.A. 2025-2026), rielaborati e corretti._
 
