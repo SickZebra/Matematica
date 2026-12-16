@@ -7,7 +7,9 @@
 **Materiale:** [🧱 Basi di teoria](/geometria-1/basi-teoria.md) · [✅ Esami svolti](/geometria-1/esami-svolti.md) · [🏋️ Esercizi simili](/geometria-1/esami-simili.md) · [📄 Formulario](/geometria-1/formulario.md)
 
 > [!NOTE]
-> Programma ricostruito sui contenuti standard del corso. **Da verificare** sul catalogo ufficiale Sapienza (codice 1022431) e sulla pagina del docente dell'anno in corso; spunta o modifica le voci di conseguenza.
+> Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice 1022431) e sulla pagina del docente dell'anno in corso. Se mi mandi il programma ufficiale, lo sostituisco.
+>
+> La teoria completa è in [🧱 Basi di teoria](/geometria-1/basi-teoria.md) (16 mattoncini con dimostrazioni), gli esercizi di allenamento in [🏋️ Esercizi simili](/geometria-1/esami-simili.md) (12 esercizi svolti).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
