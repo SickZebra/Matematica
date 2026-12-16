@@ -9,7 +9,7 @@
 > [!NOTE]
 > Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice 1022383) e sulla pagina del docente dell'anno in corso. Se hai il programma ufficiale, chiedi a Claude di sostituirlo.
 >
-> Teoria in 15 mattoncini, 13 esercizi svolti e formulario completo: parti dal [percorso dei mattoncini](/equazioni-differenziali/basi-teoria.md).
+> Teoria in 15 mattoncini più 8 complementi, 31 esercizi svolti e formulario completo: parti dal [percorso dei mattoncini](/equazioni-differenziali/basi-teoria.md).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
@@ -19,20 +19,26 @@
 - [ ] Problema di Cauchy, teorema di esistenza e unicità locale
 - [ ] Lemma di Gronwall, dipendenza continua dai dati
 - [ ] Prolungamento delle soluzioni, soluzioni massimali
-- [ ] Teorema di Peano (esistenza senza unicità)
+- [ ] Teorema di Peano (esistenza senza unicità), Ascoli–Arzelà
+- [ ] Metodi elementari: lineari, separabili, Bernoulli, Riccati, omogenee, forme esatte
+- [ ] Studio qualitativo delle equazioni autonome, teorema del confronto
 
 ## Modulo 2 – Sistemi lineari
 
 - [ ] Spazio delle soluzioni, matrice wronskiana
 - [ ] Esponenziale di matrice e forma di Jordan
 - [ ] Metodo della variazione delle costanti
+- [ ] Criteri di stabilità e limitatezza, varietà stabile e instabile
+- [ ] Equazioni del secondo ordine: riduzione d'ordine, Eulero, somiglianza
+- [ ] Teoria di Sturm: separazione, confronto, oscillazione
+- [ ] Trasformata di Laplace e problemi di Cauchy
 
 ## Modulo 3 – Sistemi autonomi e stabilità
 
 - [ ] Punti di equilibrio, linearizzazione
 - [ ] Stabilità secondo Lyapunov, funzioni di Lyapunov
 - [ ] Ritratti di fase nel piano
-- [ ] Integrali primi, sistemi conservativi
+- [ ] Integrali primi, sistemi conservativi, Lotka–Volterra
 
 ## Modulo 4 – Cenni di EDP
 
