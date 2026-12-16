@@ -9,7 +9,7 @@
 > [!NOTE]
 > Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice 1022365) e sulla pagina del docente dell'anno in corso. Se hai il programma ufficiale, chiedi a Claude di sostituirlo.
 >
-> Teoria in 15 mattoncini, 13 esercizi svolti e formulario completo: parti dal [percorso dei mattoncini](/logica-matematica/basi-teoria.md).
+> Teoria in 15 mattoncini più 5 complementi di logica proposizionale, 20 esercizi svolti e formulario completo: parti dal [percorso dei mattoncini](/logica-matematica/basi-teoria.md).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
@@ -20,6 +20,9 @@
 - [ ] Forme normali, conseguenza logica
 - [ ] Calcolo dei sequenti o deduzione naturale
 - [ ] Completezza e compattezza proposizionale
+- [ ] Teorie, coerenza e codifica di problemi combinatori
+- [ ] Compattezza semantica: de Bruijn–Erdős, estensione degli ordini, König
+- [ ] Calcolo alla Hilbert: teorema di deduzione, lemma di Kalmár
 
 ## Modulo 2 – Logica del primo ordine
 

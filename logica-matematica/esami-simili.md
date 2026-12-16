@@ -340,3 +340,176 @@ $$
 > **Strategia di attacco:** è lo schema della **riduzione molti-a-uno** $K\le_mH_0$. Generalizzato, dà il **teorema di Rice**: ogni proprietà non banale della funzione calcolata da un programma è indecidibile.
 
 </details>
+
+
+---
+
+## Parte D – Dagli appunti: logica proposizionale
+
+Esercizi costruiti sugli argomenti degli appunti del corso (F. Mondelli, A.A. 2025-2026): teorie, codifiche, compattezza semantica, decidibilità e calcolo alla Hilbert. La teoria è nei [Complementi](/logica-matematica/basi-teoria.md#a1-teorie-soddisfacibilità-e-coerenza).
+
+### Esercizio 14 ⭐ Conseguenza e insoddisfacibilità
+
+Sia $T = \{p\to q,\ q\to r,\ \neg r\}$. Stabilire se $T\models\neg p$ usando la caratterizzazione con l'insoddisfacibilità, e dire se $T$ è coerente.
+
+> [!PREREQ]
+> [Teorie, soddisfacibilità e coerenza](/logica-matematica/basi-teoria.md#a1-teorie-soddisfacibilità-e-coerenza).
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+**Passo 1 – Riduzione.** $T\models\neg p$ se e solo se $(p\to q)\land(q\to r)\land\neg r\land\neg\neg p$ è insoddisfacibile.
+
+**Passo 2 – Propagazione.** Un'assegnazione che la soddisfa ha $\alpha(r) = 0$ e $\alpha(p) = 1$. Da $p\to q$ vera segue $\alpha(q) = 1$, e allora $q\to r$ vale $1\to0 = 0$. Contraddizione: è insoddisfacibile, quindi $T\models\neg p$.
+
+**Passo 3 – Coerenza.** $\alpha(p) = \alpha(q) = \alpha(r) = 0$ soddisfa $T$. Una teoria soddisfacibile è coerente.
+
+</details>
+
+---
+
+### Esercizio 15 ⭐⭐ La funzione maggioranza
+
+Sia $f\colon\{0,1\}^3\to\{0,1\}$ la funzione **maggioranza** ($f = 1$ se almeno due argomenti valgono $1$). Trovare una formula con tavola $f$ (a) in forma normale disgiuntiva; (b) con la costruzione induttiva $A = (p_1\land A_1)\lor(\neg p_1\land A_0)$.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+**(a) FND dalle righe vere.** Le righe con $f = 1$ sono $110, 101, 011, 111$:
+$$(p_1\land p_2\land\neg p_3)\lor(p_1\land\neg p_2\land p_3)\lor(\neg p_1\land p_2\land p_3)\lor(p_1\land p_2\land p_3).$$
+Semplificando, è equivalente a $(p_1\land p_2)\lor(p_1\land p_3)\lor(p_2\land p_3)$.
+
+**(b) Costruzione induttiva.** Se $p_1 = 1$, la maggioranza vale $1$ se almeno uno tra $p_2, p_3$ è vero: $A_1 = p_2\lor p_3$. Se $p_1 = 0$, servono entrambi: $A_0 = p_2\land p_3$. Quindi
+$$A = \big(p_1\land(p_2\lor p_3)\big)\lor\big(\neg p_1\land p_2\land p_3\big).$$
+
+**Verifica.** Riga $101$: il primo disgiunto vale $1\land(0\lor1) = 1$. ✓ Riga $011$: il secondo vale $1\land1\land1 = 1$. ✓ Riga $100$: il primo vale $1\land0 = 0$ e il secondo $0$, totale $0$. ✓
+
+</details>
+
+---
+
+### Esercizio 16 ⭐⭐ Contare i modelli della teoria degli ordini
+
+Sia $X = \{a, b, c\}$ e $T_X$ la teoria degli ordini totali stretti su $X$.
+1. Quante variabili ha il linguaggio e quante formule ha $T_X$?
+2. Quanti modelli ha $T_X$?
+3. Quanti modelli si ottengono togliendo le formule di totalità?
+
+> [!PREREQ]
+> [Codificare problemi in logica proposizionale](/logica-matematica/basi-teoria.md#a2-codificare-problemi-in-logica-proposizionale).
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+**1.** Le variabili sono $p_{xy}$ per $x, y\in X$: $3\cdot3 = 9$. Le formule: $3$ di irriflessività; $6$ di totalità (una per coppia ordinata con $x\ne y$); $9$ di asimmetria; $27$ di transitività. In tutto $3 + 6 + 9 + 27 = 45$ formule.
+
+**2.** I modelli corrispondono agli ordini totali stretti su $3$ elementi: $3! = 6$.
+
+**3.** Restano gli **ordini parziali** stretti su $3$ elementi etichettati: sono $19$. Infatti: $1$ vuoto; $6$ con una sola coppia confrontabile; $6$ catene complete; $3$ "a V" (un elemento sotto due incomparabili) e $3$ "a V rovesciata". Totale $1 + 6 + 6 + 3 + 3 = 19$.
+
+</details>
+
+---
+
+### Esercizio 17 ⭐⭐⭐ Ogni ordine parziale si estende
+
+Dimostrare con la compattezza che ogni ordine parziale stretto $<$ su un insieme $X$ (anche non numerabile) si estende a un ordine totale stretto.
+
+> [!PREREQ]
+> [Compattezza semantica](/logica-matematica/basi-teoria.md#a3-compattezza-semantica-e-sue-applicazioni).
+
+💡 **Suggerimento:** il caso finito si fa per induzione, togliendo un elemento minimale. Poi serve una teoria i cui modelli siano le estensioni.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+**Passo 1 – Caso finito.** Se $X_0$ è finito, ha un elemento minimale $m$. Lo si mette per primo e si ordina per induzione $X_0\setminus\{m\}$: l'ordine ottenuto è totale ed estende $<$, perché nessun elemento sta sotto $m$.
+
+**Passo 2 – Teoria.** Sia $T = T_X\cup\{p_{xy} : x < y\}$. Per la biezione di A2, i modelli di $T$ sono esattamente gli ordini totali stretti su $X$ che contengono $<$.
+
+**Passo 3 – Finita soddisfacibilità.** Un $T_0\subseteq T$ finito nomina un insieme finito $X_0\subseteq X$. Per il passo 1, la restrizione di $<$ a $X_0$ si estende a un ordine totale $\prec$ su $X_0$. L'assegnazione $\alpha(p_{xy}) = 1$ se e solo se $x, y\in X_0$ e $x\prec y$ soddisfa $T_0$, perché le formule di $T_0$ parlano solo di elementi di $X_0$.
+
+**Passo 4 – Compattezza.** $T\in\mathrm{FINSAT}$, quindi $T\in\mathrm{SAT}$ (per $X$ non numerabile serve la versione con il lemma di Zorn). Un modello è l'estensione cercata. ∎
+
+</details>
+
+---
+
+### Esercizio 18 ⭐⭐⭐ Il lemma di König dalla compattezza
+
+Sia $A$ un albero binario infinito (un insieme di stringhe finite di $0$ e $1$ chiuso per prefissi). Dimostrare con la compattezza che $A$ ha un ramo infinito.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+**Passo 1 – Linguaggio.** Una variabile $p_s$ per ogni $s\in A$ ("$s$ sta sul ramo"). Sia $A_n$ l'insieme dei nodi di lunghezza $n$: è finito (al più $2^n$ elementi) e non vuoto, perché l'albero è infinito e chiuso per prefissi.
+
+**Passo 2 – Teoria $T_A$.**
+- $\bigvee_{s\in A_n}p_s$ per ogni $n$ (a ogni livello c'è un nodo del ramo);
+- $\neg(p_s\land p_t)$ per $s\ne t$ dello stesso livello (al più uno);
+- $p_s\to p_{s'}$ se $s'$ è il padre di $s$ (il ramo è chiuso per prefissi).
+
+**Passo 3 – Finita soddisfacibilità.** Un $T_0$ finito nomina livelli $\le N$. Poiché ci sono nodi di ogni lunghezza, scelgo $s\in A_N$ e rendo vere esattamente le $p_t$ con $t$ prefisso di $s$: tutte le formule di $T_0$ sono vere.
+
+**Passo 4 – Conclusione.** Per compattezza $T_A$ ha un modello $\alpha$. L'insieme $\{s : \alpha(p_s) = 1\}$ contiene esattamente un nodo per livello ed è chiuso per prefissi: è un ramo infinito. ∎
+
+> [!TIP]
+> **Intuizione:** l'ipotesi "a ramificazione finita" serve per scrivere la prima famiglia come disgiunzioni **finite**. Per un albero con un nodo di grado infinito il lemma è falso: una radice con infiniti figli, ciascuno con un ramo di lunghezza diversa, non ha rami infiniti.
+
+</details>
+
+---
+
+### Esercizio 19 ⭐⭐ Decidibilità di una teoria completa
+
+Sia $T$ una teoria computabilmente enumerabile, coerente e semanticamente completa. Descrivere un algoritmo che, data $A$, decide se $T\models A$. Perché senza completezza si ottiene solo una semidecisione?
+
+> [!PREREQ]
+> [Algoritmi e decidibilità](/logica-matematica/basi-teoria.md#a4-algoritmi-e-decidibilità).
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+**Passo 1 – Semidecisione.** Elenco $T = \{A_0, A_1, \dots\}$. Al passo $n$ controllo con la tavola di verità se $\{A_0, \dots, A_n\}\models A$ (è un controllo finito). Per compattezza, se $T\models A$ prima o poi la risposta è "sì".
+
+**Passo 2 – Due ricerche in parallelo.** Alterno un passo della ricerca per $A$ e uno per $\neg A$. Per la completezza, $T\models A$ oppure $T\models\neg A$: una delle due ricerche termina. Per la coerenza non terminano entrambe. Rispondo "sì" se termina la prima, "no" se termina la seconda.
+
+**Passo 3 – Senza completezza.** Se $T\not\models A$ e $T\not\models\neg A$, entrambe le ricerche girano per sempre: non c'è un momento in cui si può dire "no". Si ha solo una semidecisione.
+
+</details>
+
+---
+
+### Esercizio 20 ⭐⭐ Due deduzioni alla Hilbert
+
+Nel calcolo alla Hilbert, dimostrare:
+1. $\vdash(A\to B)\to\big((B\to C)\to(A\to C)\big)$;
+2. $\vdash\neg A\to(A\to B)$.
+
+> [!PREREQ]
+> [Calcolo alla Hilbert e teorema di deduzione](/logica-matematica/basi-teoria.md#a5-il-calcolo-alla-hilbert-e-la-completezza).
+
+💡 **Suggerimento:** usa il teorema di deduzione per spostare gli antecedenti tra le ipotesi.
+
+<details>
+<summary>👁️ Tocca per mostrare lo svolgimento passo-passo</summary>
+
+**1.** Basta mostrare $A\to B,\ B\to C,\ A\vdash C$ e poi applicare tre volte il teorema di deduzione.
+1. $A$ (ipotesi)
+2. $A\to B$ (ipotesi)
+3. $B$ (MP da 1 e 2)
+4. $B\to C$ (ipotesi)
+5. $C$ (MP da 3 e 4)
+
+**2.** Basta mostrare $\neg A\vdash A\to B$.
+1. $\neg A$ (ipotesi)
+2. $\neg A\to(\neg B\to\neg A)$ (assioma 1)
+3. $\neg B\to\neg A$ (MP da 1 e 2)
+4. $(\neg B\to\neg A)\to(A\to B)$ (assioma 3, con $X = B$ e $Y = A$)
+5. $A\to B$ (MP da 3 e 4)
+
+Il teorema di deduzione dà $\vdash\neg A\to(A\to B)$.
+
+**Verifica (correttezza).** Entrambe le formule sono tautologie: la prima è la transitività dell'implicazione dell'esercizio 1; la seconda sarebbe falsa solo con $\neg A$ vera e $A\to B$ falsa, cioè con $A$ falsa e vera insieme. ✓
+
+</details>
