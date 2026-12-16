@@ -7,7 +7,9 @@
 **Materiale:** [🧱 Basi di teoria](/geometria-2/basi-teoria.md) · [✅ Esami svolti](/geometria-2/esami-svolti.md) · [🏋️ Esercizi simili](/geometria-2/esami-simili.md) · [📄 Formulario](/geometria-2/formulario.md)
 
 > [!NOTE]
-> Programma ricostruito sui contenuti standard del corso. **Da verificare** sul catalogo ufficiale Sapienza (codice 1023149) e sulla pagina del docente dell'anno in corso; spunta o modifica le voci di conseguenza.
+> Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice 1023149) e sulla pagina del docente dell'anno in corso. Se hai il programma ufficiale, chiedi a Claude di sostituirlo.
+>
+> Teoria in 17 mattoncini, 13 esercizi svolti e formulario completo: parti dal [percorso dei mattoncini](/geometria-2/basi-teoria.md).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
