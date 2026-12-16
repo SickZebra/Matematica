@@ -64,7 +64,9 @@
     'posizione potenza primo quoziente relazione relazioni restrizioni segno senza soluzione teoria ' +
     'termini tangente unicità densità derivazione omogenea omogenee classificazione proiezione azione ' +
     'anello estensione algebrica algebrico geometrica atomica canonico cardinale conservazione ' +
-    'ortogonale vettoriale invarianza stabile costanti modello script hamilton weierstrass').split(' ');
+    'ortogonale vettoriale invarianza stabile costanti modello script hamilton weierstrass ' +
+    'curva curve totale uniforme limite limiti semplice conseguenze grafico sostegno simmetria ' +
+    'simmetrie differenziabile flusso area cauchy').split(' ');
   var CROSS = /^(?:primo |secondo |terzo )?(teorema|teoremi|lemma|criterio|formula|formule|identit[aà]|disuguaglianza|principio|legge|leggi|equazione|equazioni|metodo|regola|test)\s/i;
   var LEADING = /^(per|in|che|non|nello|nella|ogni|a|ad|di|il|la|lo|le|gli|un|una|se|con|da|ben)\s/i;
 
