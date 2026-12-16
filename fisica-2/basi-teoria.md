@@ -110,7 +110,7 @@ che decade come $1/r^3$. In un campo uniforme il dipolo subisce il momento $\bol
 ## 3. Flusso e legge di Gauss
 
 > [!PREREQ]
-> [Mattoncino 2](#_2-campo-elettrico-e-sovrapposizione); integrali di superficie e teorema della divergenza: [Analisi II – Superfici](/analisi-2/basi-teoria.md#_21-superfici-e-integrali-di-superficie), [Divergenza e Stokes](/analisi-2/basi-teoria.md#_22-teoremi-della-divergenza-e-di-stokes).
+> [Mattoncino 2](#_2-campo-elettrico-e-sovrapposizione); integrali di superficie e teorema della divergenza: [Analisi II – Superfici](/analisi-2/basi-teoria.md#_30-superfici-area-e-flusso), [Divergenza e Stokes](/analisi-2/basi-teoria.md#_31-teorema-di-stokes).
 
 > [!DEF]
 > **Flusso** di $\mathbf E$ attraverso una superficie orientata $S$ con normale $\hat{\mathbf n}$:
@@ -163,7 +163,7 @@ Il campo cresce linearmente dentro ed è continuo in $r=R$.
 ## 4. Potenziale elettrostatico
 
 > [!PREREQ]
-> [Mattoncino 2](#_2-campo-elettrico-e-sovrapposizione); campi conservativi: [Analisi II – Forme differenziali](/analisi-2/basi-teoria.md#_19-forme-differenziali-e-campi-conservativi); energia potenziale: [Fisica I – Lavoro ed energia](/fisica-1/basi-teoria.md#_5-lavoro-ed-energia).
+> [Mattoncino 2](#_2-campo-elettrico-e-sovrapposizione); campi conservativi: [Analisi II – Forme differenziali](/analisi-2/basi-teoria.md#_20-forme-differenziali-lavoro-e-forme-esatte); energia potenziale: [Fisica I – Lavoro ed energia](/fisica-1/basi-teoria.md#_5-lavoro-ed-energia).
 
 > [!THM]
 > **Il campo elettrostatico è conservativo.** $\nabla\times\mathbf E=\mathbf 0$ e, per ogni curva chiusa $\gamma$, $\oint_\gamma\mathbf E\cdot\mathrm d\mathbf l=0$.
@@ -338,7 +338,7 @@ $$
 ## 9. Circuiti in corrente continua e circuiti RC
 
 > [!PREREQ]
-> [Mattoncini 6](#_6-condensatori-ed-energia-elettrostatica) e [8](#_8-corrente-elettrica-e-legge-di-ohm); equazioni lineari del primo ordine: [Analisi II](/analisi-2/basi-teoria.md#_23-esistenza-e-unicità).
+> [Mattoncini 6](#_6-condensatori-ed-energia-elettrostatica) e [8](#_8-corrente-elettrica-e-legge-di-ohm); equazioni lineari del primo ordine: [Analisi II](/analisi-2/basi-teoria.md#a5-equazioni-differenziali-esistenza-e-unicità).
 
 **Forza elettromotrice** di un generatore: lavoro per unità di carica fatto da forze non elettrostatiche, $\mathcal E=\oint\mathbf E_{\text{nc}}\cdot\mathrm d\mathbf l$. Un generatore reale ha una resistenza interna $r$: $\Delta V=\mathcal E-rI$.
 
@@ -407,7 +407,7 @@ il suo segno rivela il segno dei portatori.
 ## 11. Legge di Biot e Savart e legge di Ampère
 
 > [!PREREQ]
-> [Mattoncino 10](#_10-forza-di-lorentz); teorema di Stokes: [Analisi II](/analisi-2/basi-teoria.md#_22-teoremi-della-divergenza-e-di-stokes).
+> [Mattoncino 10](#_10-forza-di-lorentz); teorema di Stokes: [Analisi II](/analisi-2/basi-teoria.md#_31-teorema-di-stokes).
 
 > [!THM]
 > **Biot–Savart.** Un circuito con corrente stazionaria $I$ genera

@@ -7,54 +7,76 @@
 **Materiale:** [🧱 Basi di teoria](/analisi-2/basi-teoria.md) · [✅ Esami svolti](/analisi-2/esami-svolti.md) · [🏋️ Esercizi simili](/analisi-2/esami-simili.md) · [📄 Formulario](/analisi-2/formulario.md)
 
 > [!NOTE]
-> Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice 10599698) e sulla pagina del docente dell'anno in corso. Se hai il programma ufficiale, chiedi a Claude di sostituirlo.
+> Programma allineato alle dispense del corso: A. Garroni, A. Malusa, *Appunti di Analisi Matematica II* (Sapienza, rev. 19/12/2023), 9 capitoli. Se il docente del tuo canale indica variazioni, chiedi a Claude di aggiornare la lista.
 >
-> La teoria completa è in [🧱 Basi di teoria](/analisi-2/basi-teoria.md) (24 mattoncini, tutti e cinque i moduli), gli esercizi in [🏋️ Esercizi simili](/analisi-2/esami-simili.md) (15 esercizi svolti).
+> La teoria è in [🧱 Basi di teoria](/analisi-2/basi-teoria.md) (33 mattoncini, uno o più per paragrafo delle dispense, con riassunti, dimostrazioni a scomparsa e verifiche veloci), gli esercizi in [🏋️ Esercizi simili](/analisi-2/esami-simili.md) (24 esercizi svolti, ordinati per capitolo).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
 
-## Modulo 1 – Calcolo differenziale in più variabili
+## Capitolo 1 – Curve
 
-- [ ] Topologia di $\R^n$: aperti, chiusi, compatti
-- [ ] Limiti e continuità in più variabili
-- [ ] Derivate parziali, direzionali, differenziabilità
-- [ ] Teorema del differenziale totale, gradiente
-- [ ] Derivate di ordine superiore, teorema di Schwarz, formula di Taylor
-- [ ] Massimi e minimi liberi: matrice Hessiana
+- [ ] Curve parametriche, curve equivalenti e orientate
+- [ ] Curve regolari, versore tangente, curve regolari a tratti
+- [ ] Lunghezza, curve rettificabili, ascissa curvilinea
+- [ ] Insiemi connessi per archi, valori intermedi
+
+## Capitolo 2 – Funzioni, limiti e continuità
+
+- [ ] Limiti in più variabili e teorema ponte sulle curve
+- [ ] Insiemi di livello, limiti all'infinito, funzioni vettoriali e complesse
+
+## Capitolo 3 – Calcolo differenziale per funzioni scalari
+
+- [ ] Derivate parziali e direzionali, differenziabilità, formula del gradiente
+- [ ] Teorema del differenziale totale, teorema di Lagrange
+- [ ] Derivate seconde, teorema di Schwarz, formula di Taylor
+- [ ] Massimi e minimi liberi: Hessiana, autovalori, minori di nord-ovest
+- [ ] Integrali dipendenti da un parametro
+
+## Capitolo 4 – Funzioni vettoriali
+
+- [ ] Matrice Jacobiana, differenziabilità delle funzioni composte
+- [ ] Diffeomorfismi, invertibilità locale, Hadamard–Caccioppoli
 - [ ] Teorema della funzione implicita (Dini)
-- [ ] Massimi e minimi vincolati: moltiplicatori di Lagrange
+- [ ] Varietà differenziabili, spazio tangente e normale
+- [ ] Estremi vincolati: moltiplicatori di Lagrange
 
-## Modulo 2 – Successioni e serie di funzioni
+## Capitolo 5 – Derivata complessa e serie di potenze
 
-- [ ] Convergenza puntuale e uniforme
-- [ ] Serie di potenze, raggio di convergenza
-- [ ] Serie di Fourier (cenni)
+- [ ] Derivata complessa, equazioni di Cauchy–Riemann, funzioni olomorfe
+- [ ] Serie di potenze, raggio di convergenza, funzioni analitiche, prolungamento analitico
 
-## Modulo 3 – Integrazione multipla
+## Capitolo 6 – Integrali curvilinei e forme differenziali
 
-- [ ] Integrali doppi: domini normali, formule di riduzione
-- [ ] Cambio di variabili e Jacobiano, coordinate polari
-- [ ] Integrali tripli: per fili e per strati
-- [ ] Coordinate cilindriche e sferiche
-- [ ] Integrali impropri in più variabili
+- [ ] Integrali curvilinei di funzioni
+- [ ] Lavoro, 1-forme differenziali, forme esatte
+- [ ] Forme chiuse, rotore, insiemi stellati, omotopia e semplice connessione
 
-## Modulo 4 – Curve, superfici e forme differenziali
+## Capitolo 7 – Integrali doppi
 
-- [ ] Curve regolari, lunghezza, integrali curvilinei di prima specie
-- [ ] Forme differenziali, lavoro, forme chiuse ed esatte
-- [ ] Teorema di Gauss-Green nel piano
-- [ ] Superfici regolari, area, integrali di superficie
-- [ ] Teorema della divergenza e teorema di Stokes
+- [ ] Integrali doppi su domini normali e scomponibili
+- [ ] Cambiamento di variabili, coordinate polari, simmetrie
+- [ ] Formule di Gauss–Green, Stokes e divergenza nel piano, calcolo di aree
 
-## Modulo 5 – Equazioni differenziali ordinarie (cenni)
+## Capitolo 8 – Analisi complessa
 
-- [ ] Esistenza e unicità (Cauchy)
-- [ ] Equazioni lineari del secondo ordine a coefficienti costanti
+- [ ] Integrale curvilineo complesso, indice di avvolgimento
+- [ ] Teorema di Cauchy–Goursat, primitive
+- [ ] Formula di Cauchy, olomorfe e analitiche, Morera, Liouville, teorema fondamentale dell'algebra
+- [ ] Singolarità isolate, serie di Laurent
+- [ ] Residui, teorema dei residui, calcolo di integrali reali
+
+## Capitolo 9 – Superfici e integrali in tre dimensioni
+
+- [ ] Superfici regolari, area, integrali superficiali, flusso, orientabilità
+- [ ] Teorema di Stokes
+- [ ] Integrali tripli, coordinate cilindriche e sferiche
+- [ ] Teorema della divergenza
 
 ## 📌 Info sull'esame
 
-- **Docente / canale:** _da compilare_
+- **Docente / canale:** _da compilare_ (le dispense sono di A. Garroni e A. Malusa)
 - **Modalità:** _scritto + orale? esoneri? durata?_
-- **Libri e dispense consigliati:** _da compilare_
+- **Libri e dispense consigliati:** A. Garroni, A. Malusa, *Appunti di Analisi Matematica II* (dispense del corso, su Moodle Sapienza)
 - **Cosa chiede spesso il docente all'orale:** _da compilare_

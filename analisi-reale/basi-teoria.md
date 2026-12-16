@@ -237,7 +237,7 @@ Poiché $\int2g < \infty$, si semplifica: $\limsup\int\abs{f_n - f}\le0$. $\squa
 ## 9. Fubini e Tonelli
 
 > [!PREREQ]
-> [Beppo Levi e convergenza dominata](#_7-convergenza-dominata), Analisi II: [integrali doppi](/analisi-2/basi-teoria.md#_13-integrali-doppi).
+> [Beppo Levi e convergenza dominata](#_7-convergenza-dominata), Analisi II: [integrali doppi](/analisi-2/basi-teoria.md#_22-integrali-doppi).
 
 > [!THM]
 > **Teorema di Tonelli.** Se $f\ge0$ è misurabile su $X\times Y$ (spazi $\sigma$-finiti), allora
@@ -367,7 +367,7 @@ e l'ultimo termine è $\ge4d^2$ per la convessità. Quindi $(y_n)$ è di Cauchy;
 ## 14. Sistemi ortonormali e Parseval
 
 > [!PREREQ]
-> [Proiezione](#_13-spazi-di-hilbert-e-proiezione), Analisi II: [serie di Fourier](/analisi-2/basi-teoria.md#_11-serie-di-fourier).
+> [Proiezione](#_13-spazi-di-hilbert-e-proiezione), Analisi II: [serie di Fourier](/analisi-2/basi-teoria.md#a3-serie-di-fourier).
 
 > [!THM]
 > **Disuguaglianza di Bessel.** Se $(e_k)$ è ortonormale, $\displaystyle\sum_k\abs{\langle x, e_k\rangle}^2\le\norm x^2$.

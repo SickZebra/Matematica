@@ -39,7 +39,7 @@ La teoria è costruita **a mattoncini**: ogni argomento richiama esplicitamente 
 ## 1. Problema di Cauchy e forma integrale
 
 > [!PREREQ]
-> Analisi I: teorema fondamentale del calcolo. Analisi II: [continuità in più variabili](/analisi-2/basi-teoria.md#_2-limiti-e-continuità).
+> Analisi I: teorema fondamentale del calcolo. Analisi II: [continuità in più variabili](/analisi-2/basi-teoria.md#_5-limiti-e-continuità-in-più-variabili).
 
 > [!DEF]
 > Sia $\Omega\subseteq\R\times\R^n$ aperto e $f : \Omega\to\R^n$ continua. Una **soluzione** del problema di Cauchy
@@ -60,7 +60,7 @@ La teoria è costruita **a mattoncini**: ogni argomento richiama esplicitamente 
 ## 2. Esistenza e unicità locale
 
 > [!PREREQ]
-> [Forma integrale](#_1-problema-di-cauchy-e-forma-integrale), Analisi II: [convergenza uniforme](/analisi-2/basi-teoria.md#_9-convergenza-puntuale-e-uniforme).
+> [Forma integrale](#_1-problema-di-cauchy-e-forma-integrale), Analisi II: [convergenza uniforme](/analisi-2/basi-teoria.md#a1-convergenza-puntuale-e-uniforme).
 
 > [!DEF]
 > $f$ è **localmente lipschitziana in $\vec y$** (uniformemente in $t$) se per ogni compatto $K\subseteq\Omega$ esiste $L$ con
@@ -254,7 +254,7 @@ $$e^{tA} = e^{\alpha t}\begin{pmatrix} \cos\beta t & -\sin\beta t \\ \sin\beta t
 ## 10. Equilibri e linearizzazione
 
 > [!PREREQ]
-> [Esponenziale di matrice](#_8-esponenziale-di-matrice), Analisi II: [differenziabilità e Jacobiana](/analisi-2/basi-teoria.md#_4-differenziale-totale-e-regola-della-catena).
+> [Esponenziale di matrice](#_8-esponenziale-di-matrice), Analisi II: [differenziabilità e Jacobiana](/analisi-2/basi-teoria.md#_8-formula-del-gradiente-e-differenziale-totale).
 
 > [!DEF]
 > Un sistema è **autonomo** se $\vec y\,' = f(\vec y)$ (non dipende da $t$). Un **equilibrio** è un punto $\vec y^*$ con $f(\vec y^*) = \vec 0$: la funzione costante $\vec y\equiv\vec y^*$ è soluzione. Le **orbite** sono le immagini delle soluzioni nello spazio delle fasi; per l'unicità due orbite non si intersecano.
@@ -276,7 +276,7 @@ $$e^{tA} = e^{\alpha t}\begin{pmatrix} \cos\beta t & -\sin\beta t \\ \sin\beta t
 ## 11. Stabilità secondo Lyapunov
 
 > [!PREREQ]
-> [Equilibri](#_10-equilibri-e-linearizzazione), Analisi II: [regola della catena](/analisi-2/basi-teoria.md#_4-differenziale-totale-e-regola-della-catena).
+> [Equilibri](#_10-equilibri-e-linearizzazione), Analisi II: [regola della catena](/analisi-2/basi-teoria.md#_8-formula-del-gradiente-e-differenziale-totale).
 
 > [!DEF]
 > L'equilibrio $\vec y^*$ è:
@@ -355,7 +355,7 @@ Per $\vec y\,' = A\vec y$ con $A\in\R^{2\times2}$, posti $\tau = \operatorname{t
 ## 14. Classificazione delle EDP del secondo ordine
 
 > [!PREREQ]
-> Analisi II: [derivate parziali e Schwarz](/analisi-2/basi-teoria.md#_5-derivate-seconde-schwarz-taylor), Geometria: [segnatura di una forma quadratica](/geometria-1/basi-teoria.md#_6-teorema-di-sylvester-e-segnatura).
+> Analisi II: [derivate parziali e Schwarz](/analisi-2/basi-teoria.md#_9-derivate-seconde-schwarz-e-taylor), Geometria: [segnatura di una forma quadratica](/geometria-1/basi-teoria.md#_6-teorema-di-sylvester-e-segnatura).
 
 Un'EDP lineare del secondo ordine in due variabili è
 $$a\,u_{xx} + 2b\,u_{xy} + c\,u_{yy} + (\text{termini di ordine} \le 1) = 0.$$
@@ -377,7 +377,7 @@ $$a\,u_{xx} + 2b\,u_{xy} + c\,u_{yy} + (\text{termini di ordine} \le 1) = 0.$$
 ## 15. Trasporto, calore, onde
 
 > [!PREREQ]
-> [Classificazione](#_14-classificazione-delle-edp-del-secondo-ordine), Analisi II: [serie di Fourier](/analisi-2/basi-teoria.md#_11-serie-di-fourier).
+> [Classificazione](#_14-classificazione-delle-edp-del-secondo-ordine), Analisi II: [serie di Fourier](/analisi-2/basi-teoria.md#a3-serie-di-fourier).
 
 > [!THM]
 > **Equazione del trasporto.** $u_t + c\,u_x = 0$, $u(x, 0) = g(x)$ ha soluzione
@@ -395,7 +395,7 @@ $$a\,u_{xx} + 2b\,u_{xy} + c\,u_{yy} + (\text{termini di ordine} \le 1) = 0.$$
 > **Equazione del calore su un intervallo (separazione delle variabili).** $u_t = u_{xx}$ su $(0, \pi)$, con $u(0,t) = u(\pi,t) = 0$ e $u(x,0) = g(x) = \sum_kb_k\sin(kx)$:
 > $$u(x, t) = \sum_{k\ge1}b_k\,e^{-k^2t}\sin(kx).$$
 
-**Derivazione.** Cercando $u = X(x)T(t)$: $\frac{T'}{T} = \frac{X''}{X} = -\lambda$. Le condizioni al bordo danno $X = \sin(kx)$ con $\lambda = k^2$, e allora $T = e^{-k^2t}$. Per linearità si sommano i modi e si impone il dato con la [serie di Fourier di soli seni](/analisi-2/basi-teoria.md#_11-serie-di-fourier). $\square$
+**Derivazione.** Cercando $u = X(x)T(t)$: $\frac{T'}{T} = \frac{X''}{X} = -\lambda$. Le condizioni al bordo danno $X = \sin(kx)$ con $\lambda = k^2$, e allora $T = e^{-k^2t}$. Per linearità si sommano i modi e si impone il dato con la [serie di Fourier di soli seni](/analisi-2/basi-teoria.md#a3-serie-di-fourier). $\square$
 
 > [!NOTE]
 > **Soluzione fondamentale del calore** su $\R$: $\Phi(x, t) = \dfrac{1}{\sqrt{4\pi t}}e^{-x^2/(4t)}$, e $u = \Phi(\cdot, t) * g$. Il calore ha velocità di propagazione **infinita** e regolarizza istantaneamente il dato; le onde hanno velocità finita $c$ e trasportano le singolarità.
