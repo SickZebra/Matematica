@@ -37,7 +37,7 @@ La teoria è costruita **a mattoncini**: ogni argomento richiama esplicitamente 
 ## 1. Grandezze fisiche e vettori
 
 > [!PREREQ]
-> Analisi I: derivate e integrali, [teorema fondamentale del calcolo integrale](rif:analisi-2/teorema-fondamentale-del-calcolo-integrale). Geometria: vettori di $\R^3$, [base canonica](rif:geometria-1/base-e-dimensione).
+> Analisi I: derivate e integrali, [teorema fondamentale del calcolo](rif:analisi-reale/teorema-fondamentale-del-calcolo). Geometria: vettori di $\R^3$, [base canonica](rif:geometria-1/base-e-dimensione).
 
 > [!DEF]
 > **Unità SI fondamentali (meccanica e termodinamica).** Lunghezza in metri ($\mathrm{m}$), massa in chilogrammi ($\mathrm{kg}$), tempo in secondi ($\mathrm{s}$), temperatura in kelvin ($\mathrm{K}$), quantità di sostanza in moli ($\mathrm{mol}$). Le altre sono derivate: per esempio $1\,\mathrm{N} = 1\,\mathrm{kg\,m/s^2}$ e $1\,\mathrm{J} = 1\,\mathrm{N\,m}$.

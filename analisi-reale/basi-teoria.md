@@ -415,7 +415,6 @@ e l'ultimo termine è $\ge4d^2$ per la convessità. Quindi $(y_n)$ è di Cauchy;
 > [Assoluta continuità](#_15-variazione-limitata-e-assoluta-continuità), [convergenza dominata](#_7-convergenza-dominata).
 
 > [!THM]
-> <!-- rif: locale -->
 > **Teorema fondamentale del calcolo (Lebesgue).**
 > 1. Se $g\in L^1(a,b)$ e $F(x) = \int_a^xg$, allora $F$ è AC e $F' = g$ q.o.
 > 2. Se $F$ è AC su $[a,b]$, allora $F'$ esiste q.o., $F'\in L^1$ e $F(x) = F(a) + \int_a^xF'$.
