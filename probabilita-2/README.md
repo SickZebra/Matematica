@@ -7,7 +7,9 @@
 **Materiale:** [🧱 Basi di teoria](/probabilita-2/basi-teoria.md) · [✅ Esami svolti](/probabilita-2/esami-svolti.md) · [🏋️ Esercizi simili](/probabilita-2/esami-simili.md) · [📄 Formulario](/probabilita-2/formulario.md)
 
 > [!NOTE]
-> Programma ricostruito sui contenuti standard del corso. **Da verificare** sul catalogo ufficiale Sapienza (codice 1051922) e sulla pagina del docente dell'anno in corso; spunta o modifica le voci di conseguenza.
+> Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice 1051922) e sulla pagina del docente dell'anno in corso. Se hai il programma ufficiale, chiedi a Claude di sostituirlo.
+>
+> Teoria in 16 mattoncini, 12 esercizi svolti e formulario completo: parti dal [percorso dei mattoncini](/probabilita-2/basi-teoria.md).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
