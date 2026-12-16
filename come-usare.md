@@ -24,6 +24,20 @@ Il sito è un repository GitHub, quindi Claude può modificarlo anche quando non
 
 Le regole di stile (formule LaTeX, riquadri, soluzioni a scomparsa) sono scritte nel file `CLAUDE.md`, quindi ogni sessione le segue in automatico.
 
+## Rimandi cliccabili: seguire le catene
+
+Ogni volta che nel testo compare il nome di una definizione o di un teorema (per esempio *autovalori*, *teorema di Lagrange*, *lemma di Fatou*), la parola è **sottolineata a puntini**: viola per le definizioni, blu per i teoremi.
+
+- **Tocca la parola:** si apre una scheda in basso con l'enunciato, senza lasciare la pagina.
+- Dentro la scheda i rimandi sono a loro volta tappabili: segui la catena e torna indietro con **←**. La **✕** (o un tocco fuori) chiude tutto.
+- **Prerequisiti:** i mattoncini che servono prima, già tappabili.
+- **Usato in:** dove quella definizione o quel teorema viene richiamato (teoria di tutte le materie, formulario, esercizi). È il collegamento all'indietro.
+- **📖 Apri nel testo** porta al riquadro dentro la teoria, evidenziato.
+- I link a una sezione della teoria (quelli con ⧉) aprono un'anteprima: prerequisiti ed elenco di definizioni e teoremi della sezione.
+- In fondo a ogni riquadro della teoria c'è il pulsante **🔗 Usato in N punti**.
+
+Viene collegata solo la **prima** occorrenza di ogni termine in ciascuna sezione, così il testo resta leggibile. Funziona anche offline: le pagine di teoria vengono salvate alla prima apertura del sito.
+
 ## Riquadri disponibili
 
 > [!DEF]

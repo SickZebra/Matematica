@@ -50,7 +50,7 @@ La teoria è costruita **a mattoncini**: ogni argomento richiama esplicitamente 
 ## 1. Problema di Cauchy e forma integrale
 
 > [!PREREQ]
-> Analisi I: teorema fondamentale del calcolo. Analisi II: [continuità in più variabili](/analisi-2/basi-teoria.md#_5-limiti-e-continuità-in-più-variabili).
+> Analisi: [teorema fondamentale del calcolo](rif:analisi-reale/teorema-fondamentale-del-calcolo). Analisi II: [continuità in più variabili](/analisi-2/basi-teoria.md#_5-limiti-e-continuità-in-più-variabili).
 
 > [!DEF]
 > Sia $\Omega\subseteq\R\times\R^n$ aperto e $f : \Omega\to\R^n$ continua. Una **soluzione** del problema di Cauchy

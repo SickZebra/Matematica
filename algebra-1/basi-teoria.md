@@ -483,6 +483,7 @@ Sia $\abs G = p^am$ con $p$ primo e $p\nmid m$. Un **$p$-sottogruppo di Sylow** 
 > Un'estensione finita $K\subseteq L$ è **di Galois** se è il campo di spezzamento di un polinomio separabile (senza radici multiple). Il **gruppo di Galois** $\operatorname{Gal}(L/K)$ è il gruppo degli automorfismi di $L$ che fissano $K$.
 
 > [!THM]
+> <!-- rif: alias = teorema fondamentale della teoria di Galois, teorema fondamentale di Galois, corrispondenza di Galois -->
 > **Teorema fondamentale (enunciato).** Se $L/K$ è di Galois con gruppo $G$:
 > - $\abs G = [L:K]$;
 > - c'è una biezione che **inverte le inclusioni** tra sottogruppi $H\le G$ e campi intermedi $K\subseteq F\subseteq L$, data da $H\mapsto L^H$ (gli elementi fissati da $H$), con $[L:L^H] = \abs H$;

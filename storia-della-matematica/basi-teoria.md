@@ -150,7 +150,7 @@ Archimede non somma una serie infinita: dimostra per esaustione che l'area non p
 ## 5. Apollonio e Diofanto
 
 > [!PREREQ]
-> [Mattoncino 3](#_3-euclide-e-gli-elementi); coniche: [Geometria I](/geometria-1/README.md).
+> [Mattoncino 3](#_3-euclide-e-gli-elementi); coniche: [Geometria I – Coniche](/geometria-1/basi-teoria.md#_11-coniche).
 
 **Apollonio di Perga** (c. 262–190 a.C.), le *Coniche* in 8 libri: ne restano 7 (i libri V–VII solo in traduzione araba). Ottiene tutte le coniche come sezioni di **un solo** cono a due falde, variando l'inclinazione del piano, e introduce i nomi **ellisse**, **parabola**, **iperbole**. Le proprietà sono espresse con relazioni tra aree, l'equivalente geometrico delle nostre equazioni: ad esempio la parabola soddisfa $y^2=px$, con "parabola" che significa "applicazione esatta" dell'area.
 
@@ -307,7 +307,7 @@ $$
 ## 12. Il rigore in analisi
 
 > [!PREREQ]
-> [Mattoncino 10](#_10-newton-leibniz-e-il-calcolo); [Analisi reale](/analisi-reale/README.md).
+> [Mattoncino 10](#_10-newton-leibniz-e-il-calcolo); [Analisi reale – Riemann e Lebesgue](/analisi-reale/basi-teoria.md#_8-riemann-e-lebesgue).
 
 Nel Settecento il calcolo è usato con grande successo ma senza definizioni precise. Nell'Ottocento i problemi aperti (serie di Fourier, funzioni "patologiche") costringono a rifondarlo.
 
@@ -330,7 +330,7 @@ con $0<a<1$, $b$ intero dispari e $ab>1+\frac{3\pi}{2}$.
 ## 13. Le geometrie non euclidee
 
 > [!PREREQ]
-> [Euclide](#_3-euclide-e-gli-elementi); [Geometria II – Curvatura di Gauss](/geometria-2/README.md).
+> [Euclide](#_3-euclide-e-gli-elementi); [Geometria II – Curvatura di Gauss](/geometria-2/basi-teoria.md#_17-superfici-e-curvatura-di-gauss).
 
 **Il problema del quinto postulato.** Per duemila anni si cercò di dimostrarlo dagli altri quattro. Molti tentativi lo sostituivano inconsapevolmente con un enunciato equivalente, ad esempio quello di Playfair: *per un punto esterno a una retta passa una sola parallela*.
 
@@ -353,7 +353,7 @@ con $0<a<1$, $b$ intero dispari e $ab>1+\frac{3\pi}{2}$.
 ## 14. Galois e l'algebra astratta
 
 > [!PREREQ]
-> [Mattoncino 8](#_8-le-equazioni-di-terzo-e-quarto-grado); gruppi: [Algebra I](/algebra-1/README.md).
+> [Mattoncino 8](#_8-le-equazioni-di-terzo-e-quarto-grado); gruppi: [Algebra I – Gruppi e sottogruppi](/algebra-1/basi-teoria.md#_4-gruppi-e-sottogruppi), [teorema fondamentale di Galois](rif:algebra-1/teorema-fondamentale).
 
 **Il problema della quintica.** Dopo il 1545 si cercò per quasi tre secoli una formula per radicali per il quinto grado. **Lagrange** (1770–71) capì che il successo per i gradi $\le4$ dipendeva da come le funzioni delle radici si comportano sotto **permutazione**.
 
