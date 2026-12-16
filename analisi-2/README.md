@@ -7,7 +7,9 @@
 **Materiale:** [🧱 Basi di teoria](/analisi-2/basi-teoria.md) · [✅ Esami svolti](/analisi-2/esami-svolti.md) · [🏋️ Esercizi simili](/analisi-2/esami-simili.md) · [📄 Formulario](/analisi-2/formulario.md)
 
 > [!NOTE]
-> Programma ricostruito sui contenuti standard del corso. **Da verificare** sul catalogo ufficiale Sapienza (codice 10599698) e sulla pagina del docente dell'anno in corso; spunta o modifica le voci di conseguenza.
+> Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice 10599698) e sulla pagina del docente dell'anno in corso. Se hai il programma ufficiale, chiedi a Claude di sostituirlo.
+>
+> La teoria completa è in [🧱 Basi di teoria](/analisi-2/basi-teoria.md) (24 mattoncini, tutti e cinque i moduli), gli esercizi in [🏋️ Esercizi simili](/analisi-2/esami-simili.md) (15 esercizi svolti).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
