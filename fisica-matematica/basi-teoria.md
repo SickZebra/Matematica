@@ -96,7 +96,7 @@ Il termine di bordo è nullo perché $\eta$ si annulla agli estremi. L'integrale
 ## 3. Trasformata di Legendre
 
 > [!PREREQ]
-> Convessità e funzione inversa: [Analisi II – Funzione implicita](/analisi-2/basi-teoria.md#_7-funzione-implicita-dini).
+> Convessità e funzione inversa: [Analisi II – Funzione implicita](/analisi-2/basi-teoria.md#_14-funzione-implicita-dini).
 
 > [!DEF]
 > Sia $f:\R^n\to\R$ di classe $C^2$ con hessiana definita positiva (strettamente convessa). La sua **trasformata di Legendre** è
@@ -202,7 +202,7 @@ $$
 ## 6. Teorema di Liouville
 
 > [!PREREQ]
-> [Mattoncino 4](#_4-equazioni-di-hamilton); cambio di variabili e divergenza: [Analisi II – Jacobiano](/analisi-2/basi-teoria.md#_14-cambio-di-variabili-e-jacobiano), [Liouville per i sistemi lineari](/equazioni-differenziali/basi-teoria.md#_7-spazio-delle-soluzioni-e-wronskiano).
+> [Mattoncino 4](#_4-equazioni-di-hamilton); cambio di variabili e divergenza: [Analisi II – Jacobiano](/analisi-2/basi-teoria.md#_23-cambiamento-di-variabili-e-simmetrie), [Liouville per i sistemi lineari](/equazioni-differenziali/basi-teoria.md#_7-spazio-delle-soluzioni-e-wronskiano).
 
 > [!THM]
 > **Teorema di Liouville.** Il flusso hamiltoniano $\Phi^t$ conserva il volume nello spazio delle fasi: per ogni regione misurabile $D\subset\R^{2n}$,
@@ -374,7 +374,7 @@ $$
 ## 12. Equazione delle onde
 
 > [!PREREQ]
-> [Equazioni differenziali – Trasporto, calore, onde](/equazioni-differenziali/basi-teoria.md#_15-trasporto-calore-onde); [Analisi II – Serie di Fourier](/analisi-2/basi-teoria.md#_11-serie-di-fourier).
+> [Equazioni differenziali – Trasporto, calore, onde](/equazioni-differenziali/basi-teoria.md#_15-trasporto-calore-onde); [Analisi II – Serie di Fourier](/analisi-2/basi-teoria.md#a3-serie-di-fourier).
 
 **Derivazione: corda vibrante.** Una corda di densità lineare $\mu$ e tensione $\tau$, con piccoli spostamenti trasversali $u(x,t)$. Su un tratto $\mathrm dx$ la forza verticale netta è $\tau\,(u_x(x+\mathrm dx)-u_x(x))\approx\tau u_{xx}\,\mathrm dx$. Newton dà
 $$
@@ -444,7 +444,7 @@ $$
 ## 14. Equazione di Laplace e principio del massimo
 
 > [!PREREQ]
-> [Teorema della divergenza](/analisi-2/basi-teoria.md#_22-teoremi-della-divergenza-e-di-stokes).
+> [Teorema della divergenza](/analisi-2/basi-teoria.md#_33-teorema-della-divergenza).
 
 > [!DEF]
 > $u\in C^2(\Omega)$ è **armonica** se $\Delta u=\sum_i\partial_{ii}u=0$ in $\Omega$.
