@@ -9,7 +9,7 @@
 > [!NOTE]
 > Programma ricostruito sui contenuti standard del corso: **da verificare** sul catalogo ufficiale Sapienza (codice 1022367) e sulla pagina del docente dell'anno in corso. Se hai il programma ufficiale, chiedi a Claude di sostituirlo.
 >
-> La teoria completa è in [🧱 Basi di teoria](/analisi-reale/basi-teoria.md) (16 mattoncini su tutti i moduli), gli esercizi in [🏋️ Esercizi simili](/analisi-reale/esami-simili.md) (10 esercizi svolti).
+> La teoria completa è in [🧱 Basi di teoria](/analisi-reale/basi-teoria.md) (16 mattoncini su tutti i moduli, più 3 complementi), gli esercizi in [🏋️ Esercizi simili](/analisi-reale/esami-simili.md) (19 esercizi svolti) e 12 esercizi d'esame 2024–2025 in [✅ Esami svolti](/analisi-reale/esami-svolti.md).
 
 > [!TIP]
 > Tocca le caselle per segnare gli argomenti che padroneggi: la barra qui sopra e la dashboard in Home si aggiornano da sole.
@@ -28,6 +28,8 @@
 - [ ] Convergenza dominata (Lebesgue)
 - [ ] Confronto con l'integrale di Riemann
 - [ ] Teoremi di Fubini e Tonelli
+- [ ] Integrali dipendenti da un parametro: continuità e derivazione
+- [ ] Convoluzione e disuguaglianze di Young
 
 ## Modulo 3 – Spazi $L^p$
 
@@ -39,6 +41,7 @@
 ## Modulo 4 – Spazi di Hilbert e Fourier
 
 - [ ] Spazi di Hilbert, proiezione ortogonale
+- [ ] Proiezioni su convessi chiusi (iperpiani, semispazi, cono delle positive)
 - [ ] Sistemi ortonormali completi, identità di Parseval
 - [ ] Serie di Fourier in $L^2$
 

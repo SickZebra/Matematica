@@ -35,6 +35,12 @@ La teoria è costruita **a mattoncini**: ogni argomento richiama esplicitamente 
 15. [Variazione limitata e assoluta continuità](#_15-variazione-limitata-e-assoluta-continuità)
 16. [Teorema fondamentale per Lebesgue e Radon–Nikodym](#_16-teorema-fondamentale-per-lebesgue-e-radonnikodym)
 
+**📚 Complementi (dagli esercizi d'esame)**
+
+- A1. [Integrali dipendenti da un parametro](#a1-integrali-dipendenti-da-un-parametro)
+- A2. [Convoluzione](#a2-convoluzione)
+- A3. [Proiezioni su convessi chiusi: le ricette](#a3-proiezioni-su-convessi-chiusi-le-ricette)
+
 > [!TIP]
 > **Come usare questa pagina:** leggi in ordine la prima volta. I teoremi di passaggio al limite (sezioni 6–7) sono il cuore del corso: imparali con le ipotesi esatte e con un controesempio per ciascuna. Gli esercizi sono in [Esercizi simili](/analisi-reale/esami-simili.md).
 
@@ -433,3 +439,150 @@ e l'ultimo termine è $\ge4d^2$ per la convessità. Quindi $(y_n)$ è di Cauchy;
 
 > [!TIP]
 > **Intuizione:** è la versione astratta del teorema fondamentale: $F$ AC corrisponde a una misura $\nu\ll\lambda$, e $F'$ è la sua densità. In probabilità, è il teorema che garantisce l'esistenza delle densità e delle attese condizionate.
+
+---
+
+## 📚 Complementi
+
+Tre strumenti che negli scritti 2024–2025 compaiono quasi a ogni appello: gli integrali che dipendono da un parametro, la convoluzione e le proiezioni su insiemi convessi "concreti". Gli esercizi d'esame che li usano sono in [Esami svolti](/analisi-reale/esami-svolti.md).
+
+📖 _Fonte: esercizi d'esame raccolti negli appunti di F. Mondelli (A.A. 2025-2026), rielaborati e corretti._
+
+## A1. Integrali dipendenti da un parametro
+
+> [!PREREQ]
+> [Convergenza dominata](#_7-convergenza-dominata), [convergenza monotona](#_6-convergenza-monotona-e-fatou).
+
+> [!NOTE]
+> **🎯 Il mattoncino in 30 secondi.** Si studia $F(t) = \int f(x,t)\dd x$. Continuità, derivata e limiti di $F$ sono tutti passaggi al limite sotto il segno di integrale: servono **un dominante indipendente da $t$** (convergenza dominata) oppure **monotonia in $t$** (Beppo Levi).
+
+> [!THM]
+> **Continuità degli integrali dipendenti da un parametro.** Sia $T\subseteq\R$ un intervallo e $f\colon X\times T\to\R$ con:
+> 1. $x\mapsto f(x,t)$ misurabile per ogni $t$;
+> 2. $t\mapsto f(x,t)$ continua per quasi ogni $x$;
+> 3. $\abs{f(x,t)}\le g(x)$ con $g\in L^1$, per ogni $t\in T$.
+>
+> Allora $F(t) = \int f(x,t)\dd\mu(x)$ è continua su $T$.
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+Sia $t_n\to t$ in $T$. Per l'ipotesi 2, $f(x,t_n)\to f(x,t)$ per quasi ogni $x$; per l'ipotesi 3 vale $\abs{f(x,t_n)}\le g(x)$. La convergenza dominata dà $F(t_n)\to F(t)$. Poiché vale per ogni successione, $F$ è continua in $t$. $\square$
+
+</details>
+
+> [!THM]
+> **Derivabilità degli integrali dipendenti da un parametro.** Se inoltre $\partial_tf(x,t)$ esiste per quasi ogni $x$ e per ogni $t\in T$, e $\abs{\partial_tf(x,t)}\le h(x)$ con $h\in L^1$ indipendente da $t$, allora $F$ è derivabile e
+> $$F'(t) = \int\partial_tf(x,t)\dd\mu(x).$$
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+Fissato $t$ e $s_n\to0$, i rapporti incrementali sono
+$$\frac{F(t + s_n) - F(t)}{s_n} = \int\frac{f(x,t + s_n) - f(x,t)}{s_n}\dd\mu(x).$$
+Per Lagrange l'integrando vale $\partial_tf(x,\xi_n)$ per qualche $\xi_n$ tra $t$ e $t + s_n$, quindi è dominato da $h(x)$, e tende a $\partial_tf(x,t)$. Si conclude con la convergenza dominata. $\square$
+
+</details>
+
+> [!TIP]
+> **Strategia di attacco (la ricetta dello scritto):**
+> 1. **Dove è definita $F$?** Guarda dove l'integrando è integrabile (spesso un estremo del parametro è critico: $t = 0$).
+> 2. **Continuità:** cerca un dominante $g(x)$ valido per $t$ in un intervallo $[a,b]$. Basta un dominante **locale**: la continuità è una proprietà locale.
+> 3. **Derivata:** calcola $\partial_tf$ e dominala per $t\ge a > 0$ (non fino a $0$ se lì il dominante esplode).
+> 4. **Limite per $t\to\infty$:** limite puntuale dell'integrando più un dominante per $t\ge1$.
+> 5. **Derivata destra in un estremo:** scrivi il rapporto incrementale come un integrale e usa la **convergenza monotona** se è monotono in $t$; spesso viene $\pm\infty$.
+
+> [!WARNING]
+> **Attenzione:** un dominante per la derivata che vale "per $t > 0$" ma esplode per $t\to0^+$ dimostra la derivabilità solo su $(0,\infty)$. Per la derivata in $0$ serve un argomento separato, e la risposta può essere $-\infty$. Per esempio, per $F(t) = \int_0^\infty\frac{e^{-tx}}{1 + x^2}\dd x$:
+> $$\frac{F(t) - F(0)}{t} = -\int_0^\infty\frac{1 - e^{-tx}}{t}\,\frac{\dd x}{1 + x^2}\longrightarrow-\int_0^\infty\frac{x}{1 + x^2}\dd x = -\infty.$$
+
+## A2. Convoluzione
+
+> [!PREREQ]
+> [Fubini e Tonelli](#_9-fubini-e-tonelli), [Hölder](#_10-hölder-e-minkowski).
+
+> [!DEF]
+> **Convoluzione.** Per $f, g$ misurabili su $\R^n$ si pone
+> $$(f*g)(x) = \int_{\R^n}f(x - y)\,g(y)\dd y,$$
+> dove l'integrale converge. Con il cambio $y\mapsto x - y$ si vede che $f*g = g*f$.
+
+> [!THM]
+> **Disuguaglianze di Young per la convoluzione.**
+> 1. Se $f, g\in L^1$, allora $f*g$ è definita q.o., sta in $L^1$ e $\norm{f*g}_1\le\norm f_1\norm g_1$.
+> 2. Se $f\in L^1$ e $g\in L^\infty$, allora $f*g$ è definita ovunque, è uniformemente continua e $\norm{f*g}_\infty\le\norm f_1\norm g_\infty$.
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+**Punto 1.** Per Tonelli:
+$$
+\begin{aligned}
+\int\!\!\int\abs{f(x - y)}\,\abs{g(y)}\dd y\dd x &= \int\abs{g(y)}\Big(\int\abs{f(x - y)}\dd x\Big)\dd y \\
+&= \norm f_1\norm g_1 < \infty .
+\end{aligned}
+$$
+Quindi l'integrale interno è finito per quasi ogni $x$, e $\norm{f*g}_1\le\norm f_1\norm g_1$.
+
+**Punto 2.** $\abs{(f*g)(x)}\le\norm g_\infty\int\abs{f(x - y)}\dd y = \norm f_1\norm g_\infty$. Per la continuità: $\abs{(f*g)(x + h) - (f*g)(x)}\le\norm g_\infty\norm{f(\cdot + h) - f}_1\to0$, per la continuità delle traslazioni in $L^1$ (densità di $C_c$). $\square$
+
+</details>
+
+> [!TIP]
+> **Strategia di attacco per calcolare $\chi_{(a,b)}*g$:** vale $(\chi_{(a,b)}*g)(x) = \int_{x-b}^{x-a}g(u)\dd u$. Si spezza in casi secondo la posizione dell'intervallo $(x - b, x - a)$ rispetto ai punti in cui cambia la formula di $g$ (per $e^{-\abs u}$, il punto $u = 0$).
+
+## A3. Proiezioni su convessi chiusi: le ricette
+
+> [!PREREQ]
+> [Teorema della proiezione](#_13-spazi-di-hilbert-e-proiezione).
+
+> [!NOTE]
+> **🎯 Il mattoncino in 30 secondi.** Quasi tutti gli insiemi degli scritti sono definiti da **un solo vincolo lineare** $\langle f, g\rangle$ (uguale a $0$, uguale a $c$, oppure $\le0$) o dal **segno** di $f$. Per ciascun caso c'è una formula chiusa.
+
+> [!THM]
+> **Caratterizzazione della proiezione su un convesso.** Sia $C\subseteq H$ convesso, chiuso e non vuoto, e $x\in H$. Allora $y\in C$ è la proiezione di $x$ su $C$ se e solo se
+> $$\langle x - y,\ c - y\rangle\le0\quad\text{per ogni}\ c\in C.$$
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+($\Rightarrow$) Per $c\in C$ e $s\in(0,1]$, il punto $y + s(c - y)$ sta in $C$, quindi
+$$\norm{x - y}^2\le\norm{x - y - s(c - y)}^2 = \norm{x - y}^2 - 2s\langle x - y, c - y\rangle + s^2\norm{c - y}^2 .$$
+Si semplifica, si divide per $s$ e si manda $s\to0^+$: resta $\langle x - y, c - y\rangle\le0$.
+
+($\Leftarrow$) Per $c\in C$:
+$$
+\begin{aligned}
+\norm{x - c}^2 &= \norm{x - y}^2 - 2\langle x - y, c - y\rangle + \norm{c - y}^2 \\
+&\ge\norm{x - y}^2 . \qquad\square
+\end{aligned}
+$$
+
+</details>
+
+> [!THM]
+> **Formule di proiezione su vincoli lineari.** Sia $g\in H$, $g\ne0$, e $\varphi(f) = \langle f, g\rangle$.
+> 1. **Iperpiano per l'origine** $M = \{\varphi = 0\}$: è un sottospazio chiuso, $M^\perp = \operatorname{span}\{g\}$ e
+> $$P_Mf = f - \frac{\langle f, g\rangle}{\norm g^2}\,g.$$
+> 2. **Iperpiano affine** $K = \{\varphi = c\}$: è convesso e chiuso (non è un sottospazio se $c\ne0$), e $P_Kf = f - \dfrac{\langle f, g\rangle - c}{\norm g^2}\,g$. L'elemento di norma minima è $\dfrac{c}{\norm g^2}\,g$.
+> 3. **Semispazio** $S = \{\varphi\le0\}$: è convesso e chiuso, non è un sottospazio, e
+> $$P_Sf = f - \frac{\max\{\langle f, g\rangle, 0\}}{\norm g^2}\,g.$$
+> 4. **Cono delle funzioni positive** $K = \{f\ge0\ \text{q.o.}\}$ in $L^2$: è convesso e chiuso, e $P_Kf = f^+$.
+
+<details>
+<summary>📜 Dimostrazione</summary>
+
+**Chiusura.** Per Cauchy–Schwarz $\abs{\varphi(f) - \varphi(h)}\le\norm g\,\norm{f - h}$, quindi $\varphi$ è continua e le controimmagini di $\{0\}$, $\{c\}$, $(-\infty,0]$ sono chiuse. Per il cono: se $f_n\to f$ in $L^2$, una sottosuccessione converge q.o. e il limite q.o. di funzioni $\ge0$ è $\ge0$.
+
+**Formule 1–3.** In ciascun caso $x - y$ è un multiplo $\lambda g$ con $\lambda\ge0$ (o $\lambda\in\R$ per i casi 1–2) e $y$ soddisfa il vincolo con uguaglianza (se $x\notin C$). Allora per $c\in C$:
+$$\langle x - y, c - y\rangle = \lambda\big(\varphi(c) - \varphi(y)\big),$$
+che vale $0$ nei casi 1–2 e $\lambda\,\varphi(c)\le0$ nel caso 3. Per la caratterizzazione, $y$ è la proiezione.
+
+**Cono.** Per $h\ge0$: sull'insieme $\{f < 0\}$ vale $\abs{f - h}\ge\abs f$, quindi
+$$\norm{f - h}_2^2\ge\int_{\{f<0\}}f^2 = \norm{f - f^+}_2^2 . \qquad\square$$
+
+</details>
+
+> [!WARNING]
+> **Attenzione:** per mostrare che un sottospazio $M$ **non** è chiuso basta trovare un elemento della chiusura che non sta in $M$. Se $M$ è denso (per esempio contiene $C_c$), allora $\overline M = H$ e $M^\perp = \{0\}$: non serve calcolare nulla.
+
+✅ **Verifica veloce (Complementi).** Per un integrale con parametro: dominante locale per la continuità, dominante della derivata lontano dagli estremi critici, convergenza monotona per le derivate negli estremi. Per la convoluzione: Tonelli dà la stima in norma uno, la norma infinito di uno dei due dà la limitatezza. Per le proiezioni: un vincolo lineare si proietta togliendo il multiplo giusto di $g$; il cono delle positive si proietta prendendo la parte positiva.
