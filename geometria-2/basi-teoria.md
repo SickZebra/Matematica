@@ -343,7 +343,7 @@ Esempi: $p:\R\to S^1$, $t\mapsto e^{2\pi it}$; $z\mapsto z^n$ su $S^1$; $S^n\to\
 
 **🎬 In movimento.** Il laccio $\gamma$ su $S^1$ (arancione) si solleva in modo unico a un cammino $\tilde\gamma$ sull'elica $\R$ (blu) che parte da $0$. Il punto d'arrivo $\tilde\gamma(1)$ sta nella fibra $p^{-1}(1) = \Z$ ed è il numero di giri: è l'isomorfismo $\pi_1(S^1) \cong \Z$.
 
-<div class="anim" data-anim="rivestimento" data-preset="g1"></div>
+<div class="anim" id="anim-rivestimento" data-anim="rivestimento" data-preset="g1">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 **Dimostrazione.** Uso il rivestimento $p:\R\to S^1$, $p(t)=e^{2\pi it}$, con $p^{-1}(1)=\Z$.
 
