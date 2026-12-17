@@ -91,6 +91,10 @@ $$(T\vec y)(t) = \vec y_0 + \int_{t_0}^tf(s, \vec y(s))\dd s$$
 
 Per il teorema delle contrazioni (Banach–Caccioppoli) $T$ ha un unico punto fisso, che per la [forma integrale](#_1-problema-di-cauchy-e-forma-integrale) è l'unica soluzione in $X$. Le **iterate di Picard** $\vec y_{k+1} = T\vec y_k$ convergono uniformemente a essa. $\square$
 
+**🎬 In movimento.** Le iterate di Picard $y_{k+1}(t) = y_0 + \int_{t_0}^t f(s, y_k(s))\dd s$ partono dalla costante $y_0$ e si avvicinano alla soluzione (tratteggiata). Con $y' = y$ sono i polinomi di Taylor di $e^t$. Con $y' = y^2$ la convergenza avviene solo vicino a $t_0 = 0$: la soluzione $\frac{1}{1-t}$ esplode in $t = 1$, ed è per questo che il teorema è **locale**.
+
+<div class="anim" data-anim="picard" data-preset="exp"></div>
+
 > [!WARNING]
 > **Attenzione:** il teorema è **locale**. $\delta$ può essere molto piccolo, e la soluzione può non esistere per tutti i tempi anche se $f$ è $C^\infty$ su tutto $\R^2$: vedi $y' = y^2$ in [sezione 4](#_4-soluzioni-massimali-e-prolungamento).
 
@@ -331,6 +335,10 @@ Per $\vec y\,' = A\vec y$ con $A\in\R^{2\times2}$, posti $\tau = \operatorname{t
 | $\Delta > 0$, $\tau^2 = 4\Delta$ | reale doppio | nodo proprio o improprio | stabile se $\tau < 0$ |
 | $\Delta = 0$ | uno nullo | retta di equilibri | degenere |
 
+**🎬 In movimento.** Le scie blu sono soluzioni che scorrono lungo il campo; tocca un punto per tracciare la sua orbita. Per i sistemi lineari la scena mostra $\operatorname{tr}A$, $\det A$, gli autovalori e la classificazione; con **scegli A** puoi muovere i coefficienti e vedere il passaggio da nodo a fuoco a centro.
+
+<div class="anim" data-anim="ritratto-fase" data-preset="sella"></div>
+
 > [!TIP]
 > **Verso di rotazione** di un fuoco o centro: guarda il segno della componente $y'$ nel punto $(1, 0)$, cioè $a_{21}$. Se $a_{21} > 0$ le orbite girano in senso **antiorario**.
 
@@ -407,6 +415,10 @@ $$a\,u_{xx} + 2b\,u_{xy} + c\,u_{yy} + (\text{termini di ordine} \le 1) = 0.$$
 > $$u(x, t) = \sum_{k\ge1}b_k\,e^{-k^2t}\sin(kx).$$
 
 **Derivazione.** Cercando $u = X(x)T(t)$: $\frac{T'}{T} = \frac{X''}{X} = -\lambda$. Le condizioni al bordo danno $X = \sin(kx)$ con $\lambda = k^2$, e allora $T = e^{-k^2t}$. Per linearità si sommano i modi e si impone il dato con la [serie di Fourier di soli seni](/analisi-2/basi-teoria.md#a3-serie-di-fourier). $\square$
+
+**🎬 In movimento.** Con velocità iniziale nulla la formula di d'Alembert dà $u = \frac12[\varphi(x-ct) + \varphi(x+ct)]$: il profilo iniziale si divide in due metà che viaggiano in versi opposti lungo le caratteristiche $x \pm ct = \text{cost}$.
+
+<div class="anim" data-anim="dalembert" data-preset="inf"></div>
 
 > [!NOTE]
 > **Soluzione fondamentale del calore** su $\R$: $\Phi(x, t) = \dfrac{1}{\sqrt{4\pi t}}e^{-x^2/(4t)}$, e $u = \Phi(\cdot, t) * g$. Il calore ha velocità di propagazione **infinita** e regolarizza istantaneamente il dato; le onde hanno velocità finita $c$ e trasportano le singolarità.
@@ -816,6 +828,10 @@ L'hessiana è $\operatorname{diag}(k/x^2, h/y^2)$, definita positiva: $U$ è str
 $\frac{x'}{x} = h - ay$; integrando su un periodo, $\ln x(T) - \ln x(0) = 0 = hT - a\int_0^Ty$. Analogamente $\frac{y'}{y} = -k + bx$ dà $0 = -kT + b\int_0^Tx$. $\square$
 
 </details>
+
+**🎬 In movimento.** Le orbite attorno all'equilibrio $(1,1)$ sono chiuse, perché sono curve di livello dell'integrale primo: prede e predatori oscillano periodicamente, con i predatori in ritardo di fase.
+
+<div class="anim" data-anim="ritratto-fase" data-preset="lv"></div>
 
 > [!TIP]
 > **Intuizione (principio di Volterra):** se si aggiunge una pesca $-\varepsilon x$ e $-\varepsilon y$, le medie diventano $\frac{k + \varepsilon}{b}$ per le prede e $\frac{h - \varepsilon}{a}$ per i predatori: una pesca moderata **favorisce le prede**. È l'osservazione sui pesci dell'Adriatico che diede origine al modello.

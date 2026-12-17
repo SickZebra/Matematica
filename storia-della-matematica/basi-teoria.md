@@ -134,6 +134,10 @@ $$
 - **Sulla sfera e il cilindro:** la sfera ha volume e superficie pari a $\frac23$ di quelli del cilindro circoscritto. Archimede volle questa figura sulla propria tomba, che Cicerone dice di aver ritrovato nel 75 a.C.
 - **Quadratura della parabola:** il segmento parabolico è $\frac43$ del triangolo inscritto con la stessa base e lo stesso vertice.
 
+**🎬 In movimento.** Il procedimento di Archimede per $\pi$: partendo dall'esagono e raddoppiando i lati fino a $96$, i semiperimetri dei poligoni inscritti e circoscritti stringono $\pi$ tra $n\sin\frac{\pi}{n}$ e $n\tan\frac{\pi}{n}$.
+
+<div class="anim" data-anim="esaustione"></div>
+
 **La quadratura della parabola in notazione moderna.** Al primo passo c'è il triangolo $T$. Al passo successivo si aggiungono due triangoli nei segmenti rimasti, di area totale $\frac T4$, poi quattro di area totale $\frac{T}{16}$, e così via. L'area è
 $$
 T\Big(1+\frac14+\frac1{4^2}+\cdots\Big)=\frac43T .

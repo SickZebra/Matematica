@@ -326,6 +326,10 @@ No. Le curve lipschitziane e quelle $C^1$ sì (📖 Teor. 1.3.5–1.3.6), ma ci 
 
 **Esempio (non esiste).** $f(x,y) = \dfrac{xy}{x^2 + y^2}$. Lungo $y = mx$ vale $\dfrac{m}{1 + m^2}$, che dipende da $m$.
 
+**🎬 In movimento.** Il punto si avvicina all'origine lungo una retta di angolo $\theta$ o lungo una parabola $y = kx^2$. Per $\frac{xy}{x^2+y^2}$ il valore limite cambia con $\theta$ (vale $\frac12\sin 2\theta$), quindi il limite non esiste; per $\frac{x^2y}{x^4+y^2}$ tutte le rette danno $0$ ma la parabola $y = x^2$ dà $\frac12$; per $\frac{x^2y}{x^2+y^2}$ ogni cammino dà $0$, e infatti $\abs{f} \le \abs{y}$.
+
+<div class="anim" data-anim="limite-direzioni" data-preset="a"></div>
+
 > [!WARNING]
 > **Attenzione:** le rette non bastano. Per $h(x,y) = \dfrac{x^2y}{x^4 + y^2}$ il limite lungo ogni retta per l'origine è $0$, ma lungo $y = x^2$ vale $\tfrac12$. In polari: $h = \dfrac{\rho\cos^2\theta\sin\theta}{\rho^2\cos^4\theta + \sin^2\theta}$, e per $\theta$ vicino a $0$ il denominatore è piccolo: la maggiorazione **non** è uniforme in $\theta$. Il teorema ponte chiede *tutte* le curve, non solo le rette.
 
@@ -462,6 +466,10 @@ Vicino alla sella i livelli sono simili a iperboli, e il livello della sella è 
 È la restrizione alla retta $\varphi(t) = x_0 + tv$. Conseguenze geometriche, da Cauchy–Schwarz $\abs{\langle Df, v\rangle} \le \norm{Df}$:
 - $Df(x_0)$ è la direzione di **massima crescita**, e la pendenza massima vale $\norm{Df(x_0)}$;
 - $Df(x_0)$ è **ortogonale agli insiemi di livello**: lungo una curva di livello $f(\varphi(t)) = c$, quindi $\langle Df, \varphi'\rangle = 0$.
+
+**🎬 In movimento.** Trascina $P$ e guarda la freccia blu $\nabla f(P)$: è sempre perpendicolare alla curva di livello che passa per $P$. Mentre la direzione $v$ ruota, il segmento verde è la proiezione del gradiente su $v$, cioè $f_v(P) = \langle \nabla f(P), v\rangle$: massimo quando $v$ è parallelo al gradiente, nullo quando $v$ è tangente alla curva di livello.
+
+<div class="anim" data-anim="gradiente" data-preset="ell"></div>
 
 > [!WARNING]
 > **Attenzione:** la formula del gradiente può valere senza che $f$ sia differenziabile (📖 Oss. 3.1.24). Non è un test di differenziabilità: lo è solo al contrario (se fallisce, $f$ non è differenziabile).
@@ -914,6 +922,10 @@ Dunque $Df(x_0) \perp T_\Sigma(x_0)$, cioè $Df(x_0) \in N_\Sigma(x_0) = \operat
 
 **Esempio.** Max e min di $f(x,y) = xy$ su $x^2 + y^2 = 1$. Il sistema $(y, x) = \lambda(2x, 2y)$ dà $y = 2\lambda x$, $x = 2\lambda y$, quindi $x = 4\lambda^2 x$. Se $x = 0$ allora $y = 0$, fuori dal vincolo; dunque $\lambda = \pm\tfrac12$ e $y = \pm x$. I candidati sono $\big(\pm\tfrac{1}{\sqrt2}, \pm\tfrac{1}{\sqrt2}\big)$: massimo $\tfrac12$ (segni concordi), minimo $-\tfrac12$ (segni discordi). Controllo con $x = \cos t$, $y = \sin t$: $f = \tfrac12\sin 2t \in [-\tfrac12, \tfrac12]$. ✓
 
+**🎬 In movimento.** È l'esempio appena svolto: il punto percorre il vincolo $x^2 + y^2 = 1$ e si ferma nei punti in cui $\nabla f$ e $\nabla g$ sono paralleli. Proprio lì la curva di livello di $f$ (in viola scuro) è tangente al cerchio, e nel grafico in basso $\varphi \mapsto f(\cos\varphi, \sin\varphi)$ ha un massimo o un minimo.
+
+<div class="anim" data-anim="lagrange" data-preset="xy"></div>
+
 ### ✅ Verifica veloce – Capitolo 4
 
 <details>
@@ -1168,6 +1180,10 @@ Per la [derivata delle restrizioni](#_8-formula-del-gradiente-e-differenziale-to
 
 **Esempio.** $\omega = (ye^{xy} + 2x)\dd x + xe^{xy}\dd y$. Chiusa: $A_y = e^{xy} + xye^{xy} = B_x$. Da $U = e^{xy} + x^2 + c(y)$ e $U_y = xe^{xy} + c'(y) = xe^{xy}$ segue $c$ costante: $U = e^{xy} + x^2$. Quindi il lavoro da $(0,0)$ a $(1,2)$ lungo **qualsiasi** curva è $U(1,2) - U(0,0) = (e^2 + 1) - 1 = e^2$. Un altro esempio completo è l'[esercizio 11](/analisi-2/esami-simili.md).
 
+**🎬 In movimento.** Il punto percorre la curva e accumula il lavoro $\int_\gamma F\cdot\dd\gamma$. Con il campo conservativo i due cammini da $A$ a $B$ danno lo stesso valore $U(B) - U(A) = \tfrac12$ e la circonferenza dà $0$; con il campo $(-y, x)$ il quarto di cerchio dà $\frac{\pi}{2}$ e la spezzata $2$, quindi quel campo non è conservativo.
+
+<div class="anim" data-anim="lavoro" data-preset="con"></div>
+
 ---
 
 ## 21. Forme chiuse, rotore e omotopia
@@ -1233,6 +1249,10 @@ dove si è usata la chiusura $\partial_j A_i = \partial_i A_j$. L'integranda è 
 | convesso, stellato ($\R^n$, palle, semipiani) | ✅ sempre |
 | semplicemente connesso ($\R^3$ meno un punto, corone sferiche) | ✅ sempre |
 | $\R^2$ meno un punto, $\R^3$ meno una retta | ❌ non sempre: controlla un giro attorno al buco |
+
+**🎬 In movimento.** Il vortice $\omega = \frac{-y\dd x + x\dd y}{x^2+y^2}$ è chiuso ma non esatto in $\R^2\setminus\{0\}$: sulla circonferenza attorno all'origine il lavoro vale $2\pi \ne 0$. Invece da $A$ a $B$ il quarto di cerchio e la spezzata danno lo stesso valore $\frac{\pi}{2}$, perché le due curve sono omotope in una regione che non contiene l'origine.
+
+<div class="anim" data-anim="lavoro" data-preset="vor" data-curva="cer"></div>
 
 ### ✅ Verifica veloce – Capitolo 6
 
@@ -1349,6 +1369,10 @@ $$
 &= \pi(1 - e^{-1}).
 \end{aligned}
 $$
+
+**🎬 In movimento.** Il rettangolo $[0, R]\times[0, 2\pi]$ del piano $(\rho, \theta)$ si deforma nel disco. Le celle hanno tutte la stessa area $\Delta\rho\,\Delta\theta$ nel rettangolo, ma la loro immagine ha area $\rho_m\,\Delta\rho\,\Delta\theta$: più ci si allontana dall'origine, più la cella si allarga. È il fattore $\abs{\det D\Phi} = \rho$.
+
+<div class="anim" data-anim="polari"></div>
 
 > [!WARNING]
 > **Attenzione:** l'errore più frequente all'esame è dimenticare il fattore $\rho$: in polari $\dd x\dd y = \rho\dd\rho\dd\theta$, sempre. E controlla che $\Phi$ sia iniettiva: con $\theta \in [0, 4\pi]$ conteresti il disco due volte.

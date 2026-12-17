@@ -87,6 +87,10 @@ Due matrici così legate si dicono **simili**: rappresentano lo stesso endomorfi
 
 **Dimostrazione.** Esiste $\vec v \ne \vec 0$ con $(A - \lambda I)\vec v = \vec 0$ se e solo se $\ker(A - \lambda I) \ne \{\vec 0\}$, cioè se e solo se $A - \lambda I$ non è invertibile, cioè se e solo se $\det(A - \lambda I) = 0$. $\square$
 
+**🎬 In movimento.** Il vettore $v$ gira sul cerchio unitario e la freccia arancione è $Av$. Quando $Av$ diventa parallelo a $v$ la scena si ferma: $v$ è un autovettore e il rapporto è l'autovalore. La rotazione non ha autovettori reali, il taglio ne ha una sola direzione (non è diagonalizzabile).
+
+<div class="anim" data-anim="autovettori" data-preset="sim"></div>
+
 > [!TIP]
 > **Controlli rapidi:** la somma degli autovalori (contati con molteplicità, su $\C$) è $\operatorname{tr}A$ e il loro prodotto è $\det A$. Usali sempre per verificare il polinomio caratteristico.
 
@@ -319,6 +323,10 @@ usando $A = A^{\mathsf T}$. Poiché $\bar{\vec v}^{\mathsf T}\vec v = \sum\abs{v
 (2) Se $A\vec u = \lambda\vec u$ e $A\vec v = \mu\vec v$ con $\lambda \ne \mu$: $\lambda\langle\vec u,\vec v\rangle = \langle A\vec u, \vec v\rangle = \langle\vec u, A\vec v\rangle = \mu\langle\vec u,\vec v\rangle$, quindi $\langle\vec u,\vec v\rangle = 0$.
 
 (3) Per induzione su $n$. Per (1) esiste un autovettore reale $\vec v_1$, che normalizziamo. Il sottospazio $W = \vec v_1^\perp$ è invariante: se $\vec w \perp \vec v_1$, allora $\langle A\vec w, \vec v_1\rangle = \langle\vec w, A\vec v_1\rangle = \lambda_1\langle\vec w, \vec v_1\rangle = 0$. La restrizione di $A$ a $W$ è ancora simmetrica, e per ipotesi induttiva $W$ ha una base ortonormale di autovettori. Aggiungendo $\vec v_1$ si conclude. $\square$
+
+**🎬 In movimento.** Con la matrice **simmetrica** le due direzioni in cui la scena si ferma (gli autospazi, tratteggiati) sono ortogonali, come garantisce il teorema spettrale, e sono gli assi dell'ellisse immagine del cerchio. Confrontala con la **triangolare**: autovalori reali, ma autovettori non ortogonali.
+
+<div class="anim" data-anim="autovettori" data-preset="sim"></div>
 
 > [!TIP]
 > **Strategia di attacco (diagonalizzazione ortogonale):**

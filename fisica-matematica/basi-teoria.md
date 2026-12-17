@@ -366,6 +366,10 @@ $$
 - Gli autovettori $u_k$ sono i **modi normali** e si possono scegliere ortonormali rispetto ad $A$ ($u_j^{\mathsf T}Au_k=\delta_{jk}$). Nelle coordinate normali il sistema si spezza in $n$ oscillatori indipendenti.
 - Il moto generico è sovrapposizione dei modi normali e non è periodico se le frequenze sono incommensurabili.
 
+**🎬 In movimento.** Il ritratto di fase del pendolo $\ddot x = -\sin x$: attorno ai minimi del potenziale $(2k\pi, 0)$ le orbite sono chiuse (stabilità secondo Lyapunov, piccole oscillazioni), attorno ai massimi $((2k+1)\pi, 0)$ c'è una sella (instabile).
+
+<div class="anim" data-anim="ritratto-fase" data-preset="pendolo"></div>
+
 > [!WARNING]
 > **Attenzione:** la linearizzazione decide la stabilità solo se $B$ è definita positiva (minimo non degenere). Se $\nabla^2V$ ha autovalori nulli servono i termini di ordine superiore.
 
@@ -405,6 +409,10 @@ $$
 u(x,t)=\sum_{n\ge1}\Big(a_n\cos\omega_nt+b_n\sin\omega_nt\Big)\sin\frac{n\pi x}{\ell},\qquad\omega_n=\frac{n\pi c}{\ell},
 $$
 con $a_n$ coefficienti di Fourier in seni di $f$ e $b_n\omega_n$ quelli di $g$. Le frequenze sono multipli della fondamentale: per questo una corda "suona" una nota con i suoi armonici.
+
+**🎬 In movimento.** Sulla corda infinita il dato iniziale si divide in due onde che viaggiano in versi opposti. Con gli estremi fissi si usa l'estensione dispari e $2\ell$-periodica del dato: arrivata a un estremo, ogni onda torna indietro **capovolta**.
+
+<div class="anim" data-anim="dalembert" data-preset="fix"></div>
 
 ---
 

@@ -235,6 +235,10 @@ Poiché $\int2g < \infty$, si semplifica: $\limsup\int\abs{f_n - f}\le0$. $\squa
 
 **Esempio (Dirichlet).** $\chi_{\Q\cap[0,1]}$ è discontinua ovunque: non è Riemann-integrabile. Per Lebesgue vale $\lambda(\Q\cap[0,1]) = 0$, quindi l'integrale è $0$.
 
+**🎬 In movimento.** Riemann suddivide il **dominio** in intervalli; Lebesgue suddivide i **valori** in strati e misura gli insiemi $\{f \ge y\}$ (è la funzione semplice $\varphi_n$ della costruzione dell'integrale). Per una funzione continua le due approssimazioni tendono allo stesso numero, $\int_0^1 f = 0{,}55$.
+
+<div class="anim" data-anim="lebesgue" data-preset="leb"></div>
+
 > [!WARNING]
 > **Attenzione – integrali impropri.** $\int_0^\infty\frac{\sin x}{x}\dd x$ converge come integrale improprio di Riemann (vale $\pi/2$), ma $\frac{\sin x}{x}\notin L^1(0,\infty)$, perché $\int_0^\infty\frac{\abs{\sin x}}{x} = +\infty$. Per le funzioni positive, invece, improprio di Riemann e Lebesgue coincidono (per Beppo Levi).
 

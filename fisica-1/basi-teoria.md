@@ -405,6 +405,10 @@ L'equazione caratteristica $\lambda^2 + 2\gamma\lambda + \omega_0^2 = 0$ ha radi
 | Critico | $\gamma = \omega_0$ | $(c_1 + c_2 t)\,e^{-\gamma t}$ |
 | Sovrasmorzato | $\gamma > \omega_0$ | $c_1 e^{\lambda_1 t} + c_2 e^{\lambda_2 t}$, $\ \lambda_{1,2} < 0$ |
 
+**🎬 In movimento.** Muovi $\gamma$ con $\omega_0 = 2$: sotto $2$ la massa oscilla dentro l'inviluppo $\pm e^{-\gamma t}$, a $\gamma = 2$ (critico) torna a zero nel modo più rapido senza oscillare, sopra $2$ torna a zero più lentamente.
+
+<div class="anim" data-anim="oscillatore" data-preset="0.3"></div>
+
 ### 8.3 Oscillatore forzato e risonanza
 
 Con forzante $F_0\cos(\omega t)$, a regime (esaurito il transitorio) $x(t) = A(\omega)\cos(\omega t - \delta)$ con

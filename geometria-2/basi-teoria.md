@@ -341,6 +341,10 @@ Esempi: $p:\R\to S^1$, $t\mapsto e^{2\pi it}$; $z\mapsto z^n$ su $S^1$; $S^n\to\
 > $$
 > con isomorfismo che manda $n$ nella classe del laccio $\omega_n(s)=e^{2\pi ins}$ (che gira $n$ volte).
 
+**🎬 In movimento.** Il laccio $\gamma$ su $S^1$ (arancione) si solleva in modo unico a un cammino $\tilde\gamma$ sull'elica $\R$ (blu) che parte da $0$. Il punto d'arrivo $\tilde\gamma(1)$ sta nella fibra $p^{-1}(1) = \Z$ ed è il numero di giri: è l'isomorfismo $\pi_1(S^1) \cong \Z$.
+
+<div class="anim" data-anim="rivestimento" data-preset="g1"></div>
+
 **Dimostrazione.** Uso il rivestimento $p:\R\to S^1$, $p(t)=e^{2\pi it}$, con $p^{-1}(1)=\Z$.
 
 *Passo 1 – Definizione del grado.* Per un laccio $\gamma$ in $1$ sia $\tilde\gamma$ il sollevamento con $\tilde\gamma(0)=0$. Poiché $p(\tilde\gamma(1))=1$, si ha $\tilde\gamma(1)\in\Z$. Pongo $\deg\gamma=\tilde\gamma(1)$. È ben definito sulle classi per il sollevamento delle omotopie.

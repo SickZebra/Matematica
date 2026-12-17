@@ -38,6 +38,10 @@ Ogni volta che nel testo compare il nome di una definizione o di un teorema (per
 
 Viene collegata solo la **prima** occorrenza di ogni termine in ciascuna sezione, così il testo resta leggibile. Funziona anche offline: le pagine di teoria vengono salvate alla prima apertura del sito.
 
+## Animazioni interattive
+
+Nei concetti che si capiscono meglio in movimento (gradiente, Lagrange, ritratti di fase, TLC, autovettori, …) la teoria contiene un riquadro **🎬** con un'animazione: **▶︎** la avvia, i cursori cambiano i parametri e i punti con l'alone si trascinano con il dito. Funzionano anche offline. L'elenco completo è nella pagina [🎬 Animazioni](animazioni.md).
+
 ## Riquadri disponibili
 
 > [!DEF]
