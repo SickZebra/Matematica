@@ -104,7 +104,7 @@ che decade come $1/r^3$. In un campo uniforme il dipolo subisce il momento $\bol
 
 **🎬 In movimento.** Trascina le cariche: le linee di campo escono dalle positive ed entrano nelle negative, i puntini arancioni ne mostrano il verso. Le equipotenziali (tratteggiate) tagliano sempre le linee di campo ad angolo retto, perché $\mathbf E = -\nabla V$.
 
-<div class="anim" data-anim="campo-cariche" data-preset="dip"></div>
+<div class="anim" id="anim-campo-cariche" data-anim="campo-cariche" data-preset="dip">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!WARNING]
 > **Attenzione:** prima di integrare, usa la simmetria per capire quali componenti si cancellano. Integrare tutte e tre le componenti "alla cieca" è la fonte principale di errori di calcolo.
@@ -722,3 +722,7 @@ $$
 
 > [!WARNING]
 > **Attenzione:** nella fenditura singola la condizione $a\sin\theta=m\lambda$ dà i **minimi**; nella doppia fenditura $d\sin\theta=m\lambda$ dà i **massimi**. Sono formule identiche con significato opposto: all'orale è una domanda trabocchetto classica.
+
+**🎬 In movimento.** Due sorgenti in fase emettono onde circolari. Sullo schermo l'intensità è massima dove la differenza di cammino è un multiplo intero di $\lambda$ e nulla dove è un multiplo dispari di $\frac{\lambda}{2}$.
+
+<div class="anim" id="anim-interferenza" data-anim="interferenza">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>

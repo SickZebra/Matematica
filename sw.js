@@ -3,7 +3,7 @@
      non risponde entro NET_TIMEOUT (metro, aula con segnale debole) usa la copia salvata.
    - Alla prima installazione scarica tutte le pagine elencate in _sidebar.md, così
      funzionano offline anche quelle mai aperte. */
-const CACHE = 'studio-v3';
+const CACHE = 'studio-v4';
 const NET_TIMEOUT = 3000;
 const CORE = ['./', 'index.html', 'assets/plugins.js', 'assets/rimandi.js', 'assets/animazioni.js', 'assets/animazioni-scene.js', 'assets/studio.css', 'manifest.webmanifest',
   'README.md', '_sidebar.md', 'piano-esami.md', 'registro-errori.md', 'come-usare.md',

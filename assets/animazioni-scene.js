@@ -1098,4 +1098,528 @@
       };
     }
   };
+
+  /* ═════════════ NUOVE SCENE (seconda serie) ═════════════ */
+
+  /* Serie di Fourier: somme parziali e fenomeno di Gibbs */
+  SC['fourier'] = {
+    title: 'Serie di Fourier: le somme parziali si avvicinano alla funzione',
+    ratio: 0.62,
+    setup: function (S) {
+      var V = S.view([-2 * PI, 2 * PI, -1.6, 1.6], { pad: 4, rect: [0, 0, 1, 0.92] });
+      function per(x) { return x - 2 * PI * Math.floor((x + PI) / (2 * PI)); }
+      var F = {
+        quad: { t: 'f(x) = \\operatorname{sgn} x', f: function (x) { var y = per(x); return y > 0 ? 1 : (y < 0 ? -1 : 0); },
+          S: function (x, N) { var s = 0; for (var k = 1; k <= N; k += 2) s += Math.sin(k * x) / k; return 4 / PI * s; },
+          ser: '\\tfrac{4}{\\pi}\\sum_{k \\text{ dispari}} \\tfrac{\\sin kx}{k}', box: [-1.6, 1.6] },
+        saw: { t: 'f(x) = x', f: function (x) { return per(x); },
+          S: function (x, N) { var s = 0; for (var k = 1; k <= N; k++) s += 2 * (k % 2 ? 1 : -1) * Math.sin(k * x) / k; return s; },
+          ser: '\\sum_{k\\ge1} \\tfrac{2(-1)^{k+1}}{k}\\sin kx', box: [-4, 4] },
+        tri: { t: 'f(x) = \\abs x', f: function (x) { return Math.abs(per(x)); },
+          S: function (x, N) { var s = 0; for (var k = 1; k <= N; k += 2) s += Math.cos(k * x) / (k * k); return PI / 2 - 4 / PI * s; },
+          ser: '\\tfrac{\\pi}{2} - \\tfrac{4}{\\pi}\\sum_{k \\text{ dispari}} \\tfrac{\\cos kx}{k^2}', box: [-0.6, 3.8] }
+      };
+      var fs = S.select({ label: 'Funzione', value: S.param('preset', 'quad'), options: [['quad', 'onda quadra'], ['saw', 'dente di sega'], ['tri', 'onda triangolare']],
+        change: function () { var b = F[fs.value].box; V.setBox([-2 * PI, 2 * PI, b[0], b[1]]); } });
+      var nr = S.range({ label: '$N', min: 1, max: 60, step: 1, value: 1 });
+      V.setBox([-2 * PI, 2 * PI, F[fs.value].box[0], F[fs.value].box[1]]);
+      var acc = 0;
+      S.step = function (dt) {
+        acc += dt;
+        var wait = nr.value < 10 ? 0.7 : 0.18;
+        if (acc > wait) { acc = 0; if (nr.value >= 60) { nr.set(1); S.hold(0.8); } else nr.set(nr.value + 1); }
+      };
+      S.reset = function () { nr.set(1); };
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var D = F[fs.value], N = nr.value, err = 0, M = 2000, mx = -1e9;
+        V.axes({ step: PI, stepY: 1, fmtX: function (v) { var k = Math.round(v / PI); return k === 0 ? '0' : (k === 1 ? 'π' : k === -1 ? '−π' : num(k, 0) + 'π'); } });
+        V.fn(D.f, V.x0, V.x1, rgba(P.orange, 0.85), 2, { dash: [6, 4] });
+        V.fn(function (x) { return D.S(x, N); }, V.x0, V.x1, P.blue, 2.6);
+        for (var i = 0; i < M; i++) { var x = -PI + 2 * PI * (i + 0.5) / M, d = D.f(x) - D.S(x, N); err += d * d * 2 * PI / M; if (x > 0) mx = Math.max(mx, D.S(x, N)); }
+        L1.tex(D.t + '\\ \\text{su } (-\\pi, \\pi) \\sim ' + D.ser + ',\\qquad N = ' + N);
+        L2.tex('\\norm{f - S_N f}_{L^2(-\\pi,\\pi)}^2 = ' + tnum(err, 4) + (fs.value === 'quad' ? '\\qquad \\max S_N f = ' + tnum(mx, 3) + '\\ (\\text{Gibbs: non scende sotto } \\approx 1{,}179)' : (fs.value === 'tri' ? '\\qquad(\\text{coefficienti } \\sim 1/k^2\\text{: convergenza uniforme})' : '')));
+      };
+    }
+  };
+
+  /* Modi di convergenza: controesempi classici */
+  SC['convergenza'] = {
+    title: 'Tipi di convergenza: i controesempi in movimento',
+    ratio: 0.66,
+    setup: function (S) {
+      var V = S.view([-0.05, 1.05, -0.3, 4.4], { pad: 4, rect: [0, 0, 1, 0.92] });
+      var C = {
+        alt: { n: 'n·1(0, 1/n)', box: [-0.05, 1.05, -0.3, 8.6], f: function (x, n) { return x > 0 && x < 1 / n ? n : 0; },
+          I: function (n) { return 1; }, note: 'Converge a 0 <b>in ogni punto</b> ma ∫f<sub>n</sub> = 1 per ogni n: niente convergenza in L¹. Non c’è una dominante integrabile (sup<sub>n</sub> f<sub>n</sub> ≈ 1/x).' },
+        mac: { n: 'macchina da scrivere', box: [-0.05, 1.05, -0.3, 1.6], f: function (x, n) { var k = Math.floor(Math.log2(n)), j = n - Math.pow(2, k); return x >= j / Math.pow(2, k) && x <= (j + 1) / Math.pow(2, k) ? 1 : 0; },
+          I: function (n) { return 1 / Math.pow(2, Math.floor(Math.log2(n))); }, note: 'L’intervallo si restringe e scorre: ∫f<sub>n</sub> → 0 (convergenza in L¹ e in misura) ma in <b>nessun punto</b> f<sub>n</sub>(x) converge: il valore torna a 1 a ogni passata.' },
+        pot: { n: 'xⁿ su [0, 1]', box: [-0.05, 1.05, -0.15, 1.2], f: function (x, n) { return x >= 0 && x <= 1 ? Math.pow(x, n) : 0; },
+          I: function (n) { return 1 / (n + 1); }, note: 'Converge puntualmente (a 0 per x &lt; 1, a 1 in x = 1) ma <b>non uniformemente</b>: sup|f<sub>n</sub> − f| = 1. Il limite è discontinuo anche se le f<sub>n</sub> sono continue.' },
+        inf: { n: '1[n, n+1] su ℝ', box: [-0.3, 10.3, -0.15, 1.3], f: function (x, n) { return x >= n && x <= n + 1 ? 1 : 0; },
+          I: function (n) { return 1; }, note: 'La massa “scappa all’infinito”: f<sub>n</sub> → 0 in ogni punto, ma ∫f<sub>n</sub> = 1. È l’altro modo in cui fallisce la convergenza dominata.' }
+      };
+      var cs = S.select({ label: 'Successione', value: S.param('preset', 'mac'), options: Object.keys(C).map(function (k) { return [k, C[k].n]; }), change: function () { V.setBox(C[cs.value].box); n = 1; hist = []; x0 = (V.x0 + V.x1) / 2.4; } });
+      var n = 1, acc = 0, hist = [], x0 = 0.4;
+      V.setBox(C[cs.value].box);
+      S.handle({ view: V, color: null, get: function () { return [x0, 0]; }, set: function (x) { x0 = x; hist = []; } });
+      S.step = function (dt) { acc += dt; if (acc > 0.7) { acc = 0; n++; if (n > (cs.value === 'inf' ? 9 : 32)) { n = 1; hist = []; S.hold(0.6); } hist.push(C[cs.value].f(x0, n)); if (hist.length > 14) hist.shift(); } };
+      S.reset = function () { n = 1; hist = []; };
+      S.hintText = 'Il punto x₀ sull’asse si trascina: sotto vedi la successione dei valori fₙ(x₀).';
+      var L1 = S.line(), L2 = S.line(), L3 = S.line();
+      S.draw = function (P) {
+        var D = C[cs.value];
+        V.axes({});
+        for (var g = Math.max(1, n - 3); g < n; g++) V.fn(function (x) { return D.f(x, g); }, V.x0, V.x1, rgba(P.blue, 0.15 + 0.12 * (g - n + 3)), 1.5);
+        V.fn(function (x) { return D.f(x, n); }, V.x0, V.x1, P.blue, 3);
+        V.line(x0, 0, x0, D.f(x0, n), P.orange, 2, [4, 3]);
+        V.dot(x0, D.f(x0, n), 4.5, P.orange);
+        L1.tex('f_{' + n + '}:\\quad \\int f_{' + n + '} = ' + tnum(D.I(n), 3) + ',\\qquad f_{' + n + '}(x_0) = ' + tnum(D.f(x0, n), 2) + '\\ \\ (x_0 = ' + tnum(x0, 2) + ')');
+        L2.html('Valori recenti f<sub>n</sub>(x₀): <b>' + (hist.length ? hist.map(function (v) { return num(v, v % 1 ? 2 : 0); }).join(', ') : '—') + '</b>');
+        L3.html(D.note);
+      };
+    }
+  };
+
+  /* Convoluzione: la funzione ribaltata scorre */
+  SC['convoluzione'] = {
+    title: 'Convoluzione: (f ∗ g)(x) è l’area del prodotto f(τ) g(x − τ)',
+    ratio: 0.82,
+    setup: function (S) {
+      var V = S.view([-2.5, 3.5, -0.2, 1.3], { rect: [0.04, 0.02, 0.94, 0.46] });
+      var W = S.view([-2.5, 3.5, -0.1, 1.1], { rect: [0.04, 0.54, 0.94, 0.42] });
+      function box(a, b) { return function (t) { return t >= a && t <= b ? 1 : 0; }; }
+      var PR = {
+        bb: { n: '1[0,1] ∗ 1[0,1]', f: box(0, 1), g: box(0, 1), t: 'f = g = \\mathbf 1_{[0,1]}\\ \\Rightarrow\\ f * g \\text{ è la funzione triangolo}' },
+        be: { n: '1[0,1] ∗ esponenziale', f: box(0, 1), g: function (t) { return t >= 0 ? Math.exp(-2 * t) : 0; }, t: 'f = \\mathbf 1_{[0,1]},\\ g(t) = e^{-2t}\\mathbf 1_{t\\ge0}' },
+        mol: { n: 'gradino ∗ mollificatore', f: function (t) { return t >= 0 && t <= 2 ? 1 : 0; }, g: function (t) { return Math.abs(t) < 0.5 ? Math.exp(-1 / (1 - 4 * t * t)) / 0.443993816 : 0; }, t: 'f = \\mathbf 1_{[0,2]},\\ g = \\text{mollificatore } C^\\infty \\text{ su } [-\\tfrac12, \\tfrac12]\\ \\Rightarrow\\ f*g \\in C^\\infty' }
+      };
+      var ps = S.select({ label: 'Funzioni', value: S.param('preset', 'bb'), options: Object.keys(PR).map(function (k) { return [k, PR[k].n]; }), change: function () { prep(); } });
+      var x = -1.5, conv = [], X0 = -2.5, X1 = 3.5, NX = 300, ymax = 1.1;
+      function cv(xx) { var D = PR[ps.value], s = 0, M = 600, a = -3, b = 4; for (var i = 0; i < M; i++) { var t = a + (b - a) * (i + 0.5) / M; s += D.f(t) * D.g(xx - t); } return s * (b - a) / M; }
+      function prep() { conv = []; ymax = 0.2; for (var i = 0; i <= NX; i++) { var v = cv(X0 + (X1 - X0) * i / NX); conv.push(v); ymax = Math.max(ymax, v); } W.setBox([X0, X1, -0.1 * ymax, ymax * 1.2]); x = -1.5; }
+      prep();
+      S.handle({ view: W, color: null, get: function () { return [x, 0]; }, set: function (xx) { x = xx; } });
+      S.step = function (dt) { x += dt * 0.7; if (x > 3.3) { x = -1.8; S.hold(0.8); } };
+      S.hintText = 'In alto: f (arancione) e g(x − τ) ribaltata e traslata (blu); l’area viola è il loro prodotto. In basso: f ∗ g fino a x.';
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var D = PR[ps.value], i, pts = [];
+        V.axes({ step: 1, stepY: 0.5 });
+        for (i = 0; i <= 400; i++) { var t = -2.5 + 6 * i / 400; pts.push([t, D.f(t) * D.g(x - t)]); }
+        V.poly([[-2.5, 0]].concat(pts, [[3.5, 0]]), null, 0, { fill: rgba(P.purple, 0.35), close: true });
+        V.fn(D.f, V.x0, V.x1, P.orange, 2.4);
+        V.fn(function (t) { return D.g(x - t); }, V.x0, V.x1, P.blue, 2.4);
+        V.text('τ', V.x1, 0, P.muted, { dx: -10, dy: -10 });
+        W.axes({ step: 1, stepY: U.niceStep(W.y1 / 3) });
+        var tr = [];
+        for (i = 0; i <= NX; i++) { var xx = X0 + (X1 - X0) * i / NX; if (xx > x) break; tr.push([xx, conv[i]]); }
+        W.poly(conv.map(function (v, k) { return [X0 + (X1 - X0) * k / NX, v]; }), rgba(P.purple, 0.25), 1.5);
+        W.poly(tr, P.purple, 3);
+        var c = cv(x);
+        W.dot(x, c, 5.5, P.purple, P.bg);
+        L1.tex(D.t);
+        L2.tex('(f * g)(x) = \\int_{\\R} f(\\tau)\\,g(x - \\tau)\\dd\\tau = ' + tnum(c, 3) + '\\quad(x = ' + tnum(x, 2) + ')');
+      };
+    }
+  };
+
+  /* Indice di avvolgimento */
+  SC['indice'] = {
+    title: 'Indice di avvolgimento: quante volte la curva gira attorno a z₀',
+    ratio: 0.85,
+    setup: function (S) {
+      var V = S.view([-2.4, 2.4, -2, 2], { equal: true });
+      var CU = {
+        cer: { n: 'circonferenza', g: function (t) { return [1.4 * Math.cos(t), 1.4 * Math.sin(t)]; } },
+        lim: { n: 'lumaca (cappio interno)', g: function (t) { var r = 0.75 + 1.5 * Math.cos(t); return [r * Math.cos(t) - 0.7, r * Math.sin(t)]; } },
+        otto: { n: 'otto', g: function (t) { return [1.7 * Math.sin(t), 1.2 * Math.sin(2 * t)]; } },
+        due: { n: 'due giri', g: function (t) { var r = 1.1 + 0.35 * Math.cos(t / 2 + 0.6); return [r * Math.cos(2 * t), r * Math.sin(2 * t)]; } }
+      };
+      var cs = S.select({ label: 'Curva', value: S.param('preset', 'lim'), options: Object.keys(CU).map(function (k) { return [k, CU[k].n]; }), change: function () { prep(); } });
+      var N = 400, pts = [], z = [0.2, 0.15], u = 0;
+      function prep() { pts = []; for (var i = 0; i <= N; i++) pts.push(CU[cs.value].g(2 * PI * i / N)); u = 0; }
+      function ind(x, y, upto) {
+        var s = 0, m = upto == null ? N : upto;
+        for (var i = 1; i <= m; i++) {
+          var a = Math.atan2(pts[i - 1][1] - y, pts[i - 1][0] - x), b = Math.atan2(pts[i][1] - y, pts[i][0] - x), d = b - a;
+          if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; s += d;
+        }
+        return s;
+      }
+      prep();
+      S.handle({ view: V, color: null, get: function () { return z; }, set: function (x, y) { z = [x, y]; u = 0; } });
+      S.step = function (dt) { if (u >= 1) { u = 0; return; } u += dt / 4.5; if (u >= 1) { u = 1; S.hold(1.5); } };
+      S.reset = function () { u = 0; };
+      S.hintText = 'Trascina z₀: il colore di fondo indica l’indice di ogni regione (arancione 1, più scuro 2, blu −1).';
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        V.heat(function (x, y) { return ind(x, y) / (2 * PI) / 2; }, 'ind' + cs.value, 90);
+        V.axes({ step: 1, labels: false });
+        V.poly(pts, P.fg, 2.5);
+        var k = Math.round(u * N), q = pts[k];
+        V.poly(pts.slice(0, k + 1), P.purple, 4);
+        V.line(z[0], z[1], q[0], q[1], P.orange, 2);
+        V.dot(q[0], q[1], 5, P.purple, P.bg);
+        var arg = ind(z[0], z[1], k), tot = ind(z[0], z[1]);
+        // arco che mostra l'angolo accumulato
+        var a0 = Math.atan2(pts[0][1] - z[1], pts[0][0] - z[0]), arc = [];
+        for (var i = 0; i <= 120; i++) { var r = 0.18 + 0.05 * Math.abs(arg) * i / 120 / PI, a = a0 + arg * i / 120; arc.push([z[0] + r * Math.cos(a), z[1] + r * Math.sin(a)]); }
+        V.poly(arc, P.orange, 2);
+        V.text('z₀', z[0], z[1], P.fg, { dx: 12, dy: 12, bold: true });
+        L1.tex('\\operatorname{Ind}_\\gamma(z_0) = \\frac{1}{2\\pi i}\\oint_\\gamma \\frac{\\dd z}{z - z_0} = \\frac{\\Delta \\arg(\\gamma - z_0)}{2\\pi} = ' + Math.round(tot / (2 * PI)));
+        L2.tex('\\text{angolo percorso finora: } ' + tnum(arg / (2 * PI), 2) + '\\cdot 2\\pi');
+      };
+    }
+  };
+
+  /* Forma quadratica / Hessiana: minimo, massimo, sella */
+  SC['hessiana'] = {
+    title: 'Forme quadratiche e Hessiana: minimo, massimo o sella?',
+    ratio: 0.78,
+    setup: function (S) {
+      var V = S.view([-2, 2, -1.6, 1.6], { equal: true });
+      var a = S.range({ label: '$a', min: -2, max: 2, step: 0.1, value: 1 });
+      var b = S.range({ label: '$b', min: -2, max: 2, step: 0.05, value: 0.3 });
+      var c = S.range({ label: '$c', min: -2, max: 2, step: 0.1, value: 1 });
+      var dir = 1;
+      S.step = function (dt) { var v = b.value + dir * dt * 0.4; if (v > 1.8) { v = 1.8; dir = -1; } if (v < -1.8) { v = -1.8; dir = 1; } b.set(Math.round(v * 100) / 100); };
+      S.autoplay = false;
+      S.hintText = '▶︎ fa variare b: guarda le curve di livello passare da ellissi a rette parallele a iperboli quando det H cambia segno.';
+      var L1 = S.line(), L2 = S.line(), L3 = S.line();
+      S.draw = function (P) {
+        var A = a.value, B = b.value, Cc = c.value;
+        function q(x, y) { return A * x * x + 2 * B * x * y + Cc * y * y; }
+        V.heat(function (x, y) { return Math.tanh(q(x, y) / 2); }, [A, B, Cc].join(','), 110);
+        V.axes({ step: 1, labels: false });
+        var g = V.sample(q, 80), lv = [];
+        for (var k = 1; k <= 8; k++) { lv.push(0.25 * k * k); lv.push(-0.25 * k * k); }
+        V.contour(g, lv, rgba(P.fg, 0.55), 1.2);
+        V.contour(g, [0], P.fg, 1.8, [5, 4]);
+        var tr = A + Cc, de = A * Cc - B * B, di = Math.sqrt(Math.max(0, tr * tr / 4 - de)), l1 = tr / 2 + di, l2 = tr / 2 - di;
+        [l1, l2].forEach(function (l, i) {
+          var v = Math.abs(B) > 1e-9 ? [B, l - A] : (i === 0 ? (A >= Cc ? [1, 0] : [0, 1]) : (A >= Cc ? [0, 1] : [1, 0]));
+          var n = Math.hypot(v[0], v[1]); V.line(-3 * v[0] / n, -3 * v[1] / n, 3 * v[0] / n, 3 * v[1] / n, l > 0 ? P.orange : P.blue, 2, [8, 5]);
+        });
+        var kind = Math.abs(de) < 1e-9 ? 'det H = 0: <b>caso degenere</b>, il test del secondo ordine non decide.'
+          : de < 0 ? 'det H &lt; 0: autovalori di segno opposto, forma <b>indefinita</b>, l’origine è un <b>punto di sella</b>.'
+          : A > 0 ? 'det H &gt; 0 e a &gt; 0: forma <b>definita positiva</b>, l’origine è un <b>minimo</b>.'
+          : 'det H &gt; 0 e a &lt; 0: forma <b>definita negativa</b>, l’origine è un <b>massimo</b>.';
+        L1.tex('q(x,y) = ax^2 + 2bxy + cy^2,\\quad H = ' + '\\begin{pmatrix}' + tnum(A, 1) + ' & ' + tnum(B, 2) + '\\\\' + tnum(B, 2) + ' & ' + tnum(Cc, 1) + '\\end{pmatrix}');
+        L2.tex('\\det H = ac - b^2 = ' + tnum(de, 2) + ',\\qquad \\lambda_1 = ' + tnum(l1) + ',\\ \\lambda_2 = ' + tnum(l2));
+        L3.html(kind + ' Tratteggi colorati: gli autovettori (assi principali), arancione se λ &gt; 0, blu se λ &lt; 0.');
+      };
+    }
+  };
+
+  /* Coniche come luogo fuoco-direttrice */
+  SC['coniche'] = {
+    title: 'Coniche: |PF| = e · d(P, direttrice)',
+    ratio: 0.8,
+    setup: function (S) {
+      var V = S.view([-3.2, 2.2, -2.2, 2.2], { equal: true });
+      var es = S.range({ label: 'eccentricità $e', min: 0, max: 2, step: 0.01, value: +S.param('preset', 0.6) });
+      var th = 0.8;
+      function r(t) { return 1 / (1 + es.value * Math.cos(t)); }
+      S.step = function (dt) {
+        th += dt * 0.7;
+        var e = es.value;
+        if (e >= 1) { var lim = Math.acos(-1 / e) - 0.12; if (th > lim) th = -lim; }
+        else if (th > PI) th -= 2 * PI;
+      };
+      S.hintText = 'Muovi e: 0 circonferenza, tra 0 e 1 ellisse, 1 parabola, oltre 1 iperbole (qui il ramo vicino al fuoco).';
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var e = es.value, pts = [], i, t;
+        V.clip();
+        V.axes({ step: 1, labels: false });
+        var tmax = e >= 1 ? Math.acos(-1 / e) - 1e-3 : PI;
+        for (i = 0; i <= 600; i++) { t = -tmax + 2 * tmax * i / 600; var rr = r(t); pts.push([rr * Math.cos(t), rr * Math.sin(t)]); }
+        V.poly(pts, P.blue, 3);
+        if (e > 0.02) V.line(1 / e, -5, 1 / e, 5, P.purple, 2, [7, 5]);
+        V.dot(0, 0, 5, P.red);
+        var R = r(th), px = R * Math.cos(th), py = R * Math.sin(th);
+        V.line(0, 0, px, py, P.orange, 2.5);
+        if (e > 0.02) V.line(px, py, 1 / e, py, P.green, 2.5);
+        V.dot(px, py, 6, P.blue, P.bg);
+        V.unclip();
+        V.text('F', 0, 0, P.red, { dx: -12, dy: 12, bold: true });
+        V.text('P', px, py, P.fg, { dx: 10, dy: -12, bold: true });
+        var kind = e < 0.005 ? 'circonferenza' : e < 0.995 ? 'ellisse' : e < 1.005 ? 'parabola' : 'iperbole';
+        L1.tex('r(\\theta) = \\frac{p}{1 + e\\cos\\theta},\\ p = 1,\\quad e = ' + tnum(e) + '\\ \\Rightarrow\\ \\text{' + kind + '}');
+        L2.html(e > 0.02 ? '|PF| = ' + num(R) + ' (arancione), distanza dalla direttrice x = 1/e = ' + num(1 / e - px) + ' (verde): il rapporto è sempre <b>' + num(R / (1 / e - px)) + ' = e</b>.'
+          : 'Con e = 0 la direttrice va all’infinito e resta la circonferenza di raggio p attorno al fuoco.');
+      };
+    }
+  };
+
+  /* Tavola di Galton */
+  SC['galton'] = {
+    title: 'Tavola di Galton: dalla binomiale alla gaussiana',
+    ratio: 0.95,
+    setup: function (S) {
+      var V = S.view([-9, 9, -1, 15], { equal: false, rect: [0.03, 0.02, 0.94, 0.96] });
+      var nr = S.range({ label: 'righe $n', min: 4, max: 16, step: 1, value: 12, change: function () { clear(); } });
+      var balls = [], bins, N, acc = 0;
+      function clear() { balls = []; bins = new Array(nr.value + 1).fill(0); N = 0; S.setPlaying(true); }
+      clear();
+      function rowY(k) { return 14 - k * (8 / nr.value); }
+      S.step = function (dt) {
+        acc += dt;
+        var rate = N < 30 ? 0.12 : 0.035;
+        while (acc > rate) { acc -= rate; var steps = []; for (var i = 0; i < nr.value; i++) steps.push(Math.random() < 0.5 ? -1 : 1); balls.push({ s: steps, t: 0 }); }
+        balls.forEach(function (b) { b.t += dt * 9; });
+        balls = balls.filter(function (b) {
+          if (b.t >= nr.value + 1) { var k = b.s.filter(function (v) { return v > 0; }).length; bins[k]++; N++; return false; }
+          return true;
+        });
+        if (N >= 3000) S.setPlaying(false);
+      };
+      S.reset = function () { clear(); };
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var n = nr.value, w = 16 / (n + 1), i, k;
+        function xOf(pos) { return pos * w / 2; }
+        for (k = 0; k < n; k++) for (i = 0; i <= k; i++) V.dot(xOf(2 * i - k), rowY(k), 2.5, P.muted);
+        balls.forEach(function (b) {
+          var r = Math.min(Math.floor(b.t), n), fr = b.t - Math.floor(b.t), pos = 0;
+          for (var j = 0; j < r; j++) pos += b.s[j];
+          var x, y;
+          if (b.t < n) { var nxt = pos + b.s[r]; x = xOf(pos + (nxt - pos) * fr); y = rowY(r) - (8 / n) * fr + 0.4 * Math.sin(PI * fr); }
+          else { x = xOf(pos); y = rowY(n) - (b.t - n) * 2; }
+          V.dot(x, y, 4, P.orange);
+        });
+        var maxc = 1; bins.forEach(function (c) { maxc = Math.max(maxc, c); });
+        var H = 5.2, sc = H / Math.max(maxc, N * binom(n, Math.floor(n / 2)) * 1.05 || 1);
+        for (k = 0; k <= n; k++) { var x0 = xOf(2 * k - n); V.rect(x0 - w / 2 + 0.05, -0.8, w - 0.1, bins[k] * sc, rgba(P.blue, 0.5), P.blue, 1); }
+        if (N > 0) {
+          var pts = [];
+          for (var z = -n; z <= n; z += 0.05) { var m = n / 2, sd = Math.sqrt(n) / 2, kk = (z + n) / 2; pts.push([xOf(z), -0.8 + N * Math.exp(-Math.pow(kk - m, 2) / (2 * sd * sd)) / (sd * Math.sqrt(2 * PI)) * sc]); }
+          V.poly(pts, P.purple, 2.5);
+        }
+        L1.tex('\\text{posizione finale} \\sim \\mathrm{Bin}(n, \\tfrac12),\\quad P(k) = \\binom{n}{k}2^{-n},\\quad n = ' + n + ',\\ \\text{palline: } ' + N);
+        L2.html('Ogni chiodo manda la pallina a destra o a sinistra con probabilità 1/2. La curva viola è la densità normale N(n/2, n/4) (de Moivre–Laplace, caso particolare del TLC).');
+      };
+      function binom(n, k) { var r = 1; for (var i = 1; i <= k; i++) r = r * (n - k + i) / i; return r / Math.pow(2, n); }
+    }
+  };
+
+  /* Monte Carlo per π */
+  SC['montecarlo'] = {
+    title: 'Metodo Monte Carlo: stimare π con punti a caso',
+    ratio: 0.62,
+    setup: function (S) {
+      var V = S.view([0, 1, 0, 1], { equal: true, rect: [0, 0, 0.5, 1], pad: 10 });
+      var W = S.view([0, 4, 2.6, 3.7], { rect: [0.56, 0.04, 0.41, 0.84] });
+      var pts = [], hits = 0, hist = [];
+      function clear() { pts = []; hits = 0; hist = []; S.setPlaying(true); }
+      S.step = function () {
+        var batch = pts.length < 300 ? 3 : (pts.length < 3000 ? 20 : 80);
+        for (var i = 0; i < batch && pts.length < 10000; i++) {
+          var x = Math.random(), y = Math.random(), h = x * x + y * y <= 1;
+          pts.push([x, y, h]); if (h) hits++;
+          var n = pts.length; if (n === Math.round(Math.pow(10, Math.round(Math.log10(n) * 40) / 40))) hist.push([Math.log10(n), 4 * hits / n]);
+        }
+        if (pts.length >= 10000) S.setPlaying(false);
+      };
+      S.reset = clear;
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        V.rect(0, 0, 1, 1, null, P.muted, 1.5);
+        var c = []; for (var i = 0; i <= 60; i++) c.push([Math.cos(PI / 2 * i / 60), Math.sin(PI / 2 * i / 60)]);
+        var ctx = S.ctx;
+        pts.forEach(function (p) { ctx.fillStyle = p[2] ? P.orange : P.blue; ctx.fillRect(V.X(p[0]) - 1, V.Y(p[1]) - 1, 2, 2); });
+        V.poly(c, P.fg, 2);
+        W.axes({ step: 1, stepY: 0.5, fmtX: function (v) { return String(Math.round(Math.pow(10, v))); } });
+        W.line(0, PI, 4, PI, P.green, 1.5, [6, 4]);
+        W.poly(hist, P.purple, 2);
+        var n = pts.length, est = n ? 4 * hits / n : NaN;
+        L1.tex('\\pi \\approx 4\\cdot\\frac{\\#\\{\\text{punti nel quarto di cerchio}\\}}{n} = ' + (n ? tnum(est, 4) : '?') + ',\\quad n = ' + n);
+        L2.html('Per la legge forte dei grandi numeri la stima converge a π; per il TLC l’errore tipico è ' + U.tex('\\sigma/\\sqrt n') + ' con σ = 4√(p(1−p)) ≈ 1,64: ' + (n ? '≈ ' + num(1.64 / Math.sqrt(n), 3) : '') + '. A destra la stima al crescere di n (scala log).');
+      };
+    }
+  };
+
+  /* Moto del proiettile */
+  SC['proiettile'] = {
+    title: 'Moto del proiettile: componenti indipendenti',
+    ratio: 0.66,
+    setup: function (S) {
+      var g = 9.81;
+      var V = S.view([-1, 42, -2, 22], { equal: true, pad: 6 });
+      var vr = S.range({ label: '$v_0', min: 5, max: 20, step: 0.5, value: 16, fmt: function (v) { return num(v, 1) + ' m/s'; }, change: function () { t = 0; } });
+      var ar = S.range({ label: '$\\theta', min: 5, max: 85, step: 1, value: 60, fmt: function (v) { return v + '°'; }, change: function () { t = 0; } });
+      var t = 0;
+      S.step = function (dt) { var T = 2 * vr.value * Math.sin(ar.value * PI / 180) / g; t += dt; if (t > T) { t = T; S.hold(1); S.step = st2; } };
+      var st1 = S.step;
+      function st2() { t = 0; S.step = st1; }
+      S.reset = function () { t = 0; S.step = st1; };
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var v0 = vr.value, a = ar.value * PI / 180, vx = v0 * Math.cos(a), vy = v0 * Math.sin(a), T = 2 * vy / g, R = vx * T, H = vy * vy / (2 * g);
+        V.axes({ step: 5, stepY: 5 });
+        // gittata massima a 45°
+        V.fn(function (x) { var c = Math.SQRT1_2; return x * 1 - g * x * x / (2 * v0 * v0 * c * c); }, 0, v0 * v0 / g, rgba(P.muted, 0.5), 1.3, { dash: [4, 4] });
+        V.fn(function (x) { return x * Math.tan(a) - g * x * x / (2 * vx * vx); }, 0, R, rgba(P.blue, 0.35), 2);
+        var x = vx * t, y = vy * t - g * t * t / 2, vyt = vy - g * t;
+        var tr = []; for (var s = 0; s <= t; s += T / 100) tr.push([vx * s, vy * s - g * s * s / 2]); tr.push([x, y]);
+        V.poly(tr, P.blue, 3);
+        var k = 0.35;
+        V.arrow(x, y, vx * k, 0, P.green, 2.2);
+        V.arrow(x, y, 0, vyt * k, P.orange, 2.2);
+        V.arrow(x, y, vx * k, vyt * k, P.fg, 2);
+        V.line(x, 0, x, y, rgba(P.green, 0.5), 1, [3, 3]);
+        V.line(0, y, x, y, rgba(P.orange, 0.5), 1, [3, 3]);
+        V.dot(x, y, 6, P.red, P.bg);
+        L1.tex('x = v_0\\cos\\theta\\,t,\\quad y = v_0\\sin\\theta\\,t - \\tfrac12 g t^2,\\qquad R = \\frac{v_0^2\\sin 2\\theta}{g} = ' + tnum(R, 1) + '\\,\\mathrm m,\\quad h_{\\max} = ' + tnum(H, 1) + '\\,\\mathrm m');
+        L2.html('Freccia verde: v<sub>x</sub> costante; arancione: v<sub>y</sub> = v<sub>0</sub> sin θ − g t, che cambia segno nel punto più alto. Tratteggio grigio: la traiettoria a 45°, che ha la gittata massima ' + num(v0 * v0 / g, 1) + ' m.');
+      };
+    }
+  };
+
+  /* Interferenza di due sorgenti */
+  SC['interferenza'] = {
+    title: 'Interferenza di due sorgenti coerenti',
+    ratio: 0.7,
+    setup: function (S) {
+      var V = S.view([-1, 9, -3.5, 3.5], { equal: true, rect: [0, 0, 0.8, 1] });
+      var I = S.view([0, 1.15, -3.5, 3.5], { rect: [0.81, 0, 0.19, 1] });
+      var dr = S.range({ label: 'distanza $d', min: 0.4, max: 3, step: 0.1, value: 1.6 });
+      var lr = S.range({ label: '$\\lambda', min: 0.3, max: 1.2, step: 0.05, value: 0.6 });
+      var ph = 0, SCR = 8.5;
+      S.step = function (dt) { ph = (ph + dt * 1.2) % 1; };
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var d = dr.value, k = 2 * PI / lr.value, w = 2 * PI * ph;
+        V.heat(function (x, y) {
+          if (x < 0) return 0;
+          var r1 = Math.hypot(x, y - d / 2), r2 = Math.hypot(x, y + d / 2);
+          return 0.5 * (Math.cos(k * r1 - w) / Math.sqrt(0.3 + r1) + Math.cos(k * r2 - w) / Math.sqrt(0.3 + r2)) * 1.4;
+        }, 'w' + d + '|' + lr.value + '|' + ph.toFixed(3), 130);
+        V.line(SCR, V.y0, SCR, V.y1, P.fg, 2);
+        V.dot(0, d / 2, 5, P.fg); V.dot(0, -d / 2, 5, P.fg);
+        I.axes({ grid: false, labels: false, yAxis: false, xAxis: false });
+        var pts = [];
+        for (var y = I.y0; y <= I.y1; y += 0.02) { var dd = Math.hypot(SCR, y - d / 2) - Math.hypot(SCR, y + d / 2); pts.push([Math.pow(Math.cos(k * dd / 2), 2), y]); }
+        I.poly([[0, I.y0]].concat(pts, [[0, I.y1]]), null, 0, { fill: rgba(P.gold, 0.45), close: true });
+        I.poly(pts, P.gold, 2);
+        I.text('intensità', 0.05, I.y1, P.muted, { size: 11, base: 'top', dy: 4 });
+        L1.tex('\\Delta r = r_1 - r_2,\\qquad I \\propto \\cos^2\\!\\Big(\\frac{\\pi\\,\\Delta r}{\\lambda}\\Big),\\qquad \\text{massimi per } d\\sin\\theta = m\\lambda');
+        L2.html('Dove le creste di un’onda incontrano le creste dell’altra l’intensità è massima, dove incontrano i ventri si annulla. Aumentando d o diminuendo λ le frange si infittiscono: ' + U.tex('\\sin\\theta_1 = \\lambda/d = ' + tnum(lr.value / d, 2)) + '.');
+      };
+    }
+  };
+
+  /* Metodo di Eulero */
+  SC['eulero'] = {
+    title: 'Metodo di Eulero: piccoli passi lungo la tangente',
+    ratio: 0.7,
+    setup: function (S) {
+      var PR = {
+        exp: { t: "y' = y,\\ y(0) = 1", f: function (t, y) { return y; }, ex: Math.exp, T: 2, box: [-0.1, 2.1, -0.3, 8] },
+        osc: { t: "y' = -2ty,\\ y(0) = 1", f: function (t, y) { return -2 * t * y; }, ex: function (t) { return Math.exp(-t * t); }, T: 2.5, box: [-0.1, 2.6, -0.3, 1.3] },
+        log: { t: "y' = y(2 - y),\\ y(0) = 0{,}2", f: function (t, y) { return y * (2 - y); }, ex: function (t) { return 2 / (1 + 9 * Math.exp(-2 * t)); }, T: 4, y0: 0.2, box: [-0.1, 4.1, -0.1, 2.4] }
+      };
+      var V = S.view([-0.1, 2.1, -0.3, 8], { pad: 4, rect: [0, 0, 1, 0.92] });
+      var ps = S.select({ label: 'Problema', value: S.param('preset', 'exp'), options: [['exp', "y' = y"], ['osc', "y' = −2ty"], ['log', 'logistica']], change: function () { V.setBox(PR[ps.value].box); u = 0; } });
+      var hr = S.range({ label: 'passo $h', min: 0.05, max: 0.5, step: 0.05, value: 0.25, change: function () { u = 0; } });
+      var heun = S.toggle({ label: 'confronta con Heun (ordine 2)', value: false });
+      V.setBox(PR[ps.value].box);
+      var u = 0;
+      function run(h, m2) {
+        var D = PR[ps.value], t = 0, y = D.y0 || 1, out = [[t, y]], n = Math.round(D.T / h);
+        for (var i = 0; i < n; i++) {
+          var k1 = D.f(t, y);
+          if (m2) { var k2 = D.f(t + h, y + h * k1); y += h * (k1 + k2) / 2; } else y += h * k1;
+          t += h; out.push([t, y]);
+        }
+        return out;
+      }
+      S.step = function (dt) { if (u >= 1) { u = 0; return; } u += dt / 3; if (u >= 1) { u = 1; S.hold(1.5); } };
+      S.reset = function () { u = 0; };
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var D = PR[ps.value], h = hr.value, E = run(h), Hn = run(h, true), m = Math.max(1, Math.round(u * (E.length - 1)));
+        V.axes({});
+        V.fn(D.ex, 0, D.T, P.orange, 2.4, { dash: [7, 4] });
+        V.poly(E.slice(0, m + 1), P.blue, 2.6);
+        E.slice(0, m + 1).forEach(function (p) { V.dot(p[0], p[1], 3.5, P.blue); });
+        if (m < E.length - 1) { var p = E[m], s = D.f(p[0], p[1]); V.line(p[0], p[1], p[0] + h * 1.6, p[1] + s * h * 1.6, rgba(P.blue, 0.5), 1.2, [3, 3]); }
+        if (heun.value) V.poly(Hn.slice(0, m + 1), P.green, 2.2);
+        var eE = Math.abs(E[E.length - 1][1] - D.ex(D.T)), eE2 = Math.abs(run(h / 2).slice(-1)[0][1] - D.ex(D.T)), eH = Math.abs(Hn[Hn.length - 1][1] - D.ex(D.T));
+        L1.tex(D.t + ',\\qquad y_{k+1} = y_k + h\\,f(t_k, y_k)');
+        L2.tex('\\text{errore in } T = ' + tnum(D.T, 1) + ':\\ \\text{Eulero } ' + tnum(eE, 4) + '\\ (\\text{con } h/2:\\ ' + tnum(eE2, 4) + ')' + (heun.value ? ',\\ \\text{Heun } ' + tnum(eH, 4) : '') + '\\quad \\Rightarrow\\ \\text{dimezzare } h \\text{ circa dimezza l\'errore}');
+      };
+    }
+  };
+
+  /* Equazione del calore */
+  SC['calore'] = {
+    title: 'Equazione del calore: le frequenze alte si spengono per prime',
+    ratio: 0.72,
+    setup: function (S) {
+      var NM = 80;
+      var V = S.view([-0.1, PI + 0.1, -0.15, 1.25], { pad: 4, rect: [0, 0, 1, 0.72] });
+      var B = S.view([0.4, 12.6, 0, 1], { rect: [0.06, 0.76, 0.9, 0.22] });
+      var IC = {
+        grad: { n: 'gradino', f: function (x) { return x > PI / 4 && x < 3 * PI / 4 ? 1 : 0; } },
+        tri: { n: 'triangolo', f: function (x) { return 1 - Math.abs(2 * x / PI - 1); } },
+        due: { n: 'due picchi', f: function (x) { return Math.exp(-Math.pow((x - 0.9) / 0.15, 2)) + 0.8 * Math.exp(-Math.pow((x - 2.2) / 0.25, 2)); } }
+      };
+      var ic = S.select({ label: 'Dato iniziale', value: S.param('preset', 'grad'), options: Object.keys(IC).map(function (k) { return [k, IC[k].n]; }), change: function () { prep(); } });
+      var b = [], t = 0;
+      function prep() {
+        var f = IC[ic.value].f, M = 1000; b = [0];
+        for (var n = 1; n <= NM; n++) { var s = 0; for (var i = 0; i < M; i++) { var x = PI * (i + 0.5) / M; s += f(x) * Math.sin(n * x); } b.push(2 / M * s); }
+        t = 0;
+      }
+      prep();
+      function u(x) { var s = 0; for (var n = 1; n <= NM; n++) s += b[n] * Math.exp(-n * n * t) * Math.sin(n * x); return s; }
+      S.step = function (dt) { t += dt * (0.004 + t * 0.6); if (t > 2.5) { t = 0; S.hold(1); } };
+      S.reset = function () { t = 0; };
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        V.axes({ step: PI / 4, stepY: 0.5, fmtX: function (v) { return ['0', 'π/4', 'π/2', '3π/4', 'π'][Math.round(v / (PI / 4))] || ''; } });
+        V.fn(IC[ic.value].f, 0, PI, rgba(P.muted, 0.6), 1.3, { dash: [4, 4] });
+        V.fn(u, 0, PI, P.red, 3);
+        V.line(0, -0.1, 0, 0.1, P.fg, 3); V.line(PI, -0.1, PI, 0.1, P.fg, 3);
+        var mx = 0.05; for (var n = 1; n <= 12; n++) mx = Math.max(mx, Math.abs(b[n]));
+        for (n = 1; n <= 12; n++) { var h = Math.abs(b[n] * Math.exp(-n * n * t)) / mx; B.rect(n - 0.35, 0, 0.7, h, rgba(P.blue, 0.6), P.blue, 1); }
+        B.text('|b_n| e^(−n²t), n = 1…12', 12.6, 1, P.muted, { size: 11, align: 'right', base: 'top' });
+        L1.tex('u_t = u_{xx},\\ u(0,t) = u(\\pi,t) = 0,\\qquad u(x,t) = \\sum_{n\\ge1} b_n e^{-n^2 t}\\sin nx,\\quad t = ' + tnum(t, 3));
+        L2.html('Il modo n decade come e<sup>−n²t</sup>: gli spigoli del dato (fatti di frequenze alte) si arrotondano subito, poi resta solo il primo modo sin x. Il massimo non cresce mai (principio del massimo).');
+      };
+    }
+  };
+
+  /* Metodo di bisezione */
+  SC['bisezione'] = {
+    title: 'Metodo di bisezione: dimezzare l’intervallo che contiene la radice',
+    ratio: 0.72,
+    setup: function (S) {
+      var PR = {
+        cub: { t: 'f(x) = x^3 - 2x - 5,\\ [a, b] = [1, 3]', f: function (x) { return x * x * x - 2 * x - 5; }, a: 1, b: 3, box: [0.7, 3.3, -9, 17] },
+        cos: { t: 'f(x) = \\cos x - x,\\ [a, b] = [0, 1{,}5]', f: function (x) { return Math.cos(x) - x; }, a: 0, b: 1.5, box: [-0.2, 1.7, -1.6, 1.2] }
+      };
+      var V = S.view([0.7, 3.3, -9, 17], { pad: 4, rect: [0, 0, 1, 0.92] });
+      var ps = S.select({ label: 'Funzione', value: S.param('preset', 'cub'), options: [['cub', 'x³ − 2x − 5'], ['cos', 'cos x − x']], change: function () { V.setBox(PR[ps.value].box); k = 0; } });
+      V.setBox(PR[ps.value].box);
+      var k = 0, acc = 0, K = 12;
+      function iters() { var D = PR[ps.value], a = D.a, b = D.b, out = [[a, b]]; for (var i = 0; i < K; i++) { var m = (a + b) / 2; if (D.f(a) * D.f(m) <= 0) b = m; else a = m; out.push([a, b]); } return out; }
+      S.step = function (dt) { acc += dt; if (acc > 1) { acc = 0; k++; if (k > K) { k = 0; S.hold(0.5); } } };
+      S.reset = function () { k = 0; };
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var D = PR[ps.value], it = iters(), cur = it[Math.min(k, K)];
+        V.axes({});
+        V.rect(cur[0], V.y0, cur[1] - cur[0], V.y1 - V.y0, rgba(P.green, 0.14));
+        V.fn(D.f, V.x0, V.x1, P.blue, 3);
+        for (var i = 0; i <= Math.min(k, K); i++) { var yy = V.y0 + (V.y1 - V.y0) * (0.04 + 0.025 * i); V.line(it[i][0], yy, it[i][1], yy, rgba(P.green, i === k ? 1 : 0.45), i === k ? 4 : 2); }
+        V.dot(cur[0], D.f(cur[0]), 5, D.f(cur[0]) < 0 ? P.red : P.orange); V.dot(cur[1], D.f(cur[1]), 5, D.f(cur[1]) < 0 ? P.red : P.orange);
+        var m = (cur[0] + cur[1]) / 2; V.line(m, 0, m, D.f(m), P.purple, 1.5, [4, 3]);
+        L1.tex(D.t + ',\\qquad k = ' + k + ':\\ [a_k, b_k] = [' + tnum(cur[0], 6) + ',\\ ' + tnum(cur[1], 6) + ']');
+        L2.tex('b_k - a_k = \\frac{b - a}{2^k} = ' + tnum(cur[1] - cur[0], 6) + '\\quad(\\text{un bit di precisione in più a ogni passo})');
+      };
+    }
+  };
 })();

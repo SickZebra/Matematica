@@ -188,7 +188,7 @@ La dimostrazione è un'applicazione immediata del [teorema di Lagrange](#_6-late
 
 **🎬 In movimento.** In $\Z_n$ il sottogruppo $H = \langle a\rangle$ si ottiene sommando $a$ finché si torna a $0$ (il poligono blu); poi i laterali $H, 1+H, \dots$ si colorano uno alla volta. Sono tutti grandi quanto $H$ e non si sovrappongono: è la dimostrazione del teorema di Lagrange vista dall'alto.
 
-<div class="anim" data-anim="laterali" data-preset="12"></div>
+<div class="anim" id="anim-laterali" data-anim="laterali" data-preset="12">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!WARNING]
 > **Attenzione:** il viceversa di Lagrange è **falso**. $A_4$ ha ordine $12$ ma non ha sottogruppi di ordine $6$. Per i primi il viceversa vale parzialmente: vedi [Cauchy e Sylow](#_11-teoremi-di-sylow).

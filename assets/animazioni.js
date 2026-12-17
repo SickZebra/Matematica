@@ -523,6 +523,28 @@
       try { list.push(new Stage(host, sc)); }
       catch (e) { host.innerHTML = '<div class="anim-missing">Errore nell\'animazione.</div>'; if (window.console) console.error(e); }
     });
+    // Link diretti a un'animazione (…?id=anim-…): ci si porta sopra dopo il montaggio.
+    // Si ripete per qualche istante perché altri plugin (rimandi) allungano la pagina in ritardo;
+    // ci si ferma appena l'utente tocca o scorre.
+    var m = location.hash.match(/[?&]id=(anim-[\w-]+)/);
+    var target = m && document.getElementById(m[1]);
+    if (target) {
+      var stop = false, quit = function () { stop = true; };
+      ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, quit, { once: true, passive: true }); });
+      var align = function () {
+        if (stop || !target.isConnected) return;
+        var y = target.getBoundingClientRect().top + window.pageYOffset - 70;
+        if (Math.abs(window.pageYOffset - y) > 4) window.scrollTo(0, Math.max(0, y));
+      };
+      [60, 300, 700].forEach(function (ms) { setTimeout(align, ms); });
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(align);
+        ro.observe(document.body);
+        setTimeout(function () { ro.disconnect(); }, 5000);
+      } else [1300, 2200, 3500].forEach(function (ms) { setTimeout(align, ms); });
+      target.classList.add('anim-flash');
+      setTimeout(function () { target.classList.remove('anim-flash'); }, 2600);
+    }
   }
   function onTheme() { window.STUDIO_ANIM.attive.forEach(function (s) { s.redraw(); }); }
   if (darkMQ.addEventListener) darkMQ.addEventListener('change', onTheme);

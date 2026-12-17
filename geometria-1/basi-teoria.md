@@ -89,7 +89,7 @@ Due matrici così legate si dicono **simili**: rappresentano lo stesso endomorfi
 
 **🎬 In movimento.** Il vettore $v$ gira sul cerchio unitario e la freccia arancione è $Av$. Quando $Av$ diventa parallelo a $v$ la scena si ferma: $v$ è un autovettore e il rapporto è l'autovalore. La rotazione non ha autovettori reali, il taglio ne ha una sola direzione (non è diagonalizzabile).
 
-<div class="anim" data-anim="autovettori" data-preset="sim"></div>
+<div class="anim" id="anim-autovettori" data-anim="autovettori" data-preset="sim">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!TIP]
 > **Controlli rapidi:** la somma degli autovalori (contati con molteplicità, su $\C$) è $\operatorname{tr}A$ e il loro prodotto è $\det A$. Usali sempre per verificare il polinomio caratteristico.
@@ -253,6 +253,10 @@ Tre metodi per calcolare la segnatura:
 > [!WARNING]
 > **Attenzione:** "definita negativa" **non** significa $D_k < 0$ per ogni $k$: i segni devono **alternarsi**, $D_1 < 0$, $D_2 > 0$, $D_3 < 0$, … E se un minore si annulla, il criterio non si applica: usa un altro metodo.
 
+**🎬 In movimento.** La forma $q(x,y) = ax^2 + 2bxy + cy^2$: la segnatura si legge dai segni degli autovalori di $H$ (o dai minori principali, $a$ e $\det H$). Gli assi tratteggiati sono gli autovettori: nella base ortonormale che li contiene la forma diventa $\lambda_1 x'^2 + \lambda_2 y'^2$.
+
+<div class="anim" id="anim-hessiana-2" data-anim="hessiana">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 7. Spazi euclidei e Gram–Schmidt
@@ -326,7 +330,7 @@ usando $A = A^{\mathsf T}$. Poiché $\bar{\vec v}^{\mathsf T}\vec v = \sum\abs{v
 
 **🎬 In movimento.** Con la matrice **simmetrica** le due direzioni in cui la scena si ferma (gli autospazi, tratteggiati) sono ortogonali, come garantisce il teorema spettrale, e sono gli assi dell'ellisse immagine del cerchio. Confrontala con la **triangolare**: autovalori reali, ma autovettori non ortogonali.
 
-<div class="anim" data-anim="autovettori" data-preset="sim"></div>
+<div class="anim" id="anim-autovettori-2" data-anim="autovettori" data-preset="sim">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!TIP]
 > **Strategia di attacco (diagonalizzazione ortogonale):**
@@ -448,6 +452,10 @@ $$
 
 > [!NOTE]
 > **Punti all'infinito e asintoti.** I punti impropri della conica sono le soluzioni di $a_{11}x^2 + 2a_{12}xy + a_{22}y^2 = 0$ (direzioni). Ellisse: nessuna direzione reale; parabola: una (doppia), quella dell'asse; iperbole: due, quelle degli asintoti. Gli asintoti sono le rette per il centro con quelle direzioni.
+
+**🎬 In movimento.** Ogni conica non degenere è il luogo dei punti $P$ con $\abs{PF} = e\cdot d(P, r)$, dove $F$ è il fuoco, $r$ la direttrice ed $e$ l'eccentricità: muovendo $e$ si passa con continuità dall'ellisse alla parabola all'iperbole.
+
+<div class="anim" id="anim-coniche" data-anim="coniche" data-preset="0.6">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 

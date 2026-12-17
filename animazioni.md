@@ -14,42 +14,60 @@ Sono disegnate dal sito stesso (niente video da scaricare): funzionano **offline
 
 ## Dove sono
 
-| Materia | Animazione | Dove |
+Tocca il nome per andare direttamente all'animazione dentro la teoria.
+
+| Materia | Animazione | Sezione |
 |---|---|---|
-| Analisi II | Limiti lungo cammini diversi | [§5 Limiti in più variabili](/analisi-2/basi-teoria.md#_5-limiti-e-continuità-in-più-variabili) |
-| Analisi II | Gradiente, curve di livello, derivate direzionali | [§8 Formula del gradiente](/analisi-2/basi-teoria.md#_8-formula-del-gradiente-e-differenziale-totale) |
-| Analisi II | Moltiplicatori di Lagrange | [§16 Moltiplicatori di Lagrange](/analisi-2/basi-teoria.md#_16-moltiplicatori-di-lagrange) |
-| Analisi II | Lavoro lungo una curva, campi conservativi | [§20 Forme esatte](/analisi-2/basi-teoria.md#_20-forme-differenziali-lavoro-e-forme-esatte) |
-| Analisi II | Il vortice: chiuso ma non esatto | [§21 Forme chiuse](/analisi-2/basi-teoria.md#_21-forme-chiuse-rotore-e-omotopia) |
-| Analisi II | Coordinate polari e fattore $\rho$ | [§23 Cambiamento di variabili](/analisi-2/basi-teoria.md#_23-cambiamento-di-variabili-e-simmetrie) |
-| Equazioni differenziali | Iterate di Picard | [§2 Esistenza e unicità](/equazioni-differenziali/basi-teoria.md#_2-esistenza-e-unicità-locale) |
-| Equazioni differenziali | Ritratti di fase dei sistemi lineari | [§12 Ritratti di fase](/equazioni-differenziali/basi-teoria.md#_12-ritratti-di-fase-nel-piano) |
-| Equazioni differenziali | Onde di d'Alembert | [§15 Trasporto, calore, onde](/equazioni-differenziali/basi-teoria.md#_15-trasporto-calore-onde) |
-| Equazioni differenziali | Lotka–Volterra | [A8 Preda-predatore](/equazioni-differenziali/basi-teoria.md#a8-il-modello-preda-predatore-di-lotkavolterra) |
-| Probabilità II | Legge dei grandi numeri (e Cauchy) | [§19 Legge debole e forte](/probabilita-2/basi-teoria.md#_19-legge-debole-e-legge-forte) |
-| Probabilità II | Teorema del limite centrale | [§26 TLC](/probabilita-2/basi-teoria.md#_26-teorema-del-limite-centrale) |
-| Geometria I | Autovettori: $v$ e $Av$ allineati | [§1 Autovalori e autovettori](/geometria-1/basi-teoria.md#_1-autovalori-e-autovettori) |
-| Geometria I | Teorema spettrale: autospazi ortogonali | [§8 Teorema spettrale](/geometria-1/basi-teoria.md#_8-teorema-spettrale) |
-| Geometria II | Rivestimento $\R \to S^1$ e grado | [§13 Gruppo fondamentale di $S^1$](/geometria-2/basi-teoria.md#_13-gruppo-fondamentale-della-circonferenza) |
-| Algebra I | Laterali in $\Z_n$ e teorema di Lagrange | [§6 Laterali](/algebra-1/basi-teoria.md#_6-laterali-e-teorema-di-lagrange) |
-| Analisi reale | Riemann contro Lebesgue | [§8 Riemann e Lebesgue](/analisi-reale/basi-teoria.md#_8-riemann-e-lebesgue) |
-| Fisica I | Oscillatore smorzato | [§8.2 Oscillatore smorzato](/fisica-1/basi-teoria.md#_82-oscillatore-smorzato) |
-| Fisica II | Linee di campo ed equipotenziali | [§2 Campo elettrico](/fisica-2/basi-teoria.md#_2-campo-elettrico-e-sovrapposizione) |
-| Fisica matematica | Pendolo: centri e selle | [§11 Stabilità](/fisica-matematica/basi-teoria.md#_11-stabilità-e-piccole-oscillazioni) |
-| Fisica matematica | Corda con estremi fissi | [§12 Equazione delle onde](/fisica-matematica/basi-teoria.md#_12-equazione-delle-onde) |
-| Matlab | Metodo di Newton | [§11.2 Metodo di Newton](/matlab/basi-teoria.md#_112-metodo-di-newton) |
-| Storia della matematica | Archimede e $\pi$ | [§4 Archimede](/storia-della-matematica/basi-teoria.md#_4-archimede-e-il-metodo-di-esaustione) |
+| Algebra I | [Laterali in ℤₙ: il gruppo si divide in copie traslate di H](/algebra-1/basi-teoria.md?id=anim-laterali) | [6. Laterali e teorema di Lagrange](/algebra-1/basi-teoria.md?id=anim-laterali) |
+| Analisi II | [Limiti in due variabili: il valore dipende dal cammino?](/analisi-2/basi-teoria.md?id=anim-limite-direzioni) | [5. Limiti e continuità in più variabili](/analisi-2/basi-teoria.md?id=anim-limite-direzioni) |
+| Analisi II | [Gradiente, curve di livello e derivate direzionali](/analisi-2/basi-teoria.md?id=anim-gradiente) | [8. Formula del gradiente e differenziale totale](/analisi-2/basi-teoria.md?id=anim-gradiente) |
+| Analisi II | [Forme quadratiche e Hessiana: minimo, massimo o sella?](/analisi-2/basi-teoria.md?id=anim-hessiana) | [10. Massimi e minimi liberi](/analisi-2/basi-teoria.md?id=anim-hessiana) |
+| Analisi II | [Moltiplicatori di Lagrange: ∇f parallelo a ∇g](/analisi-2/basi-teoria.md?id=anim-lagrange) | [16. Moltiplicatori di Lagrange](/analisi-2/basi-teoria.md?id=anim-lagrange) |
+| Analisi II | [Lavoro di un campo vettoriale lungo una curva](/analisi-2/basi-teoria.md?id=anim-lavoro) | [20. Forme differenziali, lavoro e forme esatte](/analisi-2/basi-teoria.md?id=anim-lavoro) |
+| Analisi II | [Lavoro di un campo vettoriale lungo una curva](/analisi-2/basi-teoria.md?id=anim-lavoro-2) | [21. Forme chiuse, rotore e omotopia](/analisi-2/basi-teoria.md?id=anim-lavoro-2) |
+| Analisi II | [Cambio di variabili in coordinate polari: perché compare ρ](/analisi-2/basi-teoria.md?id=anim-polari) | [23. Cambiamento di variabili e simmetrie](/analisi-2/basi-teoria.md?id=anim-polari) |
+| Analisi II | [Indice di avvolgimento: quante volte la curva gira attorno a z₀](/analisi-2/basi-teoria.md?id=anim-indice) | [25. Integrale complesso e indice di avvolgimento](/analisi-2/basi-teoria.md?id=anim-indice) |
+| Analisi reale | [Riemann contro Lebesgue: strisce verticali e strati orizzontali](/analisi-reale/basi-teoria.md?id=anim-lebesgue) | [8. Riemann e Lebesgue](/analisi-reale/basi-teoria.md?id=anim-lebesgue) |
+| Analisi reale | [Tipi di convergenza: i controesempi in movimento](/analisi-reale/basi-teoria.md?id=anim-convergenza) | [12. Tipi di convergenza](/analisi-reale/basi-teoria.md?id=anim-convergenza) |
+| Analisi reale | [Serie di Fourier: le somme parziali si avvicinano alla funzione](/analisi-reale/basi-teoria.md?id=anim-fourier) | [14. Sistemi ortonormali e Parseval](/analisi-reale/basi-teoria.md?id=anim-fourier) |
+| Analisi reale | [Convoluzione: (f ∗ g)(x) è l'area del prodotto f(τ) g(x − τ)](/analisi-reale/basi-teoria.md?id=anim-convoluzione) | [A2. Convoluzione](/analisi-reale/basi-teoria.md?id=anim-convoluzione) |
+| Equazioni differenziali | [Iterate di Picard: le approssimazioni convergono alla soluzione](/equazioni-differenziali/basi-teoria.md?id=anim-picard) | [2. Esistenza e unicità locale](/equazioni-differenziali/basi-teoria.md?id=anim-picard) |
+| Equazioni differenziali | [Ritratto di fase: le soluzioni scorrono lungo il campo](/equazioni-differenziali/basi-teoria.md?id=anim-ritratto-fase) | [12. Ritratti di fase nel piano](/equazioni-differenziali/basi-teoria.md?id=anim-ritratto-fase) |
+| Equazioni differenziali | [Formula di d'Alembert: due onde che viaggiano in versi opposti](/equazioni-differenziali/basi-teoria.md?id=anim-dalembert) | [15. Trasporto, calore, onde](/equazioni-differenziali/basi-teoria.md?id=anim-dalembert) |
+| Equazioni differenziali | [Equazione del calore: le frequenze alte si spengono per prime](/equazioni-differenziali/basi-teoria.md?id=anim-calore) | [15. Trasporto, calore, onde](/equazioni-differenziali/basi-teoria.md?id=anim-calore) |
+| Equazioni differenziali | [Ritratto di fase: le soluzioni scorrono lungo il campo](/equazioni-differenziali/basi-teoria.md?id=anim-ritratto-fase-2) | [A8. Il modello preda-predatore di Lotka–Volterra](/equazioni-differenziali/basi-teoria.md?id=anim-ritratto-fase-2) |
+| Fisica I | [Moto del proiettile: componenti indipendenti](/fisica-1/basi-teoria.md?id=anim-proiettile) | [2.2 Moto del proiettile](/fisica-1/basi-teoria.md?id=anim-proiettile) |
+| Fisica I | [Oscillatore armonico smorzato: tre regimi](/fisica-1/basi-teoria.md?id=anim-oscillatore) | [8.2 Oscillatore smorzato](/fisica-1/basi-teoria.md?id=anim-oscillatore) |
+| Fisica II | [Campo elettrico e potenziale di due cariche](/fisica-2/basi-teoria.md?id=anim-campo-cariche) | [2. Campo elettrico e sovrapposizione](/fisica-2/basi-teoria.md?id=anim-campo-cariche) |
+| Fisica II | [Interferenza di due sorgenti coerenti](/fisica-2/basi-teoria.md?id=anim-interferenza) | [18. Interferenza e diffrazione](/fisica-2/basi-teoria.md?id=anim-interferenza) |
+| Fisica matematica | [Ritratto di fase: le soluzioni scorrono lungo il campo](/fisica-matematica/basi-teoria.md?id=anim-ritratto-fase-3) | [11. Stabilità e piccole oscillazioni](/fisica-matematica/basi-teoria.md?id=anim-ritratto-fase-3) |
+| Fisica matematica | [Formula di d'Alembert: due onde che viaggiano in versi opposti](/fisica-matematica/basi-teoria.md?id=anim-dalembert-2) | [12. Equazione delle onde](/fisica-matematica/basi-teoria.md?id=anim-dalembert-2) |
+| Fisica matematica | [Equazione del calore: le frequenze alte si spengono per prime](/fisica-matematica/basi-teoria.md?id=anim-calore-2) | [13. Equazione del calore](/fisica-matematica/basi-teoria.md?id=anim-calore-2) |
+| Geometria I | [Autovettori: le direzioni che la matrice non ruota](/geometria-1/basi-teoria.md?id=anim-autovettori) | [1. Autovalori e autovettori](/geometria-1/basi-teoria.md?id=anim-autovettori) |
+| Geometria I | [Forme quadratiche e Hessiana: minimo, massimo o sella?](/geometria-1/basi-teoria.md?id=anim-hessiana-2) | [6. Teorema di Sylvester e segnatura](/geometria-1/basi-teoria.md?id=anim-hessiana-2) |
+| Geometria I | [Autovettori: le direzioni che la matrice non ruota](/geometria-1/basi-teoria.md?id=anim-autovettori-2) | [8. Teorema spettrale](/geometria-1/basi-teoria.md?id=anim-autovettori-2) |
+| Geometria I | [Coniche: |PF| = e · d(P, direttrice)](/geometria-1/basi-teoria.md?id=anim-coniche) | [11. Coniche](/geometria-1/basi-teoria.md?id=anim-coniche) |
+| Geometria II | [Il rivestimento ℝ → S¹: sollevare un laccio e contarne i giri](/geometria-2/basi-teoria.md?id=anim-rivestimento) | [13. Gruppo fondamentale della circonferenza](/geometria-2/basi-teoria.md?id=anim-rivestimento) |
+| Matlab | [Metodo di bisezione: dimezzare l'intervallo che contiene la radice](/matlab/basi-teoria.md?id=anim-bisezione) | [11.1 Metodo di bisezione](/matlab/basi-teoria.md?id=anim-bisezione) |
+| Matlab | [Metodo di Newton: si segue la tangente fino all'asse x](/matlab/basi-teoria.md?id=anim-newton) | [11.2 Metodo di Newton](/matlab/basi-teoria.md?id=anim-newton) |
+| Matlab | [Metodo di Eulero: piccoli passi lungo la tangente](/matlab/basi-teoria.md?id=anim-eulero) | [13. Equazioni differenziali ordinarie](/matlab/basi-teoria.md?id=anim-eulero) |
+| Probabilità II | [Convoluzione: (f ∗ g)(x) è l'area del prodotto f(τ) g(x − τ)](/probabilita-2/basi-teoria.md?id=anim-convoluzione-2) | [✅ Verifica veloce – Parte II](/probabilita-2/basi-teoria.md?id=anim-convoluzione-2) |
+| Probabilità II | [Tavola di Galton: dalla binomiale alla gaussiana](/probabilita-2/basi-teoria.md?id=anim-galton) | [✅ Verifica veloce – Parte IV](/probabilita-2/basi-teoria.md?id=anim-galton) |
+| Probabilità II | [Legge dei grandi numeri: le medie campionarie si stabilizzano](/probabilita-2/basi-teoria.md?id=anim-lgn) | [19. Legge debole e legge forte](/probabilita-2/basi-teoria.md?id=anim-lgn) |
+| Probabilità II | [Metodo Monte Carlo: stimare π con punti a caso](/probabilita-2/basi-teoria.md?id=anim-montecarlo) | [✅ Verifica veloce – Parte V](/probabilita-2/basi-teoria.md?id=anim-montecarlo) |
+| Probabilità II | [Teorema del limite centrale: le somme standardizzate diventano gaussiane](/probabilita-2/basi-teoria.md?id=anim-tlc) | [26. Teorema del limite centrale](/probabilita-2/basi-teoria.md?id=anim-tlc) |
+| Storia della matematica | [Archimede: π stretto tra poligoni inscritti e circoscritti](/storia-della-matematica/basi-teoria.md?id=anim-esaustione) | [4. Archimede e il metodo di esaustione](/storia-della-matematica/basi-teoria.md?id=anim-esaustione) |
 
 ## Un assaggio
 
-<div class="anim" data-anim="autovettori" data-preset="sim"></div>
+<div class="anim" id="anim-assaggio" data-anim="autovettori" data-preset="sim">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ## Aggiungerne una nuova
 
 In qualsiasi pagina basta una riga, con una riga vuota prima e dopo:
 
 ```html
-<div class="anim" data-anim="gradiente" data-preset="sel"></div>
+<div class="anim" id="anim-assaggio" data-anim="autovettori" data-preset="sim">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 ```
 
 `data-anim` è il nome della scena e `data-preset` (facoltativo) la configurazione iniziale. Le scene sono in `assets/animazioni-scene.js`; per una scena nuova basta chiederla a Claude.

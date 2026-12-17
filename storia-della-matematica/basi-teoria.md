@@ -136,7 +136,7 @@ $$
 
 **🎬 In movimento.** Il procedimento di Archimede per $\pi$: partendo dall'esagono e raddoppiando i lati fino a $96$, i semiperimetri dei poligoni inscritti e circoscritti stringono $\pi$ tra $n\sin\frac{\pi}{n}$ e $n\tan\frac{\pi}{n}$.
 
-<div class="anim" data-anim="esaustione"></div>
+<div class="anim" id="anim-esaustione" data-anim="esaustione">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 **La quadratura della parabola in notazione moderna.** Al primo passo c'è il triangolo $T$. Al passo successivo si aggiungono due triangoli nei segmenti rimasti, di area totale $\frac T4$, poi quattro di area totale $\frac{T}{16}$, e così via. L'area è
 $$
