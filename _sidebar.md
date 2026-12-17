@@ -2,6 +2,7 @@
 - [📅 Piano esami e prerequisiti](piano-esami.md)
 - [📱 Come usare il workspace](come-usare.md)
 - [🗂️ Registro errori](registro-errori.md)
+- [🎬 Animazioni](animazioni.md)
 
 - **Esami da preparare**
 

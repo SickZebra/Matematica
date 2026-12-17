@@ -438,6 +438,10 @@ Con $x_k \to \alpha$ anche $\xi_k \to \alpha$, e per continuità si ottiene il l
 > [!TIP]
 > **Intuizione:** quadratica vuol dire che il numero di cifre corrette **raddoppia** a ogni passo. Ma serve una buona partenza: lontano dalla radice Newton può divergere o oscillare. Strategia robusta: qualche passo di bisezione, poi Newton.
 
+**🎬 In movimento.** A ogni passo si traccia la tangente in $(x_k, f(x_k))$ e la si segue fino all'asse $x$. Nella tabella guarda $\abs{x_k - x_{k-1}}$: vicino alla radice il numero di cifre esatte circa raddoppia a ogni passo (convergenza quadratica). Con $\arctan x$ e $\abs{x_0} > 1{,}39$ le iterate si allontanano.
+
+<div class="anim" data-anim="newton" data-preset="cub"></div>
+
 > [!WARNING]
 > **Attenzione:** se la radice è **multipla** ($f'(\alpha) = 0$) Newton converge solo linearmente. Criteri di arresto: $\abs{x_{k+1} - x_k} < \text{tol}$ **e** un numero massimo di iterazioni.
 

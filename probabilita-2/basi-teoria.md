@@ -1159,6 +1159,10 @@ quindi la serie $\sum_n (S_n/n)^4$ è finita q.c. e il suo termine generale tend
 > [!THM]
 > **Legge forte di Kolmogorov.** Se $X_1, X_2, \dots$ sono **i.i.d.** con $\mathbb E\abs{X_1} < \infty$, allora $\dfrac{S_n}{n} \to \mathbb E[X_1]$ quasi certamente. Viceversa, se $\mathbb E\abs{X_1} = \infty$ allora $\limsup_n \abs{S_n}/n = \infty$ q.c.
 
+**🎬 In movimento.** Otto traiettorie indipendenti della media empirica $\bar X_n$ (asse orizzontale in scala logaritmica). Al crescere di $n$ entrano tutte nella fascia $\mu \pm \varepsilon$ e ci restano, come dice la legge forte. Con la legge di Cauchy, dove $\mathbb E\abs{X} = \infty$, le medie continuano a saltare.
+
+<div class="anim" data-anim="lgn" data-preset="moneta"></div>
+
 > [!TIP]
 > **Intuizione:** la debole dice "per $n$ grande fissato, è improbabile essere lontani da $\mu$"; la forte dice "**quasi ogni** traiettoria prima o poi entra nella fascia attorno a $\mu$ e non ne esce più". La forte è un'affermazione su tutta la successione, la debole su ogni singolo $n$.
 
@@ -1560,6 +1564,10 @@ $$\varphi_{\frac{S_n - n\mu}{\sigma\sqrt n}}(t) = \varphi_Y\Big(\frac{t}{\sqrt n
 Il limite è la funzione caratteristica di $N(0,1)$, continua in $0$: si conclude con Lévy. (Il passaggio al limite di una potenza di numeri complessi si giustifica con il lemma $\abs{\prod a_k - \prod b_k} \le \sum\abs{a_k - b_k}$ per $\abs{a_k}, \abs{b_k} \le 1$.) $\square$
 
 </details>
+
+**🎬 In movimento.** Ogni campione è una somma di $n$ variabili i.i.d. standardizzata, $Z_n = \frac{S_n - n\mu}{\sigma\sqrt n}$. Con $n = 1$ l'istogramma è la legge di partenza (asimmetrica per l'esponenziale, discreta per la Bernoulli); aumentando $n$ si avvicina alla densità $N(0,1)$ e la distanza $\sup_z\abs{F_{Z_n}(z) - \Phi(z)}$ scende.
+
+<div class="anim" data-anim="tlc" data-preset="expo"></div>
 
 > [!THM]
 > **TLC di Lindeberg.** Per ogni $n$ siano $X_{n,1}, \dots, X_{n,n}$ indipendenti con $\mathbb E[X_{n,k}] = 0$, $\sigma_{n,k}^2 = \mathbb E[X_{n,k}^2] < \infty$ e $s_n^2 = \sum_k \sigma_{n,k}^2 > 0$. Se vale la **condizione di Lindeberg**

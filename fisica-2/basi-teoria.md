@@ -102,6 +102,10 @@ $$
 $$
 che decade come $1/r^3$. In un campo uniforme il dipolo subisce il momento $\boldsymbol\tau=\mathbf p\times\mathbf E$ e ha energia $U=-\mathbf p\cdot\mathbf E$.
 
+**🎬 In movimento.** Trascina le cariche: le linee di campo escono dalle positive ed entrano nelle negative, i puntini arancioni ne mostrano il verso. Le equipotenziali (tratteggiate) tagliano sempre le linee di campo ad angolo retto, perché $\mathbf E = -\nabla V$.
+
+<div class="anim" data-anim="campo-cariche" data-preset="dip"></div>
+
 > [!WARNING]
 > **Attenzione:** prima di integrare, usa la simmetria per capire quali componenti si cancellano. Integrare tutte e tre le componenti "alla cieca" è la fonte principale di errori di calcolo.
 
