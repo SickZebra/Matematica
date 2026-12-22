@@ -497,7 +497,7 @@
       chip.className = 'rif-chip rif-skip';
       chip.setAttribute('href', boxHref(b));
       chip.setAttribute('data-rif', b.key);
-      chip.textContent = n ? '🔗 Usato in ' + n + (n === 1 ? ' punto' : ' punti') : '🔗 Collegamenti';
+      chip.textContent = n ? 'Usato in ' + n + (n === 1 ? ' punto' : ' punti') : 'Collegamenti';
       el.appendChild(chip);
     });
   }

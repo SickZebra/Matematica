@@ -1,0 +1,254 @@
+/* Aspetto del sito: caratteri, colore di ogni materia, testata, copertine, riquadri.
+   Il colore arriva da data-materia (su <html> per la pagina, sulle copertine per la Home):
+   --s tinta piena (sotto testo bianco), --s-ink testo e icone, --s-tint velo, --s-line bordi. */
+@font-face { font-family: "Schibsted Grotesk"; src: url(vendor/caratteri-1/grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url(vendor/caratteri-1/serif.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url(vendor/caratteri-1/serif-corsivo.woff2) format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+
+:root {
+  --s: #1c2333; --s-ink: #1c2333; --s-tint: #f1f3f7; --s-line: #cdd3df;
+  --sans: "Schibsted Grotesk", -apple-system, "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --ink: #16181d; --muted: #5d6470; --card-bg: #ffffff; --card-border: #e1e4ea; --sheet-bg: #ffffff;
+  --base-background-color: #ffffff; --base-color: #22252b; --strong-color: #0f1115; --heading-color: #0f1115;
+  --sidebar-background: #ffffff; --sidebar-border-width: 0 1px 0 0; --sidebar-border-color: var(--card-border);
+  --glass: rgba(255,255,255,.9); --giallo: #9a5b00; --giallo-velo: #fff4d6; --giallo-bordo: #f0d288;
+}
+[data-materia="algebra-1"] { --s: #8126d6; --s-ink: #8126d6; --s-tint: #f6f0fc; --s-line: #e1cbf5; }
+[data-materia="analisi-2"] { --s: #1246d6; --s-ink: #1246d6; --s-tint: #eef2fc; --s-line: #c6d3f5; }
+[data-materia="analisi-reale"] { --s: #0b6b78; --s-ink: #0b6b78; --s-tint: #eef5f6; --s-line: #c4dbdf; }
+[data-materia="equazioni-differenziali"] { --s: #c43d0a; --s-ink: #c43d0a; --s-tint: #fbf1ee; --s-line: #f1d0c4; }
+[data-materia="fisica-1"] { --s: #b3123d; --s-ink: #b3123d; --s-tint: #faeef1; --s-line: #edc6d0; }
+[data-materia="fisica-2"] { --s: #8c5c00; --s-ink: #8c5c00; --s-tint: #f7f4ed; --s-line: #e3d8c2; }
+[data-materia="fisica-matematica"] { --s: #4338ca; --s-ink: #4338ca; --s-tint: #f2f1fb; --s-line: #d2cff2; }
+[data-materia="geometria-1"] { --s: #08764a; --s-ink: #08764a; --s-tint: #eef5f2; --s-line: #c4ded4; }
+[data-materia="geometria-2"] { --s: #ad1d7f; --s-ink: #ad1d7f; --s-tint: #f9eff6; --s-line: #ebc9e0; }
+[data-materia="logica-matematica"] { --s: #3a4454; --s-ink: #3a4454; --s-tint: #f1f2f3; --s-line: #d0d2d6; }
+[data-materia="matlab"] { --s: #0369a1; --s-ink: #0369a1; --s-tint: #edf4f8; --s-line: #c3dbe8; }
+[data-materia="probabilita-2"] { --s: #4a7310; --s-ink: #4a7310; --s-tint: #f2f5ee; --s-line: #d4ddc6; }
+[data-materia="storia-della-matematica"] { --s: #7c4a2d; --s-ink: #7c4a2d; --s-tint: #f6f2f0; --s-line: #e0d4cd; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --s: #262d3d; --s-ink: #cfd7e8; --s-tint: #1d212b; --s-line: #3a4254;
+    --ink: #eceef3; --muted: #9ca4b3; --card-bg: #1a1d24; --card-border: #2c313c; --sheet-bg: #181b21;
+    --base-background-color: #121419; --base-color: #d9dce3; --strong-color: #f3f5f9; --heading-color: #f3f5f9;
+    --sidebar-background: #121419; --glass: rgba(18,20,25,.9); --giallo: #f2c14e; --giallo-velo: #2b2412; --giallo-bordo: #5c4a1c;
+  }
+  [data-materia="algebra-1"] { --s: #8126d6; --s-ink: #c59bec; --s-tint: #2a1843; --s-line: #4a1d78; }
+  [data-materia="analisi-2"] { --s: #1246d6; --s-ink: #92aaec; --s-tint: #121f43; --s-line: #122d78; }
+  [data-materia="analisi-reale"] { --s: #0b6b78; --s-ink: #85b5bc; --s-tint: #10272e; --s-line: #0e4048; }
+  [data-materia="equazioni-differenziali"] { --s: #c43d0a; --s-ink: #e29e85; --s-tint: #391d16; --s-line: #6b2812; }
+  [data-materia="fisica-1"] { --s: #b3123d; --s-ink: #df9bae; --s-tint: #351421; --s-line: #62132b; }
+  [data-materia="fisica-2"] { --s: #8c5c00; --s-ink: #c3aa7a; --s-tint: #2d2414; --s-line: #4f380c; }
+  [data-materia="fisica-matematica"] { --s: #4338ca; --s-ink: #aca7e8; --s-tint: #1d1c40; --s-line: #2a2672; }
+  [data-materia="geometria-1"] { --s: #08764a; --s-ink: #7fb8a1; --s-tint: #102a24; --s-line: #0d4532; }
+  [data-materia="geometria-2"] { --s: #ad1d7f; --s-ink: #d997c4; --s-tint: #34162f; --s-line: #60184c; }
+  [data-materia="logica-matematica"] { --s: #3a4454; --s-ink: #a8adb4; --s-tint: #1b1f26; --s-line: #262c36; }
+  [data-materia="matlab"] { --s: #0369a1; --s-ink: #81b4d0; --s-tint: #0f2737; --s-line: #0a3e5d; }
+  [data-materia="probabilita-2"] { --s: #4a7310; --s-ink: #9db37e; --s-tint: #1e2917; --s-line: #2e4414; }
+  [data-materia="storia-della-matematica"] { --s: #7c4a2d; --s-ink: #c0a89a; --s-tint: #29201d; --s-line: #472f23; }
+}
+:root, [data-materia] { --accent: var(--s-ink); --accent-soft: var(--s-tint); --theme-color: var(--s-ink); --thm: var(--s-ink); --def: var(--s-ink); --link-color: var(--s-ink); }
+
+/* ───────── Caratteri ───────── */
+body, .sidebar, .sidebar-nav, #st-sheet, #rif-sheet { font-family: var(--sans); }
+.markdown-section { font-family: var(--serif); font-size: 1.06rem; line-height: 1.62; color: var(--base-color); }
+.markdown-section .katex { font-size: 1.1em; }
+.markdown-section h1, .markdown-section h2, .markdown-section h3, .markdown-section h4, .markdown-section summary, .markdown-section th,
+.markdown-section .alert .title, .markdown-section button, .cards, .st-mat, .st-filtri, .st-voto, .st-mazzi, .st-conti, .st-prog, #oggi, #page-progress,
+.st-carta > small, .docsify-pagination-container, .dash-summary, #trasferisci, .rif-chip { font-family: var(--sans); }
+#rif-sheet .rif-md, .st-retro { font-family: var(--serif); }
+.markdown-section h2 { margin: 3.4rem 0 1rem; font-size: clamp(1.5rem, 1.2rem + 1.4vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.18; }
+.markdown-section h3 { margin: 2.2rem 0 .7rem; font-size: 1.2rem; font-weight: 750; letter-spacing: -.01em; }
+.markdown-section h2 .num, .st-toc .num { color: var(--s-ink); }
+.markdown-section h2 .num { margin-right: .1em; }
+.markdown-section hr { width: 56px; margin: 3rem 0; border-bottom: 3px solid var(--s-line); }
+.markdown-section p > a:not(.rif), .markdown-section li > a:not(.rif), .markdown-section td a:not(.rif) { color: var(--s-ink); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.markdown-section a.rif { border-bottom: 0; text-decoration: underline dotted 1.5px var(--s-ink); text-underline-offset: .2em; }
+.markdown-section a.rif-thm { text-decoration-style: solid; text-decoration-thickness: 1px; }
+.st-i { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; }
+.markdown-section h2 .st-i, .markdown-section h1 .st-i { margin-right: .35em; color: var(--s-ink); }
+.markdown-section summary .st-i { margin-right: .45em; }
+
+/* ───────── Testata ───────── */
+#st-hero { position: relative; overflow: hidden; background: var(--s); color: #fff; font-family: var(--sans); }
+#st-hero[hidden] { display: none; }
+body.st-con-hero .content { padding-top: 0 !important; }
+#st-hero .in {
+  position: relative; max-width: 52em; margin: 0 auto; box-sizing: border-box; min-height: 230px;
+  padding: calc(var(--bar-h) + env(safe-area-inset-top) + 14px) max(16px, env(safe-area-inset-right)) 24px max(16px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+}
+#st-hero .motivo { position: absolute; right: -34px; top: calc(50% + env(safe-area-inset-top) / 2); width: 270px; height: 270px; margin-top: -135px; opacity: .8; }
+#st-hero .in > :not(.motivo):not(.sfuma) { position: relative; }
+#st-hero .su { margin: 0 0 4px; color: #fff; font-size: 1.02rem; font-weight: 600; text-decoration: none; opacity: .92; }
+#st-hero h1 { margin: 0; max-width: 11em; color: #fff; font: 850 clamp(2.1rem, 1.5rem + 3vw, 3.1rem)/1.04 var(--sans); letter-spacing: -.03em; text-wrap: balance; }
+#st-hero h1 a { color: inherit; text-decoration: none; }
+#st-hero .giu { margin: 10px 0 0; max-width: min(30em, 62%); font-size: .95rem; line-height: 1.45; }
+#st-hero.casa .giu { max-width: 22em; }
+#st-hero .vai {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 18px; padding: 0 22px; border-radius: 99px;
+  background: #fff; color: var(--s); font-weight: 750; text-decoration: none;
+}
+#st-hero .vai:active { opacity: .85; }
+#st-hero.casa .in { min-height: 400px; }
+#st-hero.casa .motivo { width: 330px; height: 330px; right: -50px; top: calc(var(--bar-h) + env(safe-area-inset-top)); margin-top: 0; opacity: .72; }
+#st-hero.casa h1 { max-width: 9.5em; }
+#st-hero .in > .sfuma { position: absolute; inset: 0; background: linear-gradient(to right, var(--s) 34%, transparent 88%); }
+#st-hero.casa .in > .sfuma { background: linear-gradient(to top, var(--s) 34%, transparent 76%); }
+@media (min-width: 48em) {
+  #st-hero .in { min-height: 270px; padding-left: 28px; padding-right: 28px; padding-bottom: 30px; }
+  #st-hero .motivo { right: 12px; width: 280px; height: 280px; margin-top: -130px; opacity: .9; }
+  #st-hero h1 { max-width: 9em; }
+  #st-hero.casa .in { min-height: 420px; }
+  #st-hero.casa .motivo { width: 370px; height: 370px; right: 0; margin-top: -12px; opacity: 1; }
+  #st-hero.casa h1 { max-width: 8.5em; font-size: 2.7rem; }
+  #st-hero .in > .sfuma, #st-hero.casa .in > .sfuma { left: 0; right: 0; background: linear-gradient(to right, var(--s) 40%, transparent 72%); }
+  #st-hero.casa .in > .sfuma { background: linear-gradient(to right, var(--s) 46%, transparent 92%); }
+  .markdown-section { padding-left: 28px !important; padding-right: 28px !important; }
+}
+/* Sopra la testata la barra è trasparente */
+#st-bar { font-family: var(--sans); }
+#st-bar.su-hero { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; }
+#st-bar.su-hero button { color: #fff; }
+#st-bar.su-hero .st-read { opacity: 0; }
+
+/* ───────── Home: copertine ───────── */
+.cards { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; }
+.markdown-section .cards a.card {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; aspect-ratio: 5 / 7; padding: 14px;
+  border: 0; border-radius: 6px 14px 14px 6px; background: var(--s); color: #fff; box-shadow: inset 5px 0 0 rgba(0,0,0,.16), 0 1px 2px rgba(0,0,0,.18);
+}
+.card .motivo { flex: 1 1 0; min-height: 0; width: 100%; margin-bottom: 10px; opacity: .92; }
+.card-name { position: relative; color: #fff; font-size: 1.12rem; font-weight: 800; line-height: 1.12; letter-spacing: -.015em; }
+.card small { position: relative; display: block; margin-top: 5px; color: #fff; font-size: .8rem; line-height: 1.35; opacity: .95; }
+.card .bar { position: relative; height: 5px; margin: 9px 0 0; background: rgba(255,255,255,.28); }
+.card .bar > span { background: #fff; }
+.card .presto { font-weight: 800; }
+.dash-summary { font-size: .95rem; }
+#resume.st-altre { padding: 0; background: none; }
+.markdown-section .st-altre { display: grid; gap: 8px; margin: 0 0 10px; }
+.markdown-section .st-altre a, .markdown-section #oggi > a {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; align-items: center; margin: 0; padding: 8px 14px 8px 8px; min-height: 60px; box-sizing: border-box;
+  border: 1px solid var(--card-border); border-radius: 14px; background: var(--card-bg); color: var(--ink); font-family: var(--sans); text-decoration: none;
+}
+.st-altre a > i, #oggi > a > i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9px; background: var(--s); color: #fff; overflow: hidden; }
+.st-altre .motivo { width: 38px; height: 38px; } .st-altre .motivo path { stroke-width: 6; }
+#oggi > a .st-i { width: 24px; height: 24px; }
+.st-altre b, #oggi b { color: var(--ink) !important; font-weight: 700; line-height: 1.25; }
+.st-altre small, #oggi small { display: block; color: var(--muted); font-size: .82rem; }
+.markdown-section .st-altre a:active, .markdown-section #oggi > a:active { background: var(--s-tint); }
+
+/* ───────── Pulsanti del materiale ───────── */
+.st-mat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 64em) {
+  .st-mat { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .st-mat a { grid-column: span 2 !important; }
+  .st-mat a:nth-child(n+4) { grid-column: span 3 !important; }
+}
+.markdown-section .st-mat a { padding: 14px; border-radius: 14px; color: var(--ink); column-gap: 12px; }
+.st-mat a > i { grid-row: 1 / 3; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--s-tint); color: var(--s-ink); }
+.st-mat .st-i { width: 22px; height: 22px; }
+.st-mat b { font-weight: 750; }
+#page-progress { margin: 1.4rem 0; }
+#page-progress small { font-size: .88rem; color: var(--muted); }
+.bar { height: 7px; } .bar > span { background: var(--s-ink); }
+.markdown-section li.task input { accent-color: var(--s-ink); }
+
+/* ───────── Riquadri ───────── */
+.markdown-section .alert.callout {
+  margin: 1.5rem 0; padding: 16px 18px; border: 1px solid var(--card-border) !important; border-radius: 14px; background: var(--card-bg);
+}
+.markdown-section .alert.callout .title { margin: 0 0 .5em; font-size: .92rem; font-weight: 750; line-height: 1.3; }
+.markdown-section .alert.callout > :last-child { margin-bottom: 0; }
+/* Teorema: campo pieno col colore della materia */
+.markdown-section .alert.callout.thm { background: var(--s-tint); border-color: var(--s-tint) !important; }
+.markdown-section .alert.callout.thm .title {
+  display: inline-block; margin-bottom: .7em; padding: 4px 11px; border-radius: 7px; background: var(--s); color: #fff;
+}
+/* Definizione: foglio bianco con cornice del colore della materia */
+.markdown-section .alert.callout.def { border: 1.5px solid var(--s-line) !important; }
+.markdown-section .alert.callout.def .title { display: inline-block; margin-bottom: .7em; padding: 2.5px 10px; border: 1.5px solid var(--s-ink); border-radius: 7px; color: var(--s-ink); }
+.markdown-section .alert.callout.prereq { padding: 12px 18px; border-style: dashed !important; font-size: .96rem; }
+.markdown-section .alert.callout.prereq .title { margin-bottom: .25em; color: var(--muted); }
+.markdown-section .alert.callout.note, .markdown-section .alert.callout.tip { border-left: 1px solid var(--card-border) !important; }
+.markdown-section .alert.callout.note .title, .markdown-section .alert.callout.tip .title { color: var(--ink); }
+.markdown-section .alert.callout.tip { background: var(--card-bg); }
+.markdown-section .alert.callout.warning { background: var(--giallo-velo); border-color: var(--giallo-bordo) !important; }
+.markdown-section .alert.callout.warning .title, .markdown-section .alert.callout.warning strong:first-child { color: var(--giallo); }
+.markdown-section .alert.callout.tip strong:first-child { color: var(--strong-color); }
+.markdown-section a.rif-chip { padding: .3em .9em; border-color: var(--s-line); color: var(--s-ink); }
+
+/* ───────── Dimostrazioni e svolgimenti ───────── */
+.markdown-section details { padding: 0 18px; border-radius: 14px; border-color: var(--card-border); background: var(--card-bg); }
+.markdown-section summary { display: flex; align-items: center; min-height: 52px; padding: 10px 0; color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.3; list-style: none; }
+.markdown-section summary::-webkit-details-marker { display: none; }
+.markdown-section summary > .st-i { color: var(--s-ink); }
+.markdown-section summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 auto; border: solid var(--s-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.markdown-section details[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+.markdown-section details[open] { border-color: var(--s-line); padding-bottom: 14px; }
+
+/* ───────── Esercizi ───────── */
+.markdown-section h3 .es-n { display: block; margin-bottom: 3px; color: var(--s-ink); font-size: .92rem; font-weight: 700; letter-spacing: 0; }
+.markdown-section h3 .es-n .sep, #st-bar .diff { display: none; }
+.diff { display: inline-flex; gap: 3px; margin-left: 8px; vertical-align: .08em; }
+.diff i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--s-ink); box-sizing: border-box; }
+.diff i.si { background: var(--s-ink); }
+.st-toc .st-i { margin-right: 7px; } #st-bar .st-now span .st-i { display: none; }
+.st-toc .es-n { font-weight: 700; } .st-toc .diff i { width: 6px; height: 6px; border-width: 1px; }
+.st-chips .diff { margin: 0; } .st-chips [aria-pressed=true] .diff i { border-color: var(--card-bg); } .st-chips [aria-pressed=true] .diff i.si { background: var(--card-bg); }
+.st-chips button, .st-voto button { border-radius: 99px; }
+.st-chips button[aria-pressed=true] { background: var(--s-ink); border-color: var(--s-ink); color: var(--card-bg); }
+
+/* ───────── Tabelle ───────── */
+.markdown-section table { font-family: var(--sans); font-size: .93rem; line-height: 1.45; border-collapse: collapse; }
+.markdown-section thead, .markdown-section tr, .markdown-section tr:nth-child(2n) { background: transparent; border: 0; }
+.markdown-section tr, .markdown-section td, .markdown-section th { background: transparent !important; }
+.markdown-section th { padding: 8px 14px 8px 0; border: 0; border-bottom: 2px solid var(--s-ink); color: var(--ink); font-weight: 750; text-align: left; }
+.markdown-section td { padding: 10px 14px 10px 0; border: 0; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+
+/* ───────── Menu e schede ───────── */
+.sidebar-nav a > .st-i { margin-right: 10px; }
+.markdown-section p .st-i, .markdown-section li .st-i, .pagination-item .st-i { margin-right: .3em; }
+.pagination-item-title .st-i { color: var(--s-ink); }
+.sidebar .app-name { margin: 18px 0 12px; text-align: left; padding: 0 16px; }
+.sidebar .app-name-link { color: var(--ink) !important; font-size: 1.25rem; font-weight: 850; letter-spacing: -.02em; }
+.sidebar .app-name .app-name-link { justify-content: flex-start; }
+.sidebar-nav { padding-top: 0; }
+.sidebar-nav a { color: var(--ink); font-size: .95rem; }
+.sidebar-nav > ul > li > a { display: flex; align-items: center; padding-top: 9px; padding-bottom: 9px; }
+.sidebar-nav > ul > li { margin: 0 !important; }
+.sidebar-nav li > a > .st-i { width: 20px; height: 20px; color: var(--muted); }
+.sidebar-nav li li li > a { display: flex; align-items: center; min-height: 40px; box-sizing: border-box; }
+.sidebar-nav li.active > a { color: var(--s-ink); font-weight: 700; border-right: 0 !important; }
+.sidebar-nav li.active > a > .st-i { color: var(--s-ink); }
+.sidebar-nav li li li::before, .sidebar-nav li li li > a::before { display: none !important; }
+.st-side-search { display: flex; align-items: center; gap: 10px; }
+#st-tabs { font-family: var(--sans); }
+#st-tabs a .st-i { width: 23px; height: 23px; opacity: 1; filter: none; }
+#st-tabs a { gap: 3px; }
+#st-tabs a.on { color: var(--s-ink); font-weight: 750; }
+.st-resume { background: var(--s); color: #fff; font-family: var(--sans); }
+.pagination-item a { color: var(--ink); }
+
+/* ───────── Ripasso ───────── */
+.st-big { background: var(--s); color: #fff; border-radius: 99px; font-weight: 750; }
+.st-big.chiaro { background: var(--s-tint); color: var(--s-ink); }
+.markdown-section .st-mazzi a { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; padding: 10px 14px 10px 10px; align-items: center; }
+.st-mazzi a > i { grid-row: 1 / 4; display: grid; place-items: center; width: 56px; height: 68px; border-radius: 4px 9px 9px 4px; background: var(--s); color: #fff; box-shadow: inset 3px 0 0 rgba(0,0,0,.16); }
+.st-mazzi .motivo { width: 46px; height: 46px; } .st-mazzi .motivo path { stroke-width: 4; }
+.st-mazzi b { color: var(--ink); } .st-mazzi .bar { margin: 5px 0 3px; } .st-mazzi em { color: var(--s-ink); }
+.st-azioni button { font-family: var(--sans) !important; }
+.st-carta { padding: 26px 24px 18px; border: 0; border-radius: 20px; background: var(--s-tint); }
+.markdown-section .st-carta h3 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem); font-weight: 850; line-height: 1.12; letter-spacing: -.02em; }
+.st-carta > small, .st-carta.def > small { color: var(--s-ink); font-size: .92rem; }
+.st-retro { border-top-color: var(--s-line); }
+.st-fine > .motivo { width: 200px; height: 200px; padding: 20px; box-sizing: border-box; border-radius: 6px 18px 18px 6px; background: var(--s); color: #fff; }
+.markdown-section .st-fine h2 { margin-top: 1.4rem; }
+#rif-sheet .rif-kind { text-transform: none; letter-spacing: 0; font-size: .88em; }
+#rif-sheet .rif-label { text-transform: none; letter-spacing: 0; font-size: .88em; }
+#rif-sheet .rif-title { font-size: 1.45em; font-weight: 800; letter-spacing: -.015em; line-height: 1.2; }
+#rif-sheet .rif-content { border-left: 0; padding: 12px 16px; border-radius: 12px; background: var(--s-tint); }
+#rif-sheet a.rif-btn { border-radius: 99px; padding: 0 18px; }
+@media print { #st-hero { background: none; color: #000; } #st-hero .motivo { display: none; } }
