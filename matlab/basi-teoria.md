@@ -484,6 +484,10 @@ T2 = trapz(x, f(x));                      % stessa cosa, predefinita
 I = integral(f, a, b);                    % adattiva, precisione ~1e-10
 ```
 
+**🎬 In movimento.** Punto medio, trapezi e Simpson a confronto sulla stessa funzione: l'area azzurra è quella calcolata, e dimezzando il passo l'errore cala di $4$ o di $16$ volte.
+
+<div class="anim" id="anim-quadratura" data-anim="quadratura" data-preset="sin">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 13. Equazioni differenziali ordinarie

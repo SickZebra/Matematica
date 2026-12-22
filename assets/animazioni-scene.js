@@ -1623,6 +1623,691 @@
     }
   };
 
+  /* ═════════════ TERZA SERIE ═════════════ */
+
+  function simpson(f, a, b, n) {
+    n = n || 40; if (n % 2) n++;
+    var h = (b - a) / n, s = f(a) + f(b);
+    for (var i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h);
+    return s * h / 3;
+  }
+  function smooth(u) { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }
+  function gauss() { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * PI * v); }
+
+  /* Analisi II §14: teorema della funzione implicita */
+  SC['implicita'] = {
+    title: 'Funzione implicita (Dini): quando la curva F = 0 è un grafico',
+    ratio: 0.78,
+    setup: function (S) {
+      var F = {
+        cer: { t: 'F(x,y) = x^2 + y^2 - 1', f: function (x, y) { return x * x + y * y - 1; }, p: [0.6, 0.8], box: [-1.8, 1.8, -1.35, 1.35], lv: range(-0.9, 2.5, 0.35) },
+        fol: { t: 'F(x,y) = x^3 + y^3 - 3xy', f: function (x, y) { return x * x * x + y * y * y - 3 * x * y; }, p: [1.5, 1.2], box: [-2.3, 2.3, -2, 2], lv: range(-3, 3, 0.75) },
+        ell: { t: 'F(x,y) = y^2 - x^3 + x', f: function (x, y) { return y * y - x * x * x + x; }, p: [1.4, 1.3], box: [-1.6, 2.2, -1.9, 1.9], lv: range(-2, 2, 0.5) }
+      };
+      var V = S.view([-1.8, 1.8, -1.35, 1.35], { equal: true });
+      var g = null, P0, dir = [1, 0];
+      var fs = S.select({ label: 'Curva', value: S.param('preset', 'cer'),
+        options: [['cer', 'circonferenza'], ['fol', 'folium di Cartesio'], ['ell', 'cubica y² = x³ − x']],
+        change: function () { start(); } });
+      function D() { return F[fs.value]; }
+      function proj(p) {
+        var f = D().f, x = p[0], y = p[1];
+        for (var i = 0; i < 30; i++) {
+          var v = f(x, y), gr = grad(f, x, y), n2 = gr[0] * gr[0] + gr[1] * gr[1];
+          if (n2 < 1e-10 || Math.abs(v) < 1e-12) break;
+          x -= v * gr[0] / n2; y -= v * gr[1] / n2;
+        }
+        return [x, y];
+      }
+      function start() { V.setBox(D().box); g = null; P0 = proj(D().p); dir = [1, 0]; }
+      start();
+      S.onResize = function () { g = null; };
+      S.handle({ view: V, get: function () { return P0; }, set: function (x, y) { P0 = proj([x, y]); } });
+      S.step = function (dt) {
+        var f = D().f, gr = grad(f, P0[0], P0[1]), n = Math.hypot(gr[0], gr[1]);
+        var t = n > 1e-6 ? [-gr[1] / n, gr[0] / n] : dir;
+        if (t[0] * dir[0] + t[1] * dir[1] < 0) t = [-t[0], -t[1]];
+        dir = t;
+        P0 = proj([P0[0] + t[0] * dt * 0.45, P0[1] + t[1] * dt * 0.45]);
+        if (!V.inside(V.X(P0[0]), V.Y(P0[1]))) start();
+      };
+      S.hintText = 'Trascina il punto P lungo la curva blu. Il riquadro verde è l\u2019intorno in cui la curva è il grafico di y = g(x).';
+      var L1 = S.line(), L2 = S.line(), L3 = S.line();
+      S.draw = function (P) {
+        var d = D(), f = d.f;
+        if (!g) g = V.sample(f, 120);
+        V.axes({ step: 1 });
+        V.contour(g, d.lv, rgba(P.muted, 0.45), 1);
+        V.contour(g, [0], P.blue, 3);
+        var x0 = P0[0], y0 = P0[1], gr = grad(f, x0, y0), n = Math.hypot(gr[0], gr[1]);
+        var k = n > 1e-6 ? Math.abs(gr[1]) / n : 0;
+        if (k > 0.08) {
+          var h = 0.75 * k, br = [[x0, y0]];
+          [-1, 1].forEach(function (s) {
+            var y = y0, x = x0, pts = [];
+            for (var i = 1; i <= 50; i++) {
+              x = x0 + s * h * i / 50;
+              var yp = y;
+              for (var j = 0; j < 10; j++) { var fy = (f(x, y + 1e-5) - f(x, y - 1e-5)) / 2e-5; if (Math.abs(fy) < 1e-9) break; y -= f(x, y) / fy; }
+              if (!isFinite(y) || Math.abs(y - yp) > 0.2 || Math.abs(f(x, y)) > 1e-4) break;
+              pts.push([x, y]);
+            }
+            br = s < 0 ? pts.reverse().concat(br) : br.concat(pts);
+          });
+          var ys = br.map(function (p) { return p[1]; }), ya = Math.min.apply(null, ys) - 0.12, yb = Math.max.apply(null, ys) + 0.12;
+          V.rect(br[0][0], ya, br[br.length - 1][0] - br[0][0], yb - ya, rgba(P.green, 0.12), P.green, 1.5);
+          V.poly(br, P.orange, 5);
+        }
+        if (n > 1e-6) {
+          var tx = -gr[1] / n, ty = gr[0] / n;
+          V.line(x0 - 1.2 * tx, y0 - 1.2 * ty, x0 + 1.2 * tx, y0 + 1.2 * ty, P.muted, 1.3, [6, 5]);
+          V.arrow(x0, y0, 0.55 * gr[0] / n, 0.55 * gr[1] / n, P.purple, 2.5);
+        }
+        V.dot(x0, y0, 6, P.fg, P.bg);
+        V.text('P', x0, y0, P.fg, { dx: 12, dy: -12, bold: true });
+        L1.tex(d.t + ',\\qquad P = (' + tnum(x0, 2) + ',\\ ' + tnum(y0, 2) + ')');
+        if (n < 1e-3) {
+          L2.tex('\\nabla F(P) = (0,\\ 0)');
+          L3.html('<b>Punto singolare:</b> il gradiente è nullo, qui la curva si incrocia e non è grafico in nessuna delle due variabili.');
+        } else if (k <= 0.08) {
+          L2.tex('\\partial_y F(P) = ' + tnum(gr[1], 2) + ' \\approx 0,\\qquad \\partial_x F(P) = ' + tnum(gr[0], 2));
+          L3.html('<b>Tangente verticale:</b> Dini rispetto a y non si applica, vicino a P la curva non è un grafico y = g(x). Visto che ∂<sub>x</sub>F ≠ 0, è però un grafico x = h(y).');
+        } else {
+          L2.tex('\\partial_y F(P) = ' + tnum(gr[1], 2) + ' \\neq 0,\\qquad g\'(x_0) = -\\frac{\\partial_x F}{\\partial_y F} = ' + tnum(-gr[0] / gr[1], 2));
+          L3.html('<b>Dini si applica:</b> nel riquadro verde la curva è il grafico di una funzione y = g(x) (tratto arancione), con la pendenza scritta sopra.');
+        }
+      };
+    }
+  };
+
+  /* Analisi II §22: integrali doppi per fette (Fubini) */
+  SC['fubini'] = {
+    title: 'Fubini: l\u2019integrale doppio come somma di fette',
+    ratio: 0.95,
+    setup: function (S) {
+      var DOM = {
+        par: { t: 'D = \\{(x,y):\\ x^2 \\le y \\le \\sqrt{x}\\}', lo: function (x) { return x * x; }, hi: Math.sqrt, lo2: function (y) { return y * y; }, hi2: Math.sqrt },
+        tri: { t: 'D = \\{(x,y):\\ 0 \\le y \\le x \\le 1\\}', lo: function () { return 0; }, hi: function (x) { return x; }, lo2: function (y) { return y; }, hi2: function () { return 1; } },
+        qd: { t: 'D = \\{x, y \\ge 0,\\ x^2 + y^2 \\le 1\\}', lo: function () { return 0; }, hi: function (x) { return Math.sqrt(Math.max(0, 1 - x * x)); }, lo2: function () { return 0; }, hi2: function (y) { return Math.sqrt(Math.max(0, 1 - y * y)); } }
+      };
+      var FN = { uno: { t: 'f = 1', f: function () { return 1; } }, xy: { t: 'f = x + y', f: function (x, y) { return x + y; } } };
+      var V = S.view([-0.12, 1.12, -0.1, 1.1], { equal: true, rect: [0, 0, 1, 0.6], pad: 6 });
+      var W = S.view([0, 1, 0, 1.5], { rect: [0.06, 0.64, 0.9, 0.34], pad: 4 });
+      var ds = S.select({ label: 'Dominio', value: S.param('preset', 'par'), options: [['par', 'tra x² e √x'], ['tri', 'triangolo'], ['qd', 'quarto di disco']] });
+      var fsel = S.select({ label: 'Funzione', options: [['uno', 'f = 1 (area)'], ['xy', 'f = x + y']] });
+      var ori = S.select({ label: 'Fette', options: [['v', 'verticali (prima dy)'], ['h', 'orizzontali (prima dx)']], change: function () { s = 0; } });
+      var s = 0;
+      S.step = function (dt) { s += dt / 5; if (s > 1) { s = 0; S.hold(1); } };
+      S.reset = function () { s = 0; };
+      function A(t) {
+        var d = DOM[ds.value], f = FN[fsel.value].f;
+        if (ori.value === 'v') return simpson(function (y) { return f(t, y); }, d.lo(t), d.hi(t), 30);
+        return simpson(function (x) { return f(x, t); }, d.lo2(t), d.hi2(t), 30);
+      }
+      var L1 = S.line(), L2 = S.line(), L3 = S.line();
+      S.draw = function (P) {
+        var d = DOM[ds.value], v = ori.value === 'v', N = 120, i, t;
+        V.axes({ step: 0.5 });
+        var up = [], dn = [];
+        for (i = 0; i <= N; i++) { t = i / N; up.push([t, d.hi(t)]); dn.push([t, d.lo(t)]); }
+        V.poly(dn.concat(up.reverse()), P.blue, 2, { close: true, fill: rgba(P.blue, 0.12) });
+        // parte già "affettata"
+        var M = Math.max(1, Math.round(s * 40));
+        for (i = 0; i < M; i++) {
+          t = (i + 0.5) / 40; if (t > s) break;
+          if (v) V.line(t, d.lo(t), t, d.hi(t), rgba(P.purple, 0.35), 3);
+          else V.line(d.lo2(t), t, d.hi2(t), t, rgba(P.purple, 0.35), 3);
+        }
+        if (v) { V.line(s, d.lo(s), s, d.hi(s), P.orange, 5); V.text('x = ' + num(s, 2), s, 0, P.orange, { base: 'top', dy: 6, align: 'center', bold: true }); }
+        else { V.line(d.lo2(s), s, d.hi2(s), s, P.orange, 5); V.text('y = ' + num(s, 2), 0, s, P.orange, { align: 'right', dx: -6, bold: true }); }
+        // grafico della funzione fetta
+        var vals = [], mx = 0;
+        for (i = 0; i <= 80; i++) { var a = A(i / 80); vals.push([i / 80, a]); mx = Math.max(mx, a); }
+        W.setBox([0, 1, 0, Math.max(0.5, mx * 1.15)]);
+        W.axes({ step: 0.25, stepY: U.niceStep(Math.max(0.5, mx * 1.15) / 3) });
+        var part = vals.filter(function (p) { return p[0] <= s; });
+        part.push([s, A(s)]);
+        W.poly([[0, 0]].concat(part, [[s, 0]]), null, 0, { close: true, fill: rgba(P.purple, 0.3) });
+        W.poly(vals, P.purple, 2.5);
+        W.dot(s, A(s), 5, P.orange);
+        var acc = simpson(A, 0, s, 40), tot = simpson(A, 0, 1, 60);
+        var other = ori.value === 'v'
+          ? simpson(function (y) { return simpson(function (x) { return FN[fsel.value].f(x, y); }, d.lo2(y), d.hi2(y), 30); }, 0, 1, 60)
+          : simpson(function (x) { return simpson(function (y) { return FN[fsel.value].f(x, y); }, d.lo(x), d.hi(x), 30); }, 0, 1, 60);
+        L1.tex(d.t + ',\\qquad ' + FN[fsel.value].t);
+        L2.tex(v ? 'A(x) = \\int_{\\varphi_1(x)}^{\\varphi_2(x)} f(x,y)\\,\\dd y = ' + tnum(A(s), 3)
+                 : 'B(y) = \\int_{\\psi_1(y)}^{\\psi_2(y)} f(x,y)\\,\\dd x = ' + tnum(A(s), 3));
+        L3.tex('\\int_0^{' + tnum(s, 2) + '} = ' + tnum(acc, 3) + '\\ \\longrightarrow\\ \\iint_D f = ' + tnum(tot, 4) + '\\quad(\\text{altro ordine: } ' + tnum(other, 4) + ')');
+      };
+    }
+  };
+
+  /* Analisi II §24: Gauss–Green, la circolazione è la somma dei piccoli vortici */
+  SC['gauss-green'] = {
+    title: 'Gauss–Green: la circolazione sul bordo è la somma dei vortici interni',
+    ratio: 0.8,
+    setup: function (S) {
+      var FS = {
+        vor: { t: 'F = (-y,\\ x)', r: '\\operatorname{rot} F = 2', F: function (x, y) { return [-y, x]; }, rot: function () { return 2; } },
+        tag: { t: 'F = (y^2,\\ 0)', r: '\\operatorname{rot} F = -2y', F: function (x, y) { return [y * y, 0]; }, rot: function (x, y) { return -2 * y; } },
+        con: { t: 'F = (2x,\\ 2y) = \\nabla(x^2+y^2)', r: '\\operatorname{rot} F = 0', F: function (x, y) { return [2 * x, 2 * y]; }, rot: function () { return 0; } }
+      };
+      var R = [-1.2, 1.2, -0.6, 1.0];
+      var V = S.view([-1.65, 1.65, -1.0, 1.4], { equal: true });
+      var fs = S.select({ label: 'Campo', value: S.param('preset', 'vor'), options: [['vor', 'vortice (−y, x)'], ['tag', 'taglio (y², 0)'], ['con', 'gradiente (2x, 2y)']] });
+      var nn = S.range({ label: 'celle per lato', min: 1, max: 6, step: 1, value: 3 });
+      var t = 0;
+      S.step = function (dt) { t += dt / 6; if (t >= 1) { t = 0; S.hold(1); } };
+      S.reset = function () { t = 0; };
+      var per = 2 * (R[1] - R[0]) + 2 * (R[3] - R[2]);
+      function bp(u) { // punto del bordo (antiorario) e tangente, u in [0,1]
+        var L = u * per, w = R[1] - R[0], h = R[3] - R[2];
+        if (L < w) return [[R[0] + L, R[2]], [1, 0]];
+        L -= w; if (L < h) return [[R[1], R[2] + L], [0, 1]];
+        L -= h; if (L < w) return [[R[1] - L, R[3]], [-1, 0]];
+        L -= w; return [[R[0], R[3] - Math.min(L, h)], [0, -1]];
+      }
+      function circ(u) {
+        var F = FS[fs.value].F, n = Math.max(4, Math.round(400 * u)), s = 0;
+        for (var i = 0; i < n; i++) { var q = bp(u * (i + 0.5) / n), v = F(q[0][0], q[0][1]); s += (v[0] * q[1][0] + v[1] * q[1][1]) * per * u / n; }
+        return s;
+      }
+      var L1 = S.line(), L2 = S.line(), L3 = S.line();
+      S.draw = function (P) {
+        var D = FS[fs.value], n = nn.value, i, j, mr = 1e-9;
+        for (j = 0; j <= 10; j++) mr = Math.max(mr, Math.abs(D.rot(0, R[2] + (R[3] - R[2]) * j / 10)));
+        V.heat(function (x, y) { return x < R[0] || x > R[1] || y < R[2] || y > R[3] ? 0 : D.rot(x, y) / (mr || 1) * 0.8; }, 'gg' + fs.value, 80);
+        V.axes({ step: 1, labels: false });
+        for (i = -3; i <= 3; i++) for (j = -2; j <= 3; j++) {
+          var x = i * 0.5, y = j * 0.45 - 0.1, v = D.F(x, y), m = Math.hypot(v[0], v[1]);
+          if (m > 1e-6) V.arrow(x, y, 0.22 * v[0] / Math.max(1, m), 0.22 * v[1] / Math.max(1, m), rgba(P.purple, 0.5), 1.3);
+        }
+        var cw = (R[1] - R[0]) / n, ch = (R[3] - R[2]) / n;
+        for (i = 1; i < n; i++) {
+          V.line(R[0] + i * cw, R[2], R[0] + i * cw, R[3], P.muted, 1, [4, 4]);
+          V.line(R[0], R[2] + i * ch, R[1], R[2] + i * ch, P.muted, 1, [4, 4]);
+        }
+        for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
+          var cx = R[0] + (i + 0.5) * cw, cy = R[2] + (j + 0.5) * ch, r = D.rot(cx, cy);
+          if (Math.abs(r) < 1e-6) continue;
+          var rad = 0.3 * Math.min(cw, ch) * (0.5 + 0.5 * Math.abs(r) / mr), arc = [], sg = r > 0 ? 1 : -1;
+          for (var k = 0; k <= 24; k++) { var a = sg * (0.4 + 5.2 * k / 24); arc.push([cx + rad * Math.cos(a), cy + rad * Math.sin(a)]); }
+          var col = r > 0 ? P.orange : P.blue, e = arc[24], e2 = arc[22];
+          V.poly(arc, col, 2);
+          V.arrow(e2[0], e2[1], e[0] - e2[0], e[1] - e2[1], col, 2, 8);
+        }
+        V.rect(R[0], R[2], R[1] - R[0], R[3] - R[2], null, P.fg, 2.5);
+        [0.12, 0.37, 0.62, 0.87].forEach(function (u) { var q = bp(u); V.arrow(q[0][0] - 0.08 * q[1][0], q[0][1] - 0.08 * q[1][1], 0.16 * q[1][0], 0.16 * q[1][1], P.fg, 2.5); });
+        var tr = [];
+        for (i = 0; i <= 120; i++) tr.push(bp(t * i / 120)[0]);
+        V.poly(tr, P.green, 5);
+        var q = bp(t)[0];
+        V.dot(q[0], q[1], 6, P.green, P.bg);
+        var dbl = simpson(function (y) { return simpson(function (x) { return D.rot(x, y); }, R[0], R[1], 20); }, R[2], R[3], 20);
+        L1.tex(D.t + ',\\qquad ' + D.r);
+        L2.tex('\\int_{\\text{tratto verde}} F\\cdot \\dd r = ' + tnum(circ(t), 3));
+        L3.tex('\\oint_{\\partial R} F\\cdot \\dd r = ' + tnum(circ(1), 3) + ' = \\iint_R \\operatorname{rot} F\\,\\dd x\\,\\dd y = ' + tnum(dbl, 3));
+      };
+    }
+  };
+
+  /* Geometria I §7: Gram–Schmidt nel piano */
+  SC['gram-schmidt'] = {
+    title: 'Gram–Schmidt: da una base qualunque a una base ortonormale',
+    ratio: 0.75,
+    setup: function (S) {
+      var V = S.view([-2.3, 2.3, -1.7, 1.7], { equal: true });
+      var v1 = [1.6, 0.5], v2 = [0.7, 1.3], t = 0;
+      S.handle({ view: V, get: function () { return v1; }, set: function (x, y) { v1 = [x, y]; } });
+      S.handle({ view: V, get: function () { return v2; }, set: function (x, y) { v2 = [x, y]; } });
+      S.step = function (dt) { t += dt / 1.6; if (t >= 4) { t = 0; S.hold(1.2); } };
+      S.reset = function () { t = 0; };
+      S.hintText = 'Trascina le punte di v₁ (blu) e v₂ (arancione): il procedimento riparte dai nuovi vettori.';
+      var L1 = S.line(), L2 = S.line(), L3 = S.line();
+      function lerp(a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; }
+      S.draw = function (P) {
+        V.axes({ step: 1 });
+        var c = []; for (var i = 0; i <= 80; i++) c.push([Math.cos(2 * PI * i / 80), Math.sin(2 * PI * i / 80)]);
+        V.poly(c, P.muted, 1, { dash: [4, 4] });
+        var n1 = Math.hypot(v1[0], v1[1]) || 1e-9, e1 = [v1[0] / n1, v1[1] / n1];
+        var pr = v2[0] * e1[0] + v2[1] * e1[1], p = [pr * e1[0], pr * e1[1]], w = [v2[0] - p[0], v2[1] - p[1]];
+        var nw = Math.hypot(w[0], w[1]), e2 = nw > 1e-9 ? [w[0] / nw, w[1] / nw] : [0, 0];
+        var st = Math.floor(t), u = smooth(t - st);
+        V.arrow(0, 0, v1[0], v1[1], st >= 1 ? rgba(P.blue, 0.35) : P.blue, 3);
+        V.arrow(0, 0, v2[0], v2[1], st >= 3 ? rgba(P.orange, 0.35) : P.orange, 3);
+        V.text('v₁', v1[0], v1[1], P.blue, { dx: 10, dy: -8, bold: true });
+        V.text('v₂', v2[0], v2[1], P.orange, { dx: 10, dy: -8, bold: true });
+        if (st >= 1) { var a = st === 1 ? lerp(v1, e1, u) : e1; V.arrow(0, 0, a[0], a[1], P.green, 4); V.text('e₁', a[0], a[1], P.green, { dx: 6, dy: 14, bold: true }); }
+        if (st >= 2) {
+          var uu = st === 2 ? u : 1, pp = lerp([0, 0], p, uu);
+          V.line(v2[0], v2[1], v2[0] - w[0] * uu, v2[1] - w[1] * uu, P.muted, 1.5, [5, 4]);
+          V.arrow(0, 0, pp[0], pp[1], P.purple, 3);
+          if (uu > 0.95) V.arrow(p[0], p[1], w[0], w[1], P.teal, 3);
+        }
+        if (st >= 3) {
+          var b = lerp(w, e2, u); V.arrow(0, 0, b[0], b[1], P.green, 4); V.text('e₂', b[0], b[1], P.green, { dx: -18, dy: -8, bold: true });
+          if (u > 0.9 && nw > 1e-6) { var q = 0.18; V.poly([[q * e1[0], q * e1[1]], [q * (e1[0] + e2[0]), q * (e1[1] + e2[1])], [q * e2[0], q * e2[1]]], P.fg, 1.5); }
+        }
+        var steps = [
+          '\\text{Passo 0: base } v_1 = (' + tnum(v1[0], 1) + ',\\ ' + tnum(v1[1], 1) + '),\\ v_2 = (' + tnum(v2[0], 1) + ',\\ ' + tnum(v2[1], 1) + ')',
+          '\\text{Passo 1: } e_1 = \\frac{v_1}{\\norm{v_1}} = (' + tnum(e1[0], 2) + ',\\ ' + tnum(e1[1], 2) + ')',
+          '\\text{Passo 2: } w_2 = v_2 - \\langle v_2, e_1\\rangle e_1,\\quad \\langle v_2, e_1\\rangle = ' + tnum(pr, 2),
+          '\\text{Passo 3: } e_2 = \\frac{w_2}{\\norm{w_2}} = (' + tnum(e2[0], 2) + ',\\ ' + tnum(e2[1], 2) + ')'];
+        L1.tex(steps[st]);
+        L2.tex('\\langle e_1, e_2\\rangle = ' + tnum(e1[0] * e2[0] + e1[1] * e2[1], 2) + ',\\quad \\norm{e_1} = \\norm{e_2} = 1');
+        L3.html(nw < 0.05 ? '<b>Attenzione:</b> v₁ e v₂ sono (quasi) paralleli, w₂ ≈ 0 e non si può normalizzare: i vettori non sono linearmente indipendenti.'
+          : 'Il tratteggio grigio va da v₂ alla sua proiezione su e₁: togliendo la proiezione (viola) resta w₂ (verde acqua), perpendicolare a e₁.');
+      };
+    }
+  };
+
+  /* Fisica II §13: induzione, barretta che scorre sulle rotaie */
+  SC['induzione'] = {
+    title: 'Induzione: la barretta sulle rotaie e la legge di Faraday–Lenz',
+    ratio: 0.9,
+    setup: function (S) {
+      var V = S.view([-0.5, 4.6, -0.45, 1.5], { equal: true, rect: [0, 0, 1, 0.58] });
+      var W = S.view([-6, 0, -1.6, 1.6], { rect: [0.08, 0.62, 0.9, 0.36], pad: 4 });
+      var Bs = S.range({ label: 'campo $B', min: -1, max: 1, step: 0.1, value: 0.8, fmt: function (v) { return num(v, 1) + ' T'; } });
+      var om = S.range({ label: 'velocità $\\omega', min: 0.4, max: 2.5, step: 0.1, value: 1 });
+      var t = 0;
+      S.step = function (dt) { t += dt; };
+      S.reset = function () { t = 0; };
+      function X(tt) { return 2.3 + 1.3 * Math.sin(om.value * tt); }
+      function Vv(tt) { return 1.3 * om.value * Math.cos(om.value * tt); }
+      var L1 = S.line(), L2 = S.line(), L3 = S.line();
+      S.draw = function (P) {
+        var B = Bs.value, x = X(t), v = Vv(t), Lr = 1, Rr = 1, eps = -B * Lr * v, I = eps / Rr;
+        // campo B: puntini (uscente) o croci (entrante)
+        for (var i = 0; i < 10; i++) for (var j = 0; j < 4; j++) {
+          var px = -0.25 + i * 0.5, py = -0.25 + j * 0.5;
+          if (Math.abs(B) < 0.05) continue;
+          if (B > 0) { V.dot(px, py, 2.2, P.muted); }
+          else { V.line(px - 0.06, py - 0.06, px + 0.06, py + 0.06, P.muted, 1.3); V.line(px - 0.06, py + 0.06, px + 0.06, py - 0.06, P.muted, 1.3); }
+        }
+        V.rect(0, 0, x, Lr, rgba(P.blue, 0.18));
+        V.line(0, 0, 4.4, 0, P.fg, 3); V.line(0, Lr, 4.4, Lr, P.fg, 3);
+        // resistenza a zig-zag sul lato sinistro
+        var zz = [[0, 0], [0, 0.3]]; for (var k = 0; k < 6; k++) zz.push([k % 2 ? 0.08 : -0.08, 0.33 + k * 0.067]); zz.push([0, 0.7], [0, 1]);
+        V.poly(zz, P.fg, 2.5);
+        V.rect(x - 0.06, -0.12, 0.12, Lr + 0.24, P.gold, P.fg, 1.5);
+        V.arrow(x, 0.5, 0.45 * v / 1.3, 0, P.green, 3);
+        if (Math.abs(I) > 0.02) {
+          var s = I > 0 ? 1 : -1, lw = 1.5 + 2.5 * Math.min(1, Math.abs(I) / 1.5);
+          // s = +1: corrente antioraria (in basso verso destra, sulla barretta verso l'alto)
+          V.arrow(x / 2 - 0.25 * s, 0, 0.5 * s, 0, P.orange, lw);
+          V.arrow(x / 2 + 0.25 * s, Lr, -0.5 * s, 0, P.orange, lw);
+          V.arrow(x + 0.22, 0.5 - 0.2 * s, 0, 0.4 * s, P.orange, lw);
+          var Fm = -B * B * Lr * Lr * v / Rr;
+          V.arrow(x, 0.85, 0.5 * Fm, 0, P.red, 2.5);
+        }
+        V.text('B ' + (B > 0 ? 'uscente' : B < 0 ? 'entrante' : 'nullo'), 4.45, 1.32, P.muted, { align: 'right', size: 12 });
+        // grafici di Φ(t) ed ε(t) negli ultimi 6 secondi
+        W.axes({ step: 1, stepY: 1, labels: false });
+        W.fn(function (s2) { return B * Lr * X(t + s2) / 2.3; }, -6, 0, P.blue, 2.5);
+        W.fn(function (s2) { return -B * Lr * Vv(t + s2) / 1.3; }, -6, 0, P.orange, 2.5);
+        W.dot(0, B * Lr * x / 2.3, 4, P.blue); W.dot(0, eps / 1.3, 4, P.orange);
+        W.text('ultimi 6 s', -6, 1.6, P.muted, { size: 11, base: 'top', dx: 4, dy: 2 });
+        L1.tex('\\Phi(B) = B\\,L\\,x = ' + tnum(B * Lr * x, 2) + '\\ \\text{Wb},\\qquad v = ' + tnum(v, 2) + '\\ \\text{m/s}');
+        L2.tex('\\mathcal E = -\\frac{\\dd \\Phi}{\\dd t} = -B\\,L\\,v = ' + tnum(eps, 2) + '\\ \\text{V},\\qquad I = \\frac{\\mathcal E}{R} = ' + tnum(I, 2) + '\\ \\text{A}');
+        L3.html(Math.abs(I) < 0.02 ? 'Il flusso è fermo (barretta all’inversione o B nullo): niente corrente.'
+          : '<b>Lenz:</b> il flusso ' + (B * v > 0 ? 'aumenta' : 'diminuisce') + ', la corrente gira in senso ' + (I > 0 ? 'antiorario' : 'orario') + ' per opporsi alla variazione. La forza rossa sulla barretta frena sempre il moto.');
+      };
+    }
+  };
+
+  /* Fisica II §10: moto di una carica in un campo magnetico (ed elettrico) */
+  SC['lorentz'] = {
+    title: 'Forza di Lorentz: cerchi e derive di una carica nel campo magnetico',
+    ratio: 0.75,
+    setup: function (S) {
+      var V = S.view([-3, 3, -2.2, 2.2], { equal: true });
+      var qs = S.select({ label: 'Carica', value: S.param('preset', 'pos'), options: [['pos', 'positiva (q > 0)'], ['neg', 'negativa (q < 0)']], change: function () { reset(); } });
+      var Bs = S.range({ label: 'campo $B', min: 0.5, max: 2, step: 0.1, value: 1, change: function () { reset(); } });
+      var Es = S.range({ label: 'campo $E', min: 0, max: 0.8, step: 0.05, value: 0, change: function () { reset(); } });
+      var p, v, trail;
+      function reset() { p = [-1.5, 0]; v = [0, 1]; if (qs.value === 'neg') p = [1.5, 0]; trail = [p.slice()]; }
+      reset();
+      S.reset = reset;
+      S.step = function (dt) {
+        var q = qs.value === 'pos' ? 1 : -1, B = Bs.value, E = Es.value, n = 8, h = Math.min(dt, 0.05) / n * 2;
+        for (var k = 0; k < n; k++) { // metodo di Boris
+          var vm = [v[0], v[1] + q * E * h / 2], tt = q * B * h / 2;
+          var vp = [vm[0] + vm[1] * tt, vm[1] - vm[0] * tt], ss = 2 * tt / (1 + tt * tt);
+          v = [vm[0] + vp[1] * ss, vm[1] - vp[0] * ss];
+          v[1] += q * E * h / 2;
+          p = [p[0] + v[0] * h, p[1] + v[1] * h];
+        }
+        trail.push(p.slice()); if (trail.length > 900) trail.shift();
+        if (p[0] > 3.2 || p[0] < -3.2) { p[0] = p[0] > 0 ? -3 : 3; trail = [p.slice()]; }
+      };
+      var L1 = S.line(), L2 = S.line(), L3 = S.line();
+      S.draw = function (P) {
+        var q = qs.value === 'pos' ? 1 : -1, B = Bs.value, E = Es.value;
+        for (var i = -6; i <= 6; i++) for (var j = -4; j <= 4; j++) V.dot(i * 0.5, j * 0.5, 1.8, rgba(P.muted, 0.6));
+        if (E > 0) for (var k = -2; k <= 2; k++) V.arrow(k * 1.4, -2.1, 0, 0.5 + E, rgba(P.teal, 0.8), 2);
+        V.poly(trail, P.blue, 2.5);
+        var F = [q * (v[1] * B), q * (E - v[0] * B)];
+        V.arrow(p[0], p[1], 0.6 * v[0], 0.6 * v[1], P.green, 3);
+        V.arrow(p[0], p[1], 0.45 * F[0], 0.45 * F[1], P.orange, 3);
+        V.dot(p[0], p[1], 7, q > 0 ? P.red : P.blue, P.bg);
+        V.text(q > 0 ? '+' : '−', p[0], p[1], '#fff', { align: 'center', bold: true, size: 12, halo: false });
+        L1.tex('\\vec F = q\\,(\\vec E + \\vec v \\times \\vec B),\\qquad \\vec B \\text{ uscente dallo schermo}');
+        L2.tex('r = \\frac{m v}{\\abs{q} B} = ' + tnum(1 / B, 2) + ',\\qquad T = \\frac{2\\pi m}{\\abs{q} B} = ' + tnum(2 * PI / B, 2));
+        L3.tex(E > 0 ? 'v_{\\text{deriva}} = \\frac{E}{B} = ' + tnum(E / B, 2) + '\\ \\text{verso } \\vec E\\times\\vec B\\ (\\text{uguale per ogni segno di } q)'
+          : '\\vec F \\perp \\vec v:\\ \\text{la forza non compie lavoro, } \\abs{\\vec v} \\text{ resta } ' + tnum(Math.hypot(v[0], v[1]), 2));
+      };
+    }
+  };
+
+  /* Fisica I §7: leggi di Keplero, aree uguali in tempi uguali */
+  SC['keplero'] = {
+    title: 'Keplero: l\u2019orbita ellittica e le aree uguali in tempi uguali',
+    ratio: 0.72,
+    setup: function (S) {
+      var V = S.view([-2.05, 1.3, -1.25, 1.25], { equal: true });
+      var es = S.range({ label: 'eccentricità $e', min: 0, max: 0.85, step: 0.05, value: 0.6 });
+      var K = 12, tau = 0;
+      S.step = function (dt) { tau = (tau + dt / 8) % 1; };
+      S.reset = function () { tau = 0; };
+      function Ecc(M, e) { var E = M; for (var i = 0; i < 30; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return E; }
+      function pos(M, e) { var E = Ecc(M, e); return [Math.cos(E) - e, Math.sqrt(1 - e * e) * Math.sin(E), E]; }
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var e = es.value, i, j, cur = Math.floor(tau * K);
+        V.axes({ step: 1, labels: false });
+        for (i = 0; i < K; i++) {
+          var sec = [[0, 0]];
+          for (j = 0; j <= 20; j++) { var q = pos(2 * PI * (i + j / 20) / K, e); sec.push([q[0], q[1]]); }
+          var col = i % 2 ? P.orange : P.blue;
+          V.poly(sec, i === cur ? col : null, 1.5, { close: true, fill: rgba(col, i === cur ? 0.45 : 0.14) });
+        }
+        var orb = []; for (i = 0; i <= 120; i++) { var o = pos(2 * PI * i / 120, e); orb.push([o[0], o[1]]); }
+        V.poly(orb, P.fg, 2);
+        V.dot(0, 0, 9, P.gold); V.dot(-2 * e, 0, 3, P.muted);
+        var p = pos(2 * PI * tau, e), Ed = 2 * PI / (1 - e * Math.cos(p[2])), vx = -Math.sin(p[2]) * Ed, vy = Math.sqrt(1 - e * e) * Math.cos(p[2]) * Ed, r = Math.hypot(p[0], p[1]);
+        V.line(0, 0, p[0], p[1], P.muted, 1.2, [4, 3]);
+        V.arrow(p[0], p[1], 0.06 * vx, 0.06 * vy, P.green, 3);
+        V.dot(p[0], p[1], 7, P.blue, P.bg);
+        L1.tex('r = ' + tnum(r, 2) + ',\\quad \\abs{v} = ' + tnum(Math.hypot(vx, vy), 2) + ',\\qquad r_{\\min} = a(1-e) = ' + tnum(1 - e, 2) + ',\\ r_{\\max} = a(1+e) = ' + tnum(1 + e, 2));
+        L2.tex('\\frac{\\dd A}{\\dd t} = \\frac{\\abs{\\vec L}}{2m} = \\text{costante:\\ ogni spicchio ha area } \\frac{\\pi a b}{' + K + '} = ' + tnum(PI * Math.sqrt(1 - e * e) / K, 3));
+      };
+    }
+  };
+
+  /* Fisica I §10: urti in una dimensione */
+  SC['urti'] = {
+    title: 'Urti in una dimensione: si conserva la quantità di moto, non sempre l\u2019energia',
+    ratio: 0.85,
+    setup: function (S) {
+      var V = S.view([0, 10, -0.6, 1.6], { rect: [0, 0, 1, 0.42], pad: 6 });
+      var W = S.view([0, 6.5, -3.4, 3.4], { rect: [0.04, 0.47, 0.94, 0.5], pad: 6 });
+      var ms = S.range({ label: 'masse $m_2/m_1', min: 0.2, max: 5, step: 0.1, value: 1, change: function () { reset(); } });
+      var es = S.range({ label: 'restituzione $e', min: 0, max: 1, step: 0.05, value: 1, change: function () { reset(); } });
+      var v2s = S.range({ label: 'velocità $v_2', min: -1.5, max: 1, step: 0.1, value: -0.5, change: function () { reset(); } });
+      var x1, x2, u1, u2, hit, before;
+      function w(m) { return 0.35 + 0.35 * Math.sqrt(m); }
+      function reset() { x1 = 2; x2 = 7; u1 = 1.5; u2 = v2s.value; hit = false; before = null; }
+      reset();
+      S.reset = reset;
+      S.step = function (dt) {
+        var m1 = 1, m2 = ms.value, e = es.value;
+        x1 += u1 * dt; x2 += u2 * dt;
+        if (!hit && x1 + w(m1) / 2 >= x2 - w(m2) / 2 && u1 > u2) {
+          before = [u1, u2];
+          var pt = m1 * u1 + m2 * u2, a = (pt + m2 * e * (u2 - u1)) / (m1 + m2), b = (pt + m1 * e * (u1 - u2)) / (m1 + m2);
+          u1 = a; u2 = b; hit = true;
+        }
+        if (x1 < -1 || x2 > 11 || (x1 > 11 && x2 > 11)) { S.hold(1); reset(); }
+      };
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var m1 = 1, m2 = ms.value, e = es.value;
+        V.line(0, -0.05, 10, -0.05, P.axis, 2);
+        V.rect(x1 - w(m1) / 2, 0, w(m1), w(m1), rgba(P.blue, 0.8), P.blue, 1);
+        V.rect(x2 - w(m2) / 2, 0, w(m2), w(m2), rgba(P.orange, 0.8), P.orange, 1);
+        V.arrow(x1, w(m1) + 0.2, 0.8 * u1, 0, P.blue, 2.5);
+        V.arrow(x2, w(m2) + 0.2, 0.8 * u2, 0, P.orange, 2.5);
+        var xc = (m1 * x1 + m2 * x2) / (m1 + m2);
+        V.poly([[xc, -0.05], [xc - 0.15, -0.45], [xc + 0.15, -0.45]], null, 0, { close: true, fill: P.purple });
+        V.text('CM', xc, -0.45, P.purple, { align: 'center', base: 'top', dy: 2, size: 11, bold: true });
+        // barre: p1, p2, p totale | K1, K2, K totale
+        var p1 = m1 * u1, p2 = m2 * u2, K1 = m1 * u1 * u1 / 2, K2 = m2 * u2 * u2 / 2, K0 = 1.125 + m2 * v2s.value * v2s.value / 2;
+        W.line(0, 0, 6.5, 0, P.axis, 1.2);
+        function bar(x, val, col, lab) { W.rect(x - 0.32, Math.min(0, val), 0.64, Math.abs(val), rgba(col, 0.7), col, 1); W.text(lab, x, -3.4, P.muted, { align: 'center', base: 'bottom', size: 11 }); }
+        bar(0.5, p1, P.blue, 'p₁'); bar(1.3, p2, P.orange, 'p₂'); bar(2.1, p1 + p2, P.purple, 'p tot');
+        bar(3.9, K1, P.blue, 'K₁'); bar(4.7, K2, P.orange, 'K₂'); bar(5.5, K1 + K2, P.purple, 'K tot');
+        W.line(5.1, K0, 5.9, K0, P.fg, 1.5, [4, 3]);
+        W.text('quantità di moto', 1.3, 3.4, P.muted, { align: 'center', base: 'top', size: 11 });
+        W.text('energia cinetica', 4.7, 3.4, P.muted, { align: 'center', base: 'top', size: 11 });
+        L1.tex('m_1 v_1 + m_2 v_2 = ' + tnum(p1 + p2, 2) + '\\ (\\text{costante}),\\qquad v_{CM} = ' + tnum((p1 + p2) / (m1 + m2), 2));
+        L2.tex('K = ' + tnum(K1 + K2, 2) + ',\\quad K_{\\text{iniziale}} = ' + tnum(K0, 2) + (hit ? ',\\quad \\Delta K = ' + tnum(K1 + K2 - K0, 2) : '') + (e === 1 ? '\\ (\\text{urto elastico})' : e === 0 ? '\\ (\\text{completamente anelastico})' : ''));
+      };
+    }
+  };
+
+  /* Probabilità II §22: vettore normale bidimensionale */
+  SC['normale2d'] = {
+    title: 'Vettori normali: ellissi di concentrazione e correlazione',
+    ratio: 0.8,
+    setup: function (S) {
+      var V = S.view([-3.4, 3.4, -2.8, 2.8], { equal: true });
+      var rs = S.range({ label: 'correlazione $\\rho', min: -0.95, max: 0.95, step: 0.05, value: S.param('preset', '0.7') * 1, change: function () { pts = []; } });
+      var ss = S.range({ label: '$\\sigma_Y', min: 0.5, max: 1.5, step: 0.1, value: 1, change: function () { pts = []; } });
+      var pts = [];
+      S.step = function () { if (pts.length < 1500) for (var i = 0; i < 12; i++) { var z1 = gauss(), z2 = gauss(), r = rs.value; pts.push([z1, ss.value * (r * z1 + Math.sqrt(1 - r * r) * z2)]); } else S.setPlaying(false); };
+      S.reset = function () { pts = []; };
+      var L1 = S.line(), L2 = S.line(), L3 = S.line();
+      S.draw = function (P) {
+        var r = rs.value, sy = ss.value, i;
+        V.axes({ step: 1 });
+        var col = rgba(P.blue, 0.45);
+        for (i = 0; i < pts.length; i++) V.dot(pts[i][0], pts[i][1], 1.8, col);
+        [1, 2].forEach(function (c) {
+          var e = []; for (var k = 0; k <= 100; k++) { var a = 2 * PI * k / 100; e.push([c * Math.cos(a), c * sy * (r * Math.cos(a) + Math.sqrt(1 - r * r) * Math.sin(a))]); }
+          V.poly(e, P.purple, c === 1 ? 2.5 : 1.8, { dash: c === 2 ? [6, 4] : null });
+        });
+        // assi principali: autovettori della matrice di covarianza
+        var a = 1, b = r * sy, d = sy * sy, tr = a + d, det = a * d - b * b, l1 = tr / 2 + Math.sqrt(tr * tr / 4 - det), l2 = tr / 2 - Math.sqrt(tr * tr / 4 - det);
+        [l1, l2].forEach(function (l) {
+          var vx = Math.abs(b) > 1e-9 ? b : (l === a ? 1 : 0), vy = Math.abs(b) > 1e-9 ? l - a : (l === a ? 0 : 1), n = Math.hypot(vx, vy);
+          if (n < 1e-9) return;
+          V.line(-2 * Math.sqrt(l) * vx / n, -2 * Math.sqrt(l) * vy / n, 2 * Math.sqrt(l) * vx / n, 2 * Math.sqrt(l) * vy / n, P.green, 1.6, [3, 4]);
+        });
+        V.fn(function (x) { return r * sy * x; }, V.x0, V.x1, P.orange, 2.5);
+        var inside = 0;
+        for (i = 0; i < pts.length; i++) { var x = pts[i][0], y = pts[i][1] / sy, q = (x * x - 2 * r * x * y + y * y) / (1 - r * r); if (q <= 1) inside++; }
+        L1.tex('\\Sigma = ' + pmat(1, r * sy, r * sy, sy * sy) + ',\\qquad \\rho = ' + tnum(r, 2));
+        L2.tex('\\mathbb E[Y \\mid X = x] = \\rho\\,\\frac{\\sigma_Y}{\\sigma_X}\\,x = ' + tnum(r * sy, 2) + '\\,x');
+        L3.tex('\\text{dentro l\'ellisse interna: } ' + (pts.length ? tnum(100 * inside / pts.length, 1) : '0') + '\\%\\ \\text{su } ' + pts.length + '\\ \\text{punti}\\quad(\\text{teorico } 1 - e^{-1/2} \\approx 39{,}3\\%)');
+      };
+    }
+  };
+
+  /* Algebra I §9: permutazioni e cicli */
+  SC['permutazioni'] = {
+    title: 'Permutazioni: cicli, ordine e segno',
+    ratio: 0.8,
+    setup: function (S) {
+      var n = 8, V = S.view([-1.45, 1.45, -1.3, 1.3], { equal: true });
+      var PRE = { a: [2, 3, 1, 5, 4, 6, 8, 7], b: [2, 3, 4, 5, 6, 7, 8, 1], c: [3, 2, 1, 4, 5, 6, 7, 8], d: [2, 3, 4, 1, 6, 7, 5, 8] };
+      var sig = PRE.a.map(function (x) { return x - 1; }), k = 0, u = 0;
+      var ps = S.select({ label: 'Permutazione', value: S.param('preset', 'a'),
+        options: [['a', '(1 2 3)(4 5)(7 8)'], ['b', '8-ciclo'], ['c', 'trasposizione (1 3)'], ['d', '(1 2 3 4)(5 6 7)']],
+        change: function (v) { sig = PRE[v].map(function (x) { return x - 1; }); k = 0; u = 0; } });
+      sig = PRE[ps.value].map(function (x) { return x - 1; });
+      S.button('🎲 Casuale', function () {
+        for (var i = n - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = sig[i]; sig[i] = sig[j]; sig[j] = t; }
+        k = 0; u = 0;
+      });
+      function cycles() {
+        var seen = [], cs = [];
+        for (var i = 0; i < n; i++) if (!seen[i]) { var c = [], j = i; while (!seen[j]) { seen[j] = true; c.push(j); j = sig[j]; } cs.push(c); }
+        return cs;
+      }
+      function pw(i, m) { for (var t = 0; t < m; t++) i = sig[i]; return i; }
+      function pt(i) { var a = PI / 2 - 2 * PI * i / n; return [Math.cos(a), Math.sin(a)]; }
+      S.step = function (dt) { u += dt / 1.1; if (u >= 1) { u = 0; k++; S.hold(0.4); } };
+      S.reset = function () { k = 0; u = 0; };
+      var L1 = S.line(), L2 = S.line(), L3 = S.line();
+      var COLS = ['blue', 'orange', 'green', 'purple', 'red', 'teal', 'gold', 'pink'];
+      S.draw = function (P) {
+        var cs = cycles(), cid = [], i;
+        cs.forEach(function (c, h) { c.forEach(function (j) { cid[j] = h; }); });
+        var ord = cs.reduce(function (a, c) { return a * c.length / gcd(a, c.length); }, 1);
+        for (i = 0; i < n; i++) {
+          var a = pt(i), b = pt(sig[i]), col = P[COLS[cid[i] % 8]];
+          if (sig[i] === i) { V.dot(a[0] * 1.18, a[1] * 1.18, 6, P.bg, col); continue; }
+          var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), sh = 0.16 / L;
+          V.arrow(a[0] + dx * sh, a[1] + dy * sh, dx * (1 - 2 * sh), dy * (1 - 2 * sh), rgba(col, 0.55), 2);
+        }
+        for (i = 0; i < n; i++) { var q = pt(i); V.text(String(i + 1), q[0] * 1.2, q[1] * 1.2, P.muted, { align: 'center', size: 12 }); }
+        var kk = k % ord, uu = smooth(u);
+        for (i = 0; i < n; i++) {
+          var from = pt(pw(i, kk)), to = pt(pw(i, kk + 1)), x = from[0] + (to[0] - from[0]) * uu, y = from[1] + (to[1] - from[1]) * uu;
+          V.dot(x, y, 12, P[COLS[cid[i] % 8]], P.bg);
+          V.text(String(i + 1), x, y, '#fff', { align: 'center', bold: true, size: 12, halo: false });
+        }
+        var notation = cs.filter(function (c) { return c.length > 1; }).map(function (c) { return '(' + c.map(function (j) { return j + 1; }).join('\\ ') + ')'; }).join('') || '\\mathrm{id}';
+        var sign = (n - cs.length) % 2 ? -1 : 1;
+        L1.tex('\\sigma = ' + notation + ',\\qquad \\text{lunghezze dei cicli: } ' + cs.map(function (c) { return c.length; }).sort(function (a, b) { return b - a; }).join(',\\,'));
+        L2.tex('\\operatorname{ord}(\\sigma) = \\operatorname{mcm} = ' + ord + ',\\qquad \\operatorname{sgn}(\\sigma) = (-1)^{n - \\#\\text{cicli}} = (-1)^{' + (n - cs.length) + '} = ' + (sign > 0 ? '+1' : '-1'));
+        L3.tex('\\text{gettoni mostrati: } \\sigma^{' + kk + '}' + (kk === 0 && k > 0 ? '\\ =\\ \\mathrm{id}\\ (\\text{tutti a casa dopo } ' + ord + '\\ \\text{passi})' : ''));
+      };
+    }
+  };
+
+  /* Geometria II §10–11: omotopia di lacci nel piano bucato */
+  SC['omotopia'] = {
+    title: 'Omotopia di lacci nel piano bucato',
+    ratio: 0.75,
+    setup: function (S) {
+      var V = S.view([-2.1, 2.1, -1.55, 1.55], { equal: true });
+      var C = {
+        contr: { g0: function (s) { return [1 + 0.55 * Math.cos(s), 0.3 + 0.55 * Math.sin(s)]; }, g1: function () { return [1, 0.3]; } },
+        giro: { g0: function (s) { return [Math.cos(s), Math.sin(s)]; }, g1: function (s) { return [1.5 * Math.cos(s) + 0.3 * Math.cos(3 * s), 0.8 * Math.sin(s)]; } },
+        viet: { g0: function (s) { return [Math.cos(s), Math.sin(s)]; }, g1: function () { return [1.3, 0]; } }
+      };
+      var cs = S.select({ label: 'Caso', value: S.param('preset', 'contr'),
+        options: [['contr', 'laccio che non gira intorno al buco'], ['giro', 'due lacci che girano una volta'], ['viet', 'giro intorno al buco → costante']], change: function () { t = 0; } });
+      var t = 0, dirn = 1;
+      S.step = function (dt) { t += dirn * dt / 3; if (t > 1) { t = 1; dirn = -1; S.hold(1.2); } if (t < 0) { t = 0; dirn = 1; S.hold(0.8); } };
+      S.reset = function () { t = 0; dirn = 1; };
+      function H(s, tt) { var c = C[cs.value], a = c.g0(s), b = c.g1(s); return [(1 - tt) * a[0] + tt * b[0], (1 - tt) * a[1] + tt * b[1]]; }
+      function wind(f) { var w = 0, prev = null; for (var i = 0; i <= 200; i++) { var p = f(2 * PI * i / 200), a = Math.atan2(p[1], p[0]); if (prev !== null) { var d = a - prev; if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; w += d; } prev = a; } return Math.round(w / (2 * PI)); }
+      function loop(tt) { var r = []; for (var i = 0; i <= 160; i++) r.push(H(2 * PI * i / 160, tt)); return r; }
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var c = C[cs.value], i, j, tc = null, pc = null;
+        V.axes({ step: 1, labels: false });
+        for (i = 0; i <= 100 && tc === null; i++) for (j = 0; j < 160; j++) { var q = H(2 * PI * j / 160, i / 100); if (Math.hypot(q[0], q[1]) < 0.03) { tc = i / 100; pc = q; break; } }
+        for (i = 1; i < 5; i++) V.poly(loop(i / 5), rgba(P.muted, 0.35), 1);
+        V.poly(loop(0), P.blue, 2.5); V.poly(loop(1), P.orange, 2.5);
+        var bad = tc !== null && t >= tc - 0.01;
+        var cur = loop(t);
+        V.poly(cur, bad ? P.red : P.purple, 4);
+        if (cs.value !== 'giro') { var e0 = c.g1(0); V.dot(e0[0], e0[1], 5, P.orange); }
+        if (pc && bad) V.dot(pc[0], pc[1], 9, 'rgba(0,0,0,0)', P.red);
+        V.dot(0, 0, 8, P.bg, P.fg);
+        V.line(-0.05, -0.05, 0.05, 0.05, P.fg, 1.5); V.line(-0.05, 0.05, 0.05, -0.05, P.fg, 1.5);
+        L1.tex('H(s, t) = (1-t)\\,\\gamma_0(s) + t\\,\\gamma_1(s),\\quad t = ' + tnum(t, 2) + ',\\qquad \\operatorname{Ind}(\\gamma_0) = ' + wind(c.g0) + ',\\ \\operatorname{Ind}(\\gamma_1) = ' + wind(c.g1));
+        L2.html(tc === null ? '<b>Omotopia valida:</b> nessun laccio intermedio passa per il buco, quindi γ₀ e γ₁ sono omotopi in ℝ² ∖ {0} e hanno lo stesso indice.'
+          : '<b>Non è un’omotopia in ℝ² ∖ {0}:</b> per t ≈ ' + num(tc, 2) + ' il laccio passa per il buco (cerchio rosso). Non è un caso: gli indici sono diversi, quindi nessuna deformazione può evitarlo.');
+      };
+    }
+  };
+
+  /* Analisi reale §6: funzioni semplici che crescono verso f (convergenza monotona) */
+  SC['monotona'] = {
+    title: 'Convergenza monotona: funzioni semplici che crescono verso f',
+    ratio: 0.72,
+    setup: function (S) {
+      var FN = {
+        sin: { t: 'f(x) = 1{,}5 + \\sin(6x)', f: function (x) { return 1.5 + Math.sin(6 * x); }, I: 1.5 + (1 - Math.cos(6)) / 6, top: 2.8 },
+        qua: { t: 'f(x) = 3x^2', f: function (x) { return 3 * x * x; }, I: 1, top: 3.3 },
+        rad: { t: 'f(x) = 1/\\sqrt{x}\\ (\\text{illimitata})', f: function (x) { return 1 / Math.sqrt(Math.max(x, 1e-12)); }, I: 2, top: 7.6 }
+      };
+      var V = S.view([0, 1, 0, 2.8], { pad: 6 });
+      var fs = S.select({ label: 'Funzione', value: S.param('preset', 'sin'), options: [['sin', '1,5 + sin 6x'], ['qua', '3x²'], ['rad', '1/√x']], change: function () { V.setBox([0, 1, 0, FN[fs.value].top]); } });
+      V.setBox([0, 1, 0, FN[fs.value].top]);
+      var ns = S.range({ label: '$n', min: 1, max: 7, step: 1, value: 1 });
+      var acc = 0;
+      S.step = function (dt) { acc += dt; if (acc > 1.3) { acc = 0; ns.set(ns.value >= 7 ? 1 : ns.value + 1); if (ns.value === 7) S.hold(1.5); } };
+      function sn(f, n) { return function (x) { return Math.min(n, Math.floor(Math.pow(2, n) * f(x)) / Math.pow(2, n)); }; }
+      function integ(g) { var s = 0, N = 4000; for (var i = 0; i < N; i++) s += g((i + 0.5) / N); return s / N; }
+      var L1 = S.line(), L2 = S.line();
+      S.draw = function (P) {
+        var D = FN[fs.value], n = ns.value, s = sn(D.f, n), sp = sn(D.f, n - 1), N = Math.round(V.pw), i;
+        V.axes({ step: 0.25 });
+        if (n <= 4) for (i = 1; i < Math.pow(2, n) * Math.min(n, V.y1); i++) { var y = i / Math.pow(2, n); if (y < V.y1) V.line(0, y, 1, y, rgba(P.muted, 0.18), 1); }
+        var pts = [[0, 0]];
+        for (i = 0; i <= N; i++) { var x = i / N; pts.push([x, s(x)]); }
+        pts.push([1, 0]);
+        V.poly(pts, P.blue, 1.5, { close: true, fill: rgba(P.blue, 0.3) });
+        if (n > 1) { var pr = []; for (i = 0; i <= N; i++) pr.push([i / N, sp(i / N)]); V.poly(pr, P.muted, 1.4, { dash: [5, 4] }); }
+        V.fn(D.f, 0.0005, 1, P.orange, 2.5);
+        if (fs.value === 'rad') V.line(0, n, 1, n, P.red, 1.2, [3, 3]);
+        L1.tex(D.t + ',\\qquad s_n = \\min\\Big(n,\\ \\frac{\\lfloor 2^n f\\rfloor}{2^n}\\Big),\\ n = ' + n);
+        L2.tex('\\int_0^1 s_n = ' + tnum(integ(s), 4) + '\\ \\nearrow\\ \\int_0^1 f = ' + tnum(D.I, 4));
+      };
+    }
+  };
+
+  /* Matlab §12: formule di quadratura */
+  SC['quadratura'] = {
+    title: 'Integrazione numerica: punto medio, trapezi e Simpson',
+    ratio: 0.72,
+    setup: function (S) {
+      var FN = {
+        sin: { t: '\\int_0^{\\pi} \\sin x\\,\\dd x = 2', f: Math.sin, a: 0, b: PI, I: 2, box: [-0.15, 3.3, -0.15, 1.2] },
+        exp: { t: '\\int_0^1 e^x\\,\\dd x = e - 1', f: Math.exp, a: 0, b: 1, I: Math.E - 1, box: [-0.06, 1.06, -0.15, 2.9] },
+        run: { t: '\\int_{-1}^1 \\frac{\\dd x}{1+25x^2} = \\tfrac25\\arctan 5', f: function (x) { return 1 / (1 + 25 * x * x); }, a: -1, b: 1, I: 0.4 * Math.atan(5), box: [-1.1, 1.1, -0.12, 1.15] }
+      };
+      var V = S.view([-0.15, 3.3, -0.15, 1.2], { pad: 6 });
+      var fs = S.select({ label: 'Integrale', value: S.param('preset', 'sin'), options: [['sin', 'sin x su [0, π]'], ['exp', 'eˣ su [0, 1]'], ['run', 'Runge su [−1, 1]']], change: function () { V.setBox(FN[fs.value].box); } });
+      V.setBox(FN[fs.value].box);
+      var ms = S.select({ label: 'Metodo', options: [['mid', 'punto medio'], ['trap', 'trapezi'], ['simp', 'Simpson']] });
+      var ns = S.range({ label: 'sottointervalli $n', min: 1, max: 16, step: 1, value: 2 });
+      var acc = 0;
+      S.step = function (dt) { acc += dt; if (acc > 1) { acc = 0; ns.set(ns.value >= 16 ? 1 : ns.value + 1); if (ns.value === 16) S.hold(1.5); } };
+      function Q(m, f, a, b, n) {
+        var h = (b - a) / n, s = 0, i;
+        if (m === 'mid') { for (i = 0; i < n; i++) s += f(a + (i + 0.5) * h); return s * h; }
+        if (m === 'trap') { s = (f(a) + f(b)) / 2; for (i = 1; i < n; i++) s += f(a + i * h); return s * h; }
+        if (n % 2) n++;
+        return simpson(f, a, b, n);
+      }
+      var L1 = S.line(), L2 = S.line(), L3 = S.line();
+      S.draw = function (P) {
+        var D = FN[fs.value], f = D.f, m = ms.value, n = ns.value, i, j;
+        if (m === 'simp' && n % 2) n++;
+        var h = (D.b - D.a) / n, fill = rgba(P.blue, 0.25);
+        V.axes({});
+        for (i = 0; i < n; i++) {
+          var x0 = D.a + i * h, x1 = x0 + h;
+          if (m === 'mid') { var y = f(x0 + h / 2); V.rect(x0, 0, h, y, fill, P.blue, 1.2); V.dot(x0 + h / 2, y, 3.5, P.blue); }
+          else if (m === 'trap') { V.poly([[x0, 0], [x0, f(x0)], [x1, f(x1)], [x1, 0]], P.blue, 1.2, { close: true, fill: fill }); V.dot(x0, f(x0), 3.5, P.blue); }
+        }
+        if (m === 'simp') for (i = 0; i < n; i += 2) {
+          var a = D.a + i * h, c = a + h, b = c + h, fa = f(a), fc = f(c), fb = f(b), par = [[a, 0]];
+          for (j = 0; j <= 30; j++) { var x = a + 2 * h * j / 30, la = (x - c) * (x - b) / (2 * h * h), lc = -(x - a) * (x - b) / (h * h), lb = (x - a) * (x - c) / (2 * h * h); par.push([x, fa * la + fc * lc + fb * lb]); }
+          par.push([b, 0]);
+          V.poly(par, P.blue, 1.2, { close: true, fill: fill });
+          V.dot(a, fa, 3.5, P.blue); V.dot(c, fc, 3.5, P.blue); V.dot(b, fb, 3.5, P.blue);
+        }
+        V.fn(f, D.a, D.b, P.orange, 2.5);
+        var q = Q(m, f, D.a, D.b, n), err = Math.abs(q - D.I), err2 = Math.abs(Q(m, f, D.a, D.b, 2 * n) - D.I);
+        var name = { mid: 'Q^{\\text{pm}}_n', trap: 'Q^{\\text{tr}}_n', simp: 'Q^{\\text{S}}_n' }[m];
+        L1.tex(D.t + ' \\approx ' + tnum(D.I, 6) + ',\\qquad n = ' + n + (m === 'simp' && ns.value % 2 ? '\\ (\\text{Simpson vuole } n \\text{ pari})' : ''));
+        L2.tex(name + ' = ' + tnum(q, 6) + ',\\qquad \\text{errore} = ' + (err < 1e-9 ? '< 10^{-9}' : err.toExponential(2).replace('.', '{,}').replace(/e([+-])(\d+)/, function (m0, sg, d) { return '\\cdot 10^{' + (sg === '-' ? '-' : '') + d + '}'; })));
+        L3.tex('\\frac{\\text{errore}(n)}{\\text{errore}(2n)} = ' + (err2 > 1e-13 ? tnum(err / err2, 1) : '\\text{---}') + '\\quad(\\text{atteso: } ' + (m === 'simp' ? '2^4 = 16' : '2^2 = 4') + ')');
+      };
+    }
+  };
+
+
+
+
   /* Spiegazioni mostrate nel visore (📖 Cosa succede / 👆 Prova a) */
   var EX = {
  "limite-direzioni": {
@@ -1977,7 +2662,177 @@
   "prova": [
    "Conta quanti passi servono per tre cifre decimali esatte (circa 10)."
   ]
+ },
+ "implicita": {
+  "cosa": [
+   "La curva blu è l'insieme di livello $F(x,y)=0$; le linee grigie sono gli altri livelli di $F$.",
+   "La freccia viola è la direzione di $\\nabla F(P)$, perpendicolare alla curva; il tratteggio è la retta tangente.",
+   "Se $\\partial_y F(P)\\neq 0$ il teorema di Dini garantisce un rettangolo (verde) in cui la curva è il grafico di una funzione $y=g(x)$: è il tratto arancione.",
+   "La pendenza del grafico si ottiene senza esplicitare $g$: $g'(x_0)=-\\frac{\\partial_x F}{\\partial_y F}$.",
+   "Il rettangolo si stringe quando la tangente si avvicina alla verticale e sparisce quando $\\partial_y F=0$."
+  ],
+  "prova": [
+   "Trascina P in cima alla circonferenza e poi sul lato destro: guarda il rettangolo che si chiude.",
+   "Nel folium porta P nell'origine: il gradiente è nullo e la curva si incrocia.",
+   "Sulla cubica $y^2=x^3-x$ cerca i tre punti con tangente verticale (sull'asse $x$)."
+  ]
+ },
+ "fubini": {
+  "cosa": [
+   "La regione azzurra è il dominio $D$. Il segmento arancione è una fetta: tutti i punti di $D$ con la stessa $x$ (o la stessa $y$).",
+   "Su ogni fetta si calcola un integrale semplice: $A(x)=\\int_{\\varphi_1(x)}^{\\varphi_2(x)} f(x,y)\\,\\dd y$. Il grafico in basso mostra $A$.",
+   "L'area viola sotto il grafico cresce mentre la fetta scorre: alla fine vale $\\int_a^b A(x)\\,\\dd x=\\iint_D f$.",
+   "Il teorema di Fubini dice che affettando nell'altro verso si ottiene lo stesso numero: lo vedi nella riga \"altro ordine\"."
+  ],
+  "prova": [
+   "Passa alle fette orizzontali: il grafico in basso cambia, il totale no.",
+   "Con il triangolo e $f=1$ la funzione fetta è una retta: l'area è $\\frac12$.",
+   "Scegli $f=x+y$: ora le fette pesano di più dove $x$ e $y$ sono grandi."
+  ]
+ },
+ "gauss-green": {
+  "cosa": [
+   "Il rettangolo nero è la regione $R$, percorsa in senso antiorario. Il punto verde lo percorre e accumula la circolazione $\\int F\\cdot\\dd r$.",
+   "Lo sfondo colora $\\operatorname{rot}F=\\partial_x F_2-\\partial_y F_1$: arancione se positivo (vortice antiorario), blu se negativo.",
+   "Ogni cella ha una freccia circolare: è la piccola circolazione sul suo bordo, che vale circa il rotore per l'area della cella.",
+   "Sommando le celle, i lati interni (tratteggiati) vengono percorsi due volte in versi opposti e si cancellano: resta solo il bordo esterno.",
+   "Per questo $\\oint_{\\partial R}F\\cdot\\dd r=\\iint_R\\operatorname{rot}F$: è la formula di Gauss–Green."
+  ],
+  "prova": [
+   "Aumenta le celle: le frecce si moltiplicano, ma il totale non cambia.",
+   "Scegli il taglio $(y^2,0)$: i vortici cambiano verso a metà altezza.",
+   "Con il campo gradiente il rotore è zero e la circolazione sul bordo è nulla: è un campo conservativo."
+  ]
+ },
+ "gram-schmidt": {
+  "cosa": [
+   "Si parte da due vettori indipendenti qualunque $v_1$ (blu) e $v_2$ (arancione).",
+   "Passo 1: $v_1$ si accorcia fino al cerchio unitario e diventa $e_1=\\frac{v_1}{\\norm{v_1}}$ (verde).",
+   "Passo 2: si proietta $v_2$ su $e_1$ (freccia viola, $\\langle v_2,e_1\\rangle e_1$) e si toglie la proiezione: resta $w_2$ (verde acqua), perpendicolare a $e_1$.",
+   "Passo 3: si normalizza $w_2$ e si ottiene $e_2$. Il quadratino indica l'angolo retto: $\\{e_1,e_2\\}$ è una base ortonormale."
+  ],
+  "prova": [
+   "Avvicina $v_2$ alla retta di $v_1$: $w_2$ si accorcia e quando sono paralleli il procedimento si blocca.",
+   "Scambia i ruoli spostando $v_1$: la base finale cambia, ma $e_1$ ha sempre la direzione di $v_1$."
+  ]
+ },
+ "induzione": {
+  "cosa": [
+   "Due rotaie (nere) chiuse da una resistenza a sinistra e una barretta dorata che scorre avanti e indietro. Il campo $B$ è uniforme: i puntini indicano che esce dallo schermo, le croci che entra.",
+   "L'area azzurra è la superficie del circuito: il flusso è $\\Phi=B\\,L\\,x$ e cambia perché $x$ cambia.",
+   "Per la legge di Faraday nasce una forza elettromotrice $\\mathcal E=-\\frac{\\dd\\Phi}{\\dd t}=-B\\,L\\,v$ e circola la corrente (frecce arancioni).",
+   "Legge di Lenz: la corrente gira in modo da opporsi alla variazione del flusso, e la forza magnetica sulla barretta (freccia rossa) è sempre contraria alla velocità (freccia verde).",
+   "In basso: il flusso (blu) e la f.e.m. (arancione) negli ultimi secondi. La f.e.m. è massima quando il flusso cambia più in fretta, cioè a metà corsa."
+  ],
+  "prova": [
+   "Porta B a zero: niente flusso, niente corrente.",
+   "Cambia il segno di B: la corrente si inverte, ma la forza rossa frena ancora.",
+   "Aumenta la velocità: la f.e.m. cresce in proporzione."
+  ]
+ },
+ "lorentz": {
+  "cosa": [
+   "Il campo $\\vec B$ esce dallo schermo (puntini). La carica si muove con velocità $\\vec v$ (freccia verde) e sente la forza $q\\,\\vec v\\times\\vec B$ (freccia arancione).",
+   "La forza è sempre perpendicolare alla velocità: non cambia la rapidità, solo la direzione. Il moto è una circonferenza di raggio $r=\\frac{mv}{\\abs q B}$.",
+   "Una carica negativa gira nel verso opposto. Il periodo $T=\\frac{2\\pi m}{\\abs q B}$ non dipende dalla velocità.",
+   "Se aggiungi un campo elettrico $\\vec E$ (frecce verde acqua) la traiettoria diventa una cicloide che deriva con velocità $\\frac{E}{B}$ nella direzione $\\vec E\\times\\vec B$, per cariche di entrambi i segni."
+  ],
+  "prova": [
+   "Raddoppia B: il raggio si dimezza.",
+   "Accendi E e confronta la deriva della carica positiva con quella negativa: vanno dalla stessa parte."
+  ]
+ },
+ "keplero": {
+  "cosa": [
+   "Il pianeta percorre un'ellisse con il Sole (giallo) in un fuoco.",
+   "L'orbita è divisa in 12 spicchi percorsi in tempi uguali. Gli spicchi hanno forme diverse ma **la stessa area**: è la seconda legge di Keplero.",
+   "La legge delle aree equivale alla conservazione del momento angolare: $\\frac{\\dd A}{\\dd t}=\\frac{\\abs{\\vec L}}{2m}$.",
+   "Vicino al Sole (perielio) gli spicchi sono corti e larghi e il pianeta corre; lontano (afelio) sono lunghi e stretti e il pianeta rallenta. La freccia verde è la velocità."
+  ],
+  "prova": [
+   "Metti $e=0$: l'orbita è un cerchio e il moto è uniforme.",
+   "Porta $e$ a $0{,}85$ e guarda quanto varia la velocità."
+  ]
+ },
+ "urti": {
+  "cosa": [
+   "Due carrelli su una rotaia: quello blu ha massa $m_1=1$ e parte con $v_1=1{,}5$; quello arancione ha massa $m_2$ e velocità $v_2$.",
+   "Il coefficiente di restituzione $e$ misura quanto rimbalzano: $v_2'-v_1'=e\\,(v_1-v_2)$. Con $e=1$ l'urto è elastico, con $e=0$ restano attaccati.",
+   "Le barre a sinistra mostrano la quantità di moto: la barra viola del totale non cambia mai, perché sul sistema non agiscono forze esterne orizzontali.",
+   "Le barre a destra mostrano l'energia cinetica: il totale resta sul tratteggio solo se l'urto è elastico; altrimenti una parte si perde in calore e deformazione.",
+   "Il triangolo viola è il centro di massa: si muove a velocità costante, prima e dopo l'urto."
+  ],
+  "prova": [
+   "Con masse uguali, $e=1$ e $v_2=0$ i carrelli si scambiano le velocità.",
+   "Metti $e=0$: la perdita di energia è massima.",
+   "Con $m_2/m_1=5$ il carrello leggero rimbalza indietro."
+  ]
+ },
+ "normale2d": {
+  "cosa": [
+   "I puntini sono estrazioni del vettore normale $(X,Y)$ con $X\\sim N(0,1)$, $Y\\sim N(0,\\sigma_Y^2)$ e correlazione $\\rho$.",
+   "Le ellissi viola sono curve di livello della densità: quella interna contiene in media il $39{,}3\\%$ dei punti, quella tratteggiata l'$86{,}5\\%$.",
+   "I tratteggi verdi sono gli assi principali: le direzioni degli autovettori della matrice di covarianza $\\Sigma$, lunghi due deviazioni standard.",
+   "La retta arancione è la retta di regressione $\\mathbb E[Y\\mid X=x]=\\rho\\frac{\\sigma_Y}{\\sigma_X}x$: per un vettore normale la media condizionata è proprio lineare."
+  ],
+  "prova": [
+   "Porta $\\rho$ a $0$: le ellissi diventano allineate con gli assi e la retta orizzontale ($X$ e $Y$ indipendenti).",
+   "Porta $\\rho$ vicino a $\\pm 1$: i punti si schiacciano su una retta."
+  ]
+ },
+ "permutazioni": {
+  "cosa": [
+   "Otto posizioni sul cerchio. Ogni freccia va da $i$ a $\\sigma(i)$; le frecce dello stesso colore formano un ciclo, un pallino vuoto è un punto fisso.",
+   "I gettoni numerati si spostano lungo le frecce: a ogni passo si applica $\\sigma$ una volta, e dopo $k$ passi vedi $\\sigma^k$.",
+   "Ogni ciclo di lunghezza $\\ell$ torna a posto dopo $\\ell$ passi, quindi tutti i gettoni tornano a casa dopo $\\operatorname{mcm}$ delle lunghezze: è l'ordine di $\\sigma$.",
+   "Il segno è $(-1)^{n-\\#\\text{cicli}}$: un ciclo di lunghezza $\\ell$ è prodotto di $\\ell-1$ trasposizioni."
+  ],
+  "prova": [
+   "Scegli (1 2 3 4)(5 6 7): l'ordine è 12, non 7.",
+   "Premi Casuale più volte e prevedi l'ordine prima di guardarlo."
+  ]
+ },
+ "omotopia": {
+  "cosa": [
+   "Lo spazio è il piano senza l'origine, $\\R^2\\setminus\\{0\\}$: il buco è il cerchietto con la croce.",
+   "Il laccio blu $\\gamma_0$ si deforma nel laccio arancione $\\gamma_1$ con l'omotopia lineare $H(s,t)=(1-t)\\gamma_0(s)+t\\gamma_1(s)$. Il laccio viola è quello al tempo $t$, le curve grigie alcuni passi intermedi.",
+   "Un'omotopia è valida solo se nessun laccio intermedio tocca il buco.",
+   "L'indice di avvolgimento attorno all'origine non cambia lungo un'omotopia valida: lacci con indici diversi non possono essere deformati l'uno nell'altro."
+  ],
+  "prova": [
+   "Il primo caso si restringe a un punto: il laccio è contraibile.",
+   "Nel terzo caso guarda il momento in cui il laccio diventa rosso: è lì che dovrebbe attraversare il buco."
+  ]
+ },
+ "monotona": {
+  "cosa": [
+   "La curva arancione è $f\\ge 0$. L'area azzurra è la funzione semplice $s_n=\\min\\left(n,\\frac{\\lfloor 2^n f\\rfloor}{2^n}\\right)$: si arrotonda $f$ per difetto ai multipli di $2^{-n}$.",
+   "Passando da $n$ a $n+1$ i gradini si dimezzano e $s_{n+1}\\ge s_n$ (il tratteggio è $s_{n-1}$): la successione è **crescente** e tende a $f$.",
+   "Per il teorema della convergenza monotona $\\int s_n\\nearrow\\int f$: lo leggi nella riga sotto.",
+   "Con $1/\\sqrt x$ il taglio a quota $n$ (linea rossa) serve perché $f$ è illimitata, ma l'integrale converge comunque a $2$."
+  ],
+  "prova": [
+   "Ferma l'animazione e muovi n a mano: confronta l'integrale con quello di f.",
+   "Scegli $1/\\sqrt x$ e guarda il taglio salire."
+  ]
+ },
+ "quadratura": {
+  "cosa": [
+   "La curva arancione è la funzione da integrare; l'area azzurra è quella che la formula calcola davvero.",
+   "Punto medio: rettangoli alti come $f$ al centro di ogni intervallo. Trapezi: si uniscono i valori agli estremi con segmenti.",
+   "Simpson: su ogni coppia di intervalli si passa una parabola per tre punti. Serve $n$ pari.",
+   "L'ultima riga confronta l'errore con $n$ e con $2n$: dimezzando il passo l'errore si divide per circa $4$ (punto medio e trapezi, errore $\\propto h^2$) o per $16$ (Simpson, errore $\\propto h^4$)."
+  ],
+  "prova": [
+   "Con sin x e n = 2 confronta i tre metodi: Simpson è già vicinissimo a 2.",
+   "Con la funzione di Runge servono più intervalli: il picco centrale è difficile da seguire."
+  ]
  }
 };
   Object.keys(EX).forEach(function (k) { if (SC[k]) SC[k].explain = EX[k]; });
+
+
+  /* Legende */
+  var LEG = {"limite-direzioni": [["blue", "grad", "valore di $f$: blu $<0$, arancione $>0$"], ["fg", "dash", "cammino $\\gamma$"], ["fg", "line", "tratto già percorso"], ["purple", "dot", "punto $\\gamma(s)$"], ["fg", "ring", "origine"]], "gradiente": [["purple", "line", "curve di livello (scura: quella per $P$)"], ["blue", "arrow", "$\\nabla f(P)$"], ["orange", "arrow", "direzione $v$"], ["green", "line", "$D_vf(P)$ = proiezione su $v$"], ["muted", "dash", "tangente alla curva di livello"]], "lagrange": [["fg", "line", "vincolo $g=0$"], ["purple", "line", "livelli di $f$ (scuro: per $P$)"], ["blue", "arrow", "direzione di $\\nabla f$"], ["green", "arrow", "direzione di $\\nabla g$"], ["gold", "dot", "punti critici vincolati"], ["purple", "line", "in basso: $f$ lungo il vincolo"]], "lavoro": [["purple", "arrow", "campo $F$"], ["muted", "dash", "curva $\\gamma$"], ["blue", "line", "tratto percorso"], ["orange", "arrow", "$F$ nel punto"], ["green", "arrow", "tangente $T$"]], "polari": [["blue", "line", "$\\rho=$ costante"], ["green", "line", "$\\theta=$ costante"], ["orange", "area", "cella esempio"], ["red", "line", "lato $\\rho=0$"]], "ritratto-fase": [["blue", "line", "soluzioni che scorrono"], ["muted", "arrow", "direzione del campo"], ["orange", "line", "orbita scelta (tocca)"], ["green", "dash", "autospazio con $\\lambda<0$"], ["red", "dash", "autospazio con $\\lambda>0$"], ["fg", "ring", "equilibrio"]], "picard": [["blue", "line", "iterata $y_k$"], ["blue", "dash", "iterate precedenti (sbiadite)"], ["red", "dash", "asintoto $t=1$ (solo per $y'=y^2$)"], ["orange", "dash", "soluzione esatta $y$"], ["fg", "dot", "dato iniziale $(0,1)$"]], "tlc": [["blue", "area", "istogramma di $Z_n$"], ["orange", "line", "densità $N(0,1)$"]], "lgn": [["blue", "line", "$\\bar X_n$ di un esperimento (8 colori)"], ["green", "dash", "media $\\mu$"], ["green", "area", "fascia $\\mu\\pm\\varepsilon$"]], "autovettori": [["blue", "arrow", "$v$ (trascinabile)"], ["orange", "arrow", "$Av$"], ["green", "arrow", "$Av=\\lambda v$: autovettore"], ["green", "dash", "autospazi"], ["orange", "dash", "immagine del cerchio"], ["teal", "line", "griglia trasformata"]], "oscillatore": [["blue", "line", "posizione $x(t)$"], ["purple", "dash", "inviluppo $\\pm e^{-\\gamma t}$"], ["blue", "area", "massa"]], "campo-cariche": [["red", "dot", "carica positiva"], ["blue", "dot", "carica negativa"], ["blue", "line", "linee di campo"], ["purple", "dash", "equipotenziali"], ["orange", "dot", "verso del campo"]], "dalembert": [["fg", "line", "corda $u(x,t)$"], ["blue", "dash", "$\\tfrac12\\varphi(x-ct)$ verso destra"], ["orange", "dash", "$\\tfrac12\\varphi(x+ct)$ verso sinistra"], ["muted", "dash", "profilo iniziale"]], "lebesgue": [["orange", "line", "$f$"], ["blue", "area", "rettangoli di Riemann"], ["teal", "area", "strati di Lebesgue"], ["orange", "area", "strato esempio e sua misura"]], "newton": [["blue", "line", "$f$"], ["orange", "line", "tangente in $x_k$"], ["muted", "dash", "da $x_k$ a $f(x_k)$"], ["blue", "dot", "$x_0$ (trascinabile)"]], "esaustione": [["fg", "line", "cerchio di raggio 1"], ["blue", "area", "poligono inscritto"], ["orange", "line", "poligono circoscritto"]], "laterali": [["blue", "line", "somme $0, a, 2a, \\dots$"], ["blue", "dot", "$H$"], ["orange", "dot", "$1+H$"], ["green", "dot", "$2+H$"], ["muted", "dot", "non ancora colorato"]], "rivestimento": [["orange", "line", "laccio $\\gamma$ su $S^1$"], ["blue", "line", "sollevamento $\\tilde\\gamma$"], ["muted", "line", "elica $\\R$"], ["fg", "dot", "fibra $p^{-1}(1)=\\Z$"]], "fourier": [["orange", "dash", "funzione $f$"], ["blue", "line", "somma parziale $S_Nf$"]], "convergenza": [["blue", "line", "$f_n$"], ["blue", "dash", "termini precedenti (sbiaditi)"], ["orange", "dot", "valore $f_n(x_0)$"]], "convoluzione": [["orange", "line", "$f(\\tau)$"], ["blue", "line", "$g(x-\\tau)$"], ["purple", "area", "prodotto: area $=(f*g)(x)$"], ["purple", "line", "grafico di $f*g$"]], "indice": [["fg", "line", "curva $\\gamma$"], ["purple", "line", "tratto percorso"], ["orange", "line", "da $z_0$ a $\\gamma(t)$, angolo"], ["orange", "area", "regione con indice 1 (più scuro: 2)"], ["blue", "area", "regione con indice $-1$"]], "hessiana": [["blue", "grad", "segno di $q$: blu $<0$, arancione $>0$"], ["fg", "line", "curve di livello"], ["fg", "dash", "$q=0$"], ["orange", "dash", "autovettore con $\\lambda>0$"], ["blue", "dash", "autovettore con $\\lambda<0$"]], "coniche": [["blue", "line", "conica"], ["red", "dot", "fuoco $F$"], ["purple", "dash", "direttrice"], ["orange", "line", "$\\abs{PF}$"], ["green", "line", "distanza dalla direttrice"]], "galton": [["orange", "dot", "pallina"], ["muted", "dot", "chiodo"], ["blue", "area", "palline per casella"], ["purple", "line", "curva normale"]], "montecarlo": [["orange", "dot", "punto nel quarto di cerchio"], ["blue", "dot", "punto fuori"], ["purple", "line", "stima di $\\pi$"], ["green", "dash", "valore vero $\\pi$"]], "proiettile": [["blue", "line", "traiettoria"], ["green", "arrow", "$v_x$"], ["orange", "arrow", "$v_y$"], ["fg", "arrow", "velocità $v$"], ["muted", "dash", "lancio a 45°"]], "interferenza": [["blue", "grad", "onda: creste arancioni, ventri blu"], ["fg", "line", "schermo"], ["gold", "area", "intensità sullo schermo"]], "eulero": [["blue", "line", "metodo di Eulero"], ["green", "line", "metodo di Heun"], ["orange", "dash", "soluzione esatta"]], "calore": [["red", "line", "temperatura $u(x,t)$"], ["muted", "dash", "dato iniziale"], ["blue", "area", "peso dei modi $\\abs{b_n}e^{-n^2t}$"]], "bisezione": [["blue", "line", "$f$"], ["green", "area", "intervallo $[a_k,b_k]$"], ["red", "dot", "$f<0$"], ["orange", "dot", "$f>0$"], ["purple", "dash", "punto medio"]], "implicita": [["blue", "line", "curva $F=0$"], ["muted", "line", "altri livelli di $F$"], ["purple", "arrow", "direzione di $\\nabla F(P)$"], ["muted", "dash", "tangente in $P$"], ["green", "area", "rettangolo di Dini"], ["orange", "line", "grafico locale $y=g(x)$"]], "fubini": [["blue", "area", "dominio $D$"], ["orange", "line", "fetta corrente"], ["purple", "area", "fette già sommate / area sotto la funzione fetta"], ["purple", "line", "funzione fetta $A$ (o $B$)"]], "gauss-green": [["grad", "grad", "$\\operatorname{rot}F$: arancione $>0$, blu $<0$"], ["orange", "arrow", "vortice antiorario"], ["blue", "arrow", "vortice orario"], ["muted", "dash", "lati interni (si cancellano)"], ["fg", "arrow", "bordo $\\partial R$ antiorario"], ["green", "line", "tratto percorso"], ["purple", "arrow", "campo $F$"]], "gram-schmidt": [["blue", "arrow", "$v_1$"], ["orange", "arrow", "$v_2$"], ["green", "arrow", "$e_1$, $e_2$"], ["purple", "arrow", "proiezione $\\langle v_2,e_1\\rangle e_1$"], ["teal", "arrow", "$w_2$"], ["muted", "dash", "cerchio unitario"]], "induzione": [["muted", "dot", "campo $B$ (puntini: uscente)"], ["blue", "area", "superficie: flusso $\\Phi$"], ["gold", "area", "barretta"], ["green", "arrow", "velocità $v$"], ["orange", "arrow", "corrente indotta / $\\mathcal E(t)$"], ["red", "arrow", "forza frenante"], ["blue", "line", "$\\Phi(t)$"]], "lorentz": [["muted", "dot", "$\\vec B$ uscente"], ["teal", "arrow", "$\\vec E$"], ["blue", "line", "traiettoria"], ["green", "arrow", "velocità $\\vec v$"], ["orange", "arrow", "forza $\\vec F$"], ["red", "dot", "carica $+$ (blu: $-$)"]], "keplero": [["gold", "dot", "Sole (fuoco)"], ["fg", "line", "orbita"], ["blue", "area", "spicchi percorsi in tempi uguali"], ["green", "arrow", "velocità"], ["muted", "dot", "secondo fuoco"]], "urti": [["blue", "area", "carrello 1 ($m_1=1$)"], ["orange", "area", "carrello 2"], ["purple", "area", "totale / centro di massa"], ["fg", "dash", "energia iniziale"]], "normale2d": [["blue", "dot", "campioni di $(X,Y)$"], ["purple", "line", "ellisse al $39\\%$"], ["purple", "dash", "ellisse all'$86\\%$"], ["green", "dash", "assi principali"], ["orange", "line", "$\\mathbb E[Y\\mid X=x]$"]], "permutazioni": [["blue", "arrow", "$i\\to\\sigma(i)$, un colore per ciclo"], ["blue", "dot", "gettone (colore del suo ciclo)"], ["blue", "ring", "punto fisso"]], "omotopia": [["blue", "line", "$\\gamma_0$"], ["orange", "line", "$\\gamma_1$"], ["purple", "line", "laccio al tempo $t$"], ["muted", "line", "passi intermedi"], ["red", "ring", "passaggio dal buco"], ["fg", "ring", "buco (origine)"]], "monotona": [["orange", "line", "$f$"], ["blue", "area", "$s_n$"], ["muted", "dash", "$s_{n-1}$"], ["red", "dash", "taglio a quota $n$"]], "quadratura": [["orange", "line", "$f$"], ["blue", "area", "area calcolata dalla formula"], ["blue", "dot", "nodi"]]};
+  Object.keys(LEG).forEach(function (k) { if (SC[k]) SC[k].legend = LEG[k]; });
 })();

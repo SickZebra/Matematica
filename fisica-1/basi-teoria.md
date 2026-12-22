@@ -375,6 +375,10 @@ Per la Terra $v_f \approx 11{,}2\,\mathrm{km/s}$.
 > [!WARNING]
 > **Attenzione:** $U = -GMm/r$ è negativa. Un'energia totale negativa significa orbita **legata**, non un errore di calcolo.
 
+**🎬 In movimento.** Il pianeta sull'ellisse: gli spicchi percorsi in tempi uguali hanno tutti la stessa area, quindi vicino al Sole il pianeta corre e lontano rallenta.
+
+<div class="anim" id="anim-keplero" data-anim="keplero">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 8. Oscillazioni
@@ -515,6 +519,10 @@ cioè tutta l'energia cinetica nel sistema del CM ([König](#_9-sistemi-di-punti
 
 > [!NOTE]
 > Se un corpo è **vincolato** (per esempio un'asta incernierata), durante l'urto la reazione del perno è impulsiva e $\vec P$ **non** si conserva. Si conserva invece il momento angolare rispetto al perno, perché la reazione ha momento nullo rispetto ad esso.
+
+**🎬 In movimento.** Due carrelli che si urtano con coefficiente di restituzione $e$ regolabile: la quantità di moto totale resta costante, l'energia cinetica solo se l'urto è elastico.
+
+<div class="anim" id="anim-urti" data-anim="urti">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 

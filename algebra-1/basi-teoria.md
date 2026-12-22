@@ -256,6 +256,10 @@ La dimostrazione è un'applicazione immediata del [teorema di Lagrange](#_6-late
 > [!NOTE]
 > **Teorema di Cayley.** Ogni gruppo di ordine $n$ è isomorfo a un sottogruppo di $S_n$ (tramite l'azione per moltiplicazione a sinistra su se stesso). $A_n$ è **semplice** per $n \ge 5$.
 
+**🎬 In movimento.** I gettoni seguono le frecce $i\to\sigma(i)$: ogni ciclo gira per conto suo e tutti tornano a casa dopo l'$\operatorname{mcm}$ delle lunghezze dei cicli, cioè l'ordine di $\sigma$.
+
+<div class="anim" id="anim-permutazioni" data-anim="permutazioni" data-preset="a">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 10. Azioni di gruppo

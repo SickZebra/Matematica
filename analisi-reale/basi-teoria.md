@@ -193,6 +193,10 @@ per la [continuità dal basso](#_1-sigma-algebre-e-misure) applicata alla misura
 > [!WARNING]
 > **Attenzione:** la disuguaglianza di Fatou può essere stretta. Con $f_n = n\,\chi_{(0,1/n)}$ su $\R$: $f_n\to0$ ovunque, ma $\int f_n = 1$ per ogni $n$. La massa "scappa" concentrandosi.
 
+**🎬 In movimento.** Le funzioni semplici $s_n$ arrotondano $f$ per difetto ai multipli di $2^{-n}$: crescono con $n$ e i loro integrali salgono fino a $\int f$, come dice il teorema.
+
+<div class="anim" id="anim-monotona" data-anim="monotona" data-preset="sin">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 7. Convergenza dominata

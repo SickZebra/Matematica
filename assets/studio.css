@@ -305,3 +305,8 @@ html.anim-lock, html.anim-lock body { overflow: hidden; }
   .anim-controls { gap: 6px 10px; padding: .5em .7em; }
   .anim-readout { font-size: .84em; margin: 0 .6em .6em; }
 }
+.anim-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: .55em .9em .1em; font-size: .84em; line-height: 1.35; }
+.anim-legend-title { font-size: .78em; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-right: 2px; }
+.anim-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.anim-legend-item svg { flex: none; }
+.anim-legend-item .katex { font-size: 1em; }

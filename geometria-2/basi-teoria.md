@@ -280,6 +280,10 @@ La successione è di Cauchy e converge a un $x^*$. $T$ è continua, quindi $Tx^*
 > [!TIP]
 > **Intuizione:** l'equivalenza omotopica permette di "schiacciare" e "allargare", ma non di strappare o incollare. Un disco, una palla e $\R^n$ sono indistinguibili per l'omotopia; un cerchio e una corona circolare pure.
 
+**🎬 In movimento.** Un laccio si deforma con continuità in un altro nel piano bucato. Se a metà strada dovrebbe attraversare il buco, l'omotopia non esiste: lo dice l'indice di avvolgimento.
+
+<div class="anim" id="anim-omotopia" data-anim="omotopia" data-preset="contr">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 11. Gruppo fondamentale

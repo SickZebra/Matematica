@@ -406,6 +406,10 @@ V_H=\frac{IB}{nqh}:
 $$
 il suo segno rivela il segno dei portatori.
 
+**🎬 In movimento.** Una carica nel campo magnetico uniforme gira in cerchio perché la forza è sempre perpendicolare alla velocità. Aggiungendo un campo elettrico compare la deriva $\frac{E}{B}$.
+
+<div class="anim" id="anim-lorentz" data-anim="lorentz" data-preset="pos">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 11. Legge di Biot e Savart e legge di Ampère
@@ -513,6 +517,10 @@ La potenza meccanica per mantenere $v$ costante è $Fv=\frac{B^2\ell^2v^2}{R}=RI
 **Legge di Lenz.** Il segno meno dice che la corrente indotta si oppone alla variazione di flusso che la genera. È la conservazione dell'energia: col segno opposto la barretta accelererebbe da sola.
 
 **Generatore.** Una spira di area $A$ che ruota con velocità angolare $\omega$ in $\mathbf B$ uniforme ha $\Phi=BA\cos\omega t$, quindi $\mathcal E=BA\omega\sin\omega t$: corrente alternata.
+
+**🎬 In movimento.** La barretta che scorre cambia l'area del circuito e quindi il flusso: compaiono la f.e.m. $\mathcal E=-\frac{\dd\Phi}{\dd t}$, la corrente indotta e la forza che frena (legge di Lenz).
+
+<div class="anim" id="anim-induzione" data-anim="induzione">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 

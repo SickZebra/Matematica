@@ -302,6 +302,10 @@ $$\langle\vec u_k, \vec u_i\rangle = \langle\vec v_k, \vec u_i\rangle - \frac{\l
 > [!TIP]
 > **Verifica obbligatoria:** dopo una proiezione controlla che $\vec v - \pi_W(\vec v)$ sia ortogonale a **tutti** i generatori di $W$. Costa trenta secondi e scova quasi ogni errore di conto.
 
+**🎬 In movimento.** I tre passi del procedimento uno dopo l'altro: normalizzare $v_1$, togliere a $v_2$ la proiezione su $e_1$, normalizzare quello che resta.
+
+<div class="anim" id="anim-gram-schmidt" data-anim="gram-schmidt">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 8. Teorema spettrale

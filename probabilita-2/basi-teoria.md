@@ -1339,6 +1339,10 @@ Quindi $Y \sim N\big((0,2)^T, \begin{pmatrix}8 & 2 \\ 2 & 4\end{pmatrix}\big)$. 
 
 </details>
 
+**🎬 In movimento.** Campioni di un vettore normale con correlazione $\rho$: le ellissi di concentrazione, gli assi principali (autovettori di $\Sigma$) e la retta $\mathbb E[Y\mid X]$.
+
+<div class="anim" id="anim-normale2d" data-anim="normale2d" data-preset="0.7">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 23. Indipendenza, condizionamento e Cochran

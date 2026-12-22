@@ -855,6 +855,10 @@ Il segno di $g''$ dice se la curva di livello è convessa o concava vicino a $x_
 > [!WARNING]
 > **Attenzione:** se $f_y(x_0, y_0) = 0$ Dini non si applica, ma la conclusione **può** valere lo stesso o no. $f(x,y) = y^3 - x$ ha $f_y(0,0) = 0$ eppure $y = x^{1/3}$ è una funzione (solo non derivabile in $0$); $f(x,y) = y^2 - x$ invece non si esplicita in $y$ vicino a $(0,0)$.
 
+**🎬 In movimento.** Il punto $P$ scorre sulla curva $F=0$: dove $\partial_y F(P)\neq 0$ compare il rettangolo in cui la curva è il grafico di una $y=g(x)$, con pendenza $g'(x_0)=-\frac{\partial_x F}{\partial_y F}$. Dove la tangente diventa verticale il rettangolo si chiude.
+
+<div class="anim" id="anim-implicita" data-anim="implicita" data-preset="cer">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 15. Varietà, spazio tangente e spazio normale
@@ -1341,6 +1345,10 @@ La dispensa del corso arriva allo stesso risultato con la sostituzione $t = y/x$
 
 </details>
 
+**🎬 In movimento.** Una fetta alla volta: su ogni segmento verticale (o orizzontale) si integra in una sola variabile, e sommando le fette si ottiene l'integrale doppio. Nei due ordini il risultato è lo stesso.
+
+<div class="anim" id="anim-fubini" data-anim="fubini" data-preset="par">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 23. Cambiamento di variabili e simmetrie
@@ -1480,6 +1488,10 @@ Per esempio $\int x\dd y$, oppure $-\int y\dd x$, oppure la media $\tfrac12\int(
 
 > [!NOTE]
 > **🎯 Capitolo 8 in 30 secondi.** Si integra in $\C$ lungo curve: $\int_\gamma f(z)\dd z$. Il fatto centrale è **Cauchy–Goursat**: l'integrale di una olomorfa su un bordo è zero. Da qui la **formula di Cauchy**, che ricostruisce $f$ dentro un disco dai valori sul bordo, e una cascata di conseguenze: olomorfa $\Rightarrow$ analitica, **Liouville**, **teorema fondamentale dell'algebra**. Attorno a una singolarità isolata $f$ ha uno **sviluppo di Laurent**; il coefficiente $c_{-1}$ è il **residuo**, e il **teorema dei residui** trasforma integrali (anche reali, impossibili con le primitive) in somme di residui.
+
+**🎬 In movimento.** Il rettangolo viene diviso in celle: ogni cella ha una piccola circolazione $\approx \operatorname{rot}F\cdot$ area, i lati interni si cancellano a coppie e resta solo il bordo. È il cuore della formula di Gauss–Green.
+
+<div class="anim" id="anim-gauss-green" data-anim="gauss-green" data-preset="vor">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ## 25. Integrale complesso e indice di avvolgimento
 

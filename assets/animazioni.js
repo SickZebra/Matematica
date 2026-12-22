@@ -283,6 +283,8 @@
     S.hint = el('div', 'anim-hint');
     S.ctrl = el('div', 'anim-controls');
     S.out = el('div', 'anim-readout');
+    S.leg = el('div', 'anim-legend');
+    host.appendChild(S.leg);
     host.appendChild(S.ctrl);
     host.appendChild(S.out);
     S.ctx = S.canvas.getContext('2d');
@@ -303,7 +305,9 @@
       rb.addEventListener('click', function () { S.t = 0; S.holdT = 0; S.reset(); S.redraw(); });
       S.ctrl.insertBefore(rb, S.playBtn ? S.playBtn.nextSibling : S.ctrl.firstChild);
     }
-    if (S.hintText) { S.hint.textContent = S.hintText; host.insertBefore(S.hint, S.ctrl); }
+    if (S.hintText) { S.hint.textContent = S.hintText; host.insertBefore(S.hint, S.leg); }
+    S.legendItems = S.legendItems || scene.legend || null;
+    S.drawLegend();
     if (!S.ctrl.children.length) S.ctrl.style.display = 'none';
 
     S.bindPointer();
@@ -320,6 +324,27 @@
     S.redraw();
   }
   var SP = Stage.prototype;
+  // Legenda: [[colore, tipo, etichetta], ...]; colore = chiave della tavolozza (blue, orange, …),
+// tipo = arrow | line | dash | dot | area | ring | grad (sfondo blu→arancione); etichetta con $LaTeX$
+SP.legend = function (items) { this.legendItems = items; this.drawLegend(); };
+  SP.drawLegend = function () {
+    var S = this, items = S.legendItems, P = palette();
+    S.legDark = P.dark;
+    if (!S.leg) return;
+    if (!items || !items.length) { S.leg.style.display = 'none'; return; }
+    S.leg.style.display = '';
+    S.leg.innerHTML = '<span class="anim-legend-title">Legenda</span>' + items.map(function (it) {
+      var c = P[it[0]] || it[0], t = it[1], sw;
+      if (t === 'arrow') sw = '<line x1="2" y1="8" x2="19" y2="8" stroke="' + c + '" stroke-width="2.5"/><path d="M17 3 L24 8 L17 13 Z" fill="' + c + '"/>';
+      else if (t === 'dash') sw = '<line x1="2" y1="8" x2="24" y2="8" stroke="' + c + '" stroke-width="2.5" stroke-dasharray="5 3"/>';
+      else if (t === 'dot') sw = '<circle cx="13" cy="8" r="5" fill="' + c + '"/>';
+      else if (t === 'ring') sw = '<circle cx="13" cy="8" r="5" fill="' + P.bg + '" stroke="' + c + '" stroke-width="2"/>';
+      else if (t === 'area') sw = '<rect x="3" y="2" width="20" height="12" rx="2" fill="' + rgba(c, 0.45) + '" stroke="' + c + '"/>';
+      else if (t === 'grad') sw = '<defs><linearGradient id="lg' + c.slice(1) + '"><stop offset="0" stop-color="' + P.blue + '"/><stop offset=".5" stop-color="' + P.bg + '"/><stop offset="1" stop-color="' + P.orange + '"/></linearGradient></defs><rect x="2" y="2" width="22" height="12" rx="2" fill="url(#lg' + c.slice(1) + ')" stroke="' + P.axis + '"/>';
+      else sw = '<line x1="2" y1="8" x2="24" y2="8" stroke="' + c + '" stroke-width="3" stroke-linecap="round"/>';
+      return '<span class="anim-legend-item"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true">' + sw + '</svg>' + inlineTex(it[2]) + '</span>';
+    }).join('');
+  };
   SP.param = function (name, def) { var v = this.host.getAttribute('data-' + name); return v == null || v === '' ? def : v; };
   SP.view = function (box, opt) { var v = new View(this, box, opt); this.views.push(v); return v; };
   SP.setPlaying = function (on) {
@@ -363,6 +388,7 @@
   SP.render = function () {
     var S = this, c = S.ctx;
     S.P = palette();
+    if (S.legendItems && S.legDark !== S.P.dark) S.drawLegend();
     c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
     c.fillStyle = S.P.bg; c.fillRect(0, 0, S.w, S.h);
     S.draw(S.P);
