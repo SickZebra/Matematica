@@ -102,7 +102,10 @@ self.addEventListener('fetch', e => {
     })));
     return;
   }
-  const network = fetch(e.request).then(res => {
+  // GitHub Pages lascia i file validi per 10 minuti nella cache del browser: senza "no-cache" dopo un
+  // aggiornamento si mescolerebbero file nuovi e vecchi. Così il browser chiede ogni volta se sono cambiati.
+  const same = new URL(e.request.url).origin === self.location.origin;
+  const network = fetch(e.request, same ? { cache: 'no-cache' } : undefined).then(res => {
     if (res && (res.ok || res.type === 'opaque')) {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
