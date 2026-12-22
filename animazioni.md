@@ -4,13 +4,13 @@ Nei punti in cui un'immagine ferma non basta, la teoria contiene delle **animazi
 
 ## Come si usano
 
-- **▶︎ / ❚❚** avvia o mette in pausa, **↺** ricomincia da capo.
-- I **cursori** e i **menu** cambiano funzione, matrice, parametri: l'animazione si aggiorna subito.
-- I **punti con l'alone** si possono trascinare con il dito (o con la Apple Pencil). Altrove lo scorrimento della pagina funziona normalmente.
-- Nel ritratto di fase puoi **toccare il piano** per tracciare l'orbita che passa da quel punto.
-- Sotto ogni animazione le formule si aggiornano con i valori del momento.
+- Nelle sezioni che hanno un'animazione, **sotto il titolo** trovi un pulsante **🎬 Animazione: …**; nel punto del testo in cui serve c'è un riquadro **▶︎ Apri l'animazione**.
+- Toccandolo l'animazione si apre **a schermo intero**, con accanto (o sotto, su iPhone) la spiegazione: **📖 Cosa succede**, **👆 Prova a** e il collegamento con la teoria della sezione. Si chiude con **✕** o toccando fuori.
+- **▶︎ / ❚❚** avvia o mette in pausa, **↺** ricomincia da capo. I **cursori** e i **menu** cambiano funzione, matrice, parametri.
+- I **punti con l'alone** si trascinano con il dito (o con la Apple Pencil). In alcune scene puoi anche **toccare il piano** (per esempio per tracciare un'orbita).
+- Il riquadro **🔢 Adesso** sotto l'animazione mostra le formule con i valori del momento.
 
-Sono disegnate dal sito stesso (niente video da scaricare): funzionano **offline**, seguono il tema chiaro o scuro e si mettono in pausa da sole quando escono dallo schermo. Se in Impostazioni → Accessibilità hai attivato *Riduci movimento*, partono in pausa.
+Sono disegnate dal sito stesso (niente video da scaricare): funzionano **offline** e seguono il tema chiaro o scuro. Se in Impostazioni → Accessibilità hai attivato *Riduci movimento*, partono in pausa.
 
 ## Dove sono
 
@@ -46,7 +46,7 @@ Tocca il nome per andare direttamente all'animazione dentro la teoria.
 | Geometria I | [Autovettori: le direzioni che la matrice non ruota](/geometria-1/basi-teoria.md?id=anim-autovettori) | [1. Autovalori e autovettori](/geometria-1/basi-teoria.md?id=anim-autovettori) |
 | Geometria I | [Forme quadratiche e Hessiana: minimo, massimo o sella?](/geometria-1/basi-teoria.md?id=anim-hessiana-2) | [6. Teorema di Sylvester e segnatura](/geometria-1/basi-teoria.md?id=anim-hessiana-2) |
 | Geometria I | [Autovettori: le direzioni che la matrice non ruota](/geometria-1/basi-teoria.md?id=anim-autovettori-2) | [8. Teorema spettrale](/geometria-1/basi-teoria.md?id=anim-autovettori-2) |
-| Geometria I | [Coniche: |PF| = e · d(P, direttrice)](/geometria-1/basi-teoria.md?id=anim-coniche) | [11. Coniche](/geometria-1/basi-teoria.md?id=anim-coniche) |
+| Geometria I | [Coniche: \|PF\| = e · d(P, direttrice)](/geometria-1/basi-teoria.md?id=anim-coniche) | [11. Coniche](/geometria-1/basi-teoria.md?id=anim-coniche) |
 | Geometria II | [Il rivestimento ℝ → S¹: sollevare un laccio e contarne i giri](/geometria-2/basi-teoria.md?id=anim-rivestimento) | [13. Gruppo fondamentale della circonferenza](/geometria-2/basi-teoria.md?id=anim-rivestimento) |
 | Matlab | [Metodo di bisezione: dimezzare l'intervallo che contiene la radice](/matlab/basi-teoria.md?id=anim-bisezione) | [11.1 Metodo di bisezione](/matlab/basi-teoria.md?id=anim-bisezione) |
 | Matlab | [Metodo di Newton: si segue la tangente fino all'asse x](/matlab/basi-teoria.md?id=anim-newton) | [11.2 Metodo di Newton](/matlab/basi-teoria.md?id=anim-newton) |

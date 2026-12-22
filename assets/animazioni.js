@@ -268,10 +268,12 @@
     S.P = palette();
     host.innerHTML = '';
     host.classList.add('anim-ready', 'rif-skip');
-    var head = el('div', 'anim-head');
-    head.appendChild(el('span', 'anim-badge', '🎬'));
-    head.appendChild(el('span', 'anim-title', host.getAttribute('data-titolo') || scene.title));
-    host.appendChild(head);
+    if (!host.hasAttribute('data-senza-titolo')) {
+      var head = el('div', 'anim-head');
+      head.appendChild(el('span', 'anim-badge', '🎬'));
+      head.appendChild(el('span', 'anim-title', host.getAttribute('data-titolo') || scene.title));
+      host.appendChild(head);
+    }
     S.box = el('div', 'anim-canvas');
     S.canvas = el('canvas');
     S.canvas.setAttribute('role', 'img');
@@ -347,7 +349,7 @@
   SP.resize = function () {
     var S = this, w = Math.round(S.box.clientWidth);
     if (!w) return;
-    var h = Math.round(w * S.ratio), maxH = Math.max(280, window.innerHeight * 0.68);
+    var h = Math.round(w * S.ratio), maxH = Math.max(260, window.innerHeight * (S.host.closest('#anim-viewer') ? 0.56 : 0.68));
     if (h > maxH) h = Math.round(maxH);
     if (w === S.w && h === S.h) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -514,36 +516,105 @@
   };
 
   /* ───────── Montaggio nelle pagine Docsify ───────── */
+  /* ───────── Pulsanti e visore a schermo intero ─────────
+     Nella pagina ogni animazione è un pulsante (nel punto del testo e sotto il titolo
+     della sezione). Toccandolo si apre il visore: animazione grande, controlli e la
+     spiegazione di cosa succede. Il canvas esiste solo mentre il visore è aperto. */
+  function inlineTex(s) { // "testo con $formula$" → HTML con KaTeX
+    return String(s).replace(/\$([^$]+)\$/g, function (m, t) { return tex(t); }).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  }
+  function shortTitle(sc) { return sc.title.split(':')[0]; }
+  var viewer = null;
+
+  function closeViewer() {
+    if (!viewer) return;
+    if (viewer.stage) viewer.stage.dispose();
+    document.removeEventListener('keydown', viewer.onKey);
+    viewer.root.parentNode && viewer.root.parentNode.removeChild(viewer.root);
+    document.documentElement.classList.remove('anim-lock');
+    var back = viewer.from; viewer = null;
+    if (back && back.isConnected && back.focus) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function openViewer(host, from) {
+    closeViewer();
+    var sc = SCENES[host.getAttribute('data-anim')];
+    if (!sc) return;
+    var root = el('div', null);
+    root.id = 'anim-viewer';
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', sc.title);
+    root.innerHTML = '<div class="av-backdrop"></div><div class="av-panel"><div class="av-head">' +
+      '<span class="av-title">🎬 ' + (host.getAttribute('data-titolo') || sc.title) + '</span>' +
+      '<button type="button" class="av-close" aria-label="Chiudi">✕</button></div>' +
+      '<div class="av-body"><div class="av-stage"></div><div class="av-explain"></div></div></div>';
+    document.body.appendChild(root);
+    document.documentElement.classList.add('anim-lock');
+    var stageHost = el('div', 'anim');
+    ['data-anim', 'data-preset', 'data-curva'].forEach(function (a) { if (host.hasAttribute(a)) stageHost.setAttribute(a, host.getAttribute(a)); });
+    stageHost.setAttribute('data-senza-titolo', '');
+    root.querySelector('.av-stage').appendChild(stageHost);
+
+    // Spiegazione: cosa succede, cosa provare, e il paragrafo della sezione
+    var ex = sc.explain || {}, html = '';
+    if (ex.cosa) html += '<h4>📖 Cosa succede</h4><ul>' + ex.cosa.map(function (t) { return '<li>' + inlineTex(t) + '</li>'; }).join('') + '</ul>';
+    if (ex.prova) html += '<h4>👆 Prova a</h4><ul>' + ex.prova.map(function (t) { return '<li>' + inlineTex(t) + '</li>'; }).join('') + '</ul>';
+    var p = host.previousElementSibling;
+    if (p && p.tagName === 'P' && /In movimento/.test(p.textContent)) {
+      var c = p.cloneNode(true), st = c.querySelector('strong');
+      if (st && /In movimento/.test(st.textContent)) st.parentNode.removeChild(st);
+      c.querySelectorAll('a').forEach(function (a) { a.replaceWith.apply(a, a.childNodes); });
+      html += '<h4>📍 In questa sezione</h4><p>' + c.innerHTML.trim() + '</p>';
+    }
+    root.querySelector('.av-explain').innerHTML = html;
+
+    viewer = { root: root, from: from, onKey: function (e) { if (e.key === 'Escape') closeViewer(); } };
+    root.querySelector('.av-close').addEventListener('click', closeViewer);
+    root.querySelector('.av-backdrop').addEventListener('click', closeViewer);
+    document.addEventListener('keydown', viewer.onKey);
+    try { viewer.stage = new Stage(stageHost, sc); window.STUDIO_ANIM.attive.push(viewer.stage); }
+    catch (e) { stageHost.innerHTML = '<div class="anim-missing">Errore nell\'animazione.</div>'; if (window.console) console.error(e); }
+    root.querySelector('.av-close').focus({ preventScroll: true });
+  }
+
+  function makeButton(cls, label, host) {
+    var b = el('button', cls, label);
+    b.type = 'button';
+    b.addEventListener('click', function () { openViewer(host, b); });
+    return b;
+  }
+
   function mountAll() {
+    closeViewer();
     var list = window.STUDIO_ANIM.attive;
     for (var i = list.length - 1; i >= 0; i--) if (!list[i].canvas.isConnected) list[i].dispose();
     document.querySelectorAll('.markdown-section .anim[data-anim]:not(.anim-ready)').forEach(function (host) {
+      host.classList.add('anim-ready', 'rif-skip', 'anim-card');
       var sc = SCENES[host.getAttribute('data-anim')];
-      if (!sc) { host.classList.add('anim-ready'); host.innerHTML = '<div class="anim-missing">Animazione non trovata: ' + host.getAttribute('data-anim') + '</div>'; return; }
-      try { list.push(new Stage(host, sc)); }
-      catch (e) { host.innerHTML = '<div class="anim-missing">Errore nell\'animazione.</div>'; if (window.console) console.error(e); }
+      if (!sc) { host.innerHTML = '<div class="anim-missing">Animazione non trovata: ' + host.getAttribute('data-anim') + '</div>'; return; }
+      var title = host.getAttribute('data-titolo') || sc.title;
+      host.innerHTML = '';
+      host.appendChild(makeButton('anim-open', '<span class="anim-open-icon">▶︎</span><span class="anim-open-text"><b>Apri l’animazione</b>' +
+        '<small>' + title + '</small><small class="anim-open-sub">a schermo intero, con la spiegazione passo per passo</small></span>', host));
+      // Pulsante anche sotto il titolo della sezione, così si vede subito
+      var h = host.previousElementSibling;
+      while (h && !/^H[1-3]$/.test(h.tagName)) h = h.previousElementSibling;
+      if (h && h.tagName !== 'H1') {
+        var bar = h.nextElementSibling;
+        if (!bar || !bar.classList.contains('anim-pills')) { bar = el('div', 'anim-pills rif-skip'); h.parentNode.insertBefore(bar, h.nextSibling); }
+        bar.appendChild(makeButton('anim-pill', '🎬 <span>Animazione:</span> ' + shortTitle(sc), host));
+      }
     });
-    // Link diretti a un'animazione (…?id=anim-…): ci si porta sopra dopo il montaggio.
-    // Si ripete per qualche istante perché altri plugin (rimandi) allungano la pagina in ritardo;
-    // ci si ferma appena l'utente tocca o scorre.
+    // Link diretti a un'animazione (…?id=anim-…): si porta il pulsante in vista e si apre il visore
     var m = location.hash.match(/[?&]id=(anim-[\w-]+)/);
     var target = m && document.getElementById(m[1]);
     if (target) {
-      var stop = false, quit = function () { stop = true; };
-      ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, quit, { once: true, passive: true }); });
-      var align = function () {
-        if (stop || !target.isConnected) return;
-        var y = target.getBoundingClientRect().top + window.pageYOffset - 70;
-        if (Math.abs(window.pageYOffset - y) > 4) window.scrollTo(0, Math.max(0, y));
-      };
-      [60, 300, 700].forEach(function (ms) { setTimeout(align, ms); });
-      if (window.ResizeObserver) {
-        var ro = new ResizeObserver(align);
-        ro.observe(document.body);
-        setTimeout(function () { ro.disconnect(); }, 5000);
-      } else [1300, 2200, 3500].forEach(function (ms) { setTimeout(align, ms); });
-      target.classList.add('anim-flash');
-      setTimeout(function () { target.classList.remove('anim-flash'); }, 2600);
+      setTimeout(function () {
+        var y = target.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo(0, Math.max(0, y));
+        openViewer(target, target.querySelector('button'));
+      }, 80);
     }
   }
   function onTheme() { window.STUDIO_ANIM.attive.forEach(function (s) { s.redraw(); }); }
@@ -552,6 +623,8 @@
 
   window.STUDIO_ANIM.util = { num: num, tnum: tnum, tex: tex, rgba: rgba, mix: mix, clamp: clamp, niceStep: niceStep };
   window.STUDIO_ANIM.mount = mountAll;
+  window.STUDIO_ANIM.apri = openViewer;
+  window.STUDIO_ANIM.chiudi = closeViewer;
 
   var cfg = window.$docsify = window.$docsify || {};
   cfg.plugins = (cfg.plugins || []).concat([function (hook) { hook.doneEach(mountAll); }]);

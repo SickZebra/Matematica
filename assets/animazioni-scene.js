@@ -1622,4 +1622,362 @@
       };
     }
   };
+
+  /* Spiegazioni mostrate nel visore (📖 Cosa succede / 👆 Prova a) */
+  var EX = {
+ "limite-direzioni": {
+  "cosa": [
+   "Lo sfondo colora il valore di $f$: arancione dove $f>0$, blu dove $f<0$, bianco vicino a $0$.",
+   "Il punto viola corre verso l'origine lungo il cammino tratteggiato (una retta di angolo $\\theta$ o la parabola $y=kx^2$).",
+   "Sotto leggi $f(\\gamma(s))$ mentre $s\\to 0^+$ e il limite lungo quel cammino.",
+   "Se due cammini danno limiti diversi, il limite in $(0,0)$ **non esiste**. Se esiste, deve coincidere con il limite lungo ogni cammino."
+  ],
+  "prova": [
+   "Con $\\frac{xy}{x^2+y^2}$ cambia $\\theta$: il limite è $\\frac12\\sin 2\\theta$, diverso per ogni direzione.",
+   "Con $\\frac{x^2y}{x^4+y^2}$ tutte le rette danno $0$; scegli la parabola con $k=1$ e ottieni $\\frac12$.",
+   "Con $\\frac{x^2y}{x^2+y^2}$ ogni cammino dà $0$: qui il limite esiste perché $\\abs f\\le\\abs y$."
+  ]
+ },
+ "gradiente": {
+  "cosa": [
+   "Le ellissi (o iperboli) viola sono le curve di livello $f=c$; quella più scura passa per $P$.",
+   "La freccia blu è $\\nabla f(P)$: è sempre **perpendicolare** alla curva di livello e punta dove $f$ cresce di più.",
+   "La freccia arancione è un versore $v$ che ruota. Il segmento verde è la proiezione di $\\nabla f$ su $v$: la sua lunghezza con segno è $D_vf(P)=\\langle\\nabla f(P),v\\rangle$.",
+   "Quando $v$ è tangente alla curva di livello il segmento verde sparisce: $D_vf=0$."
+  ],
+  "prova": [
+   "Trascina P vicino all'origine: il gradiente si accorcia, nel punto critico si annulla.",
+   "Scegli la sella: in $(0,0)$ il gradiente è nullo ma non c'è né massimo né minimo.",
+   "Metti in pausa e sposta il cursore della direzione per trovare a mano il massimo di D<sub>v</sub>f."
+  ]
+ },
+ "lagrange": {
+  "cosa": [
+   "Il cerchio nero è il vincolo $g(x,y)=x^2+y^2-1=0$; le linee viola sono le curve di livello di $f$.",
+   "Il punto percorre il vincolo. In ogni posizione vedi $\\nabla f$ (blu) e $\\nabla g$ (verde, perpendicolare al cerchio).",
+   "Nel grafico in basso c'è $f$ ristretta al vincolo, $\\varphi\\mapsto f(\\cos\\varphi,\\sin\\varphi)$.",
+   "L'animazione si ferma dove $\\nabla f\\parallel\\nabla g$: lì la curva di livello è **tangente** al vincolo e il grafico in basso ha un massimo o un minimo. È la condizione $\\nabla f=\\lambda\\nabla g$."
+  ],
+  "prova": [
+   "Trascina il punto lungo il cerchio e guarda quando la curva di livello scura diventa tangente.",
+   "Con $f=y-x^2$ ci sono quattro punti critici: due massimi e due minimi vincolati."
+  ]
+ },
+ "lavoro": {
+  "cosa": [
+   "Le frecce viola sono il campo $F$; la curva tratteggiata è il cammino $\\gamma$.",
+   "Il punto blu percorre la curva: la freccia arancione è $F$ in quel punto, quella verde la tangente.",
+   "Il lavoro $\\int_\\gamma F\\cdot\\dd\\gamma$ cresce dove $F$ e la tangente formano un angolo acuto e cala dove è ottuso.",
+   "Un campo è conservativo se il lavoro dipende solo da partenza e arrivo, cioè se ogni curva chiusa dà $0$."
+  ],
+  "prova": [
+   "Con il campo conservativo confronta quarto di cerchio e spezzata da A a B: stesso lavoro.",
+   "Con il campo $(-y,x)$ i due cammini danno $\\frac{\\pi}2$ e $2$: non è conservativo.",
+   "Con il vortice scegli la circonferenza: il lavoro vale $2\\pi$ anche se la forma è chiusa."
+  ]
+ },
+ "polari": {
+  "cosa": [
+   "A $0\\%$ vedi il rettangolo $[0,R]\\times[0,2\\pi]$ del piano $(\\rho,\\theta)$ diviso in celle uguali.",
+   "Andando verso $100\\%$ ogni punto si sposta in $(\\rho\\cos\\theta,\\rho\\sin\\theta)$: il rettangolo si avvolge nel disco.",
+   "La cella arancione ha area $\\Delta\\rho\\,\\Delta\\theta$ prima e $\\rho_m\\,\\Delta\\rho\\,\\Delta\\theta$ dopo: più è lontana dall'origine, più si allarga.",
+   "Il lato $\\rho=0$ (rosso) collassa in un punto. Per questo $\\dd x\\,\\dd y=\\rho\\,\\dd\\rho\\,\\dd\\theta$."
+  ],
+  "prova": [
+   "Cambia l'anello e confronta le due aree nella riga sotto.",
+   "Metti in pausa a metà deformazione per seguire una singola cella."
+  ]
+ },
+ "ritratto-fase": {
+  "cosa": [
+   "Ogni scia blu è una soluzione $X(t)$ che scorre seguendo il campo (le freccine grigie).",
+   "Il cerchietto è l'equilibrio. Per i sistemi lineari le rette tratteggiate sono gli autospazi: verdi se attraggono ($\\lambda<0$), rosse se respingono ($\\lambda>0$).",
+   "La classificazione dipende da $\\operatorname{tr}A$ e $\\det A$: sella se $\\det A<0$, nodo o fuoco se $\\det A>0$, centro se in più $\\operatorname{tr}A=0$ con autovalori complessi."
+  ],
+  "prova": [
+   "Tocca il piano: compare in arancione l'orbita che passa per quel punto.",
+   "Con «scegli A» muovi i coefficienti e guarda il passaggio da nodo a fuoco quando $(\\operatorname{tr}A)^2-4\\det A$ diventa negativo.",
+   "Pendolo, Lotka–Volterra e Van der Pol sono esempi non lineari: orbite chiuse, rotazioni e un ciclo limite."
+  ]
+ },
+ "picard": {
+  "cosa": [
+   "Si parte dalla costante $y_0(t)\\equiv1$ e si applica più volte $y_{k+1}(t)=y_0+\\int_0^t f(s,y_k(s))\\dd s$.",
+   "La curva blu è l'iterata attuale, quelle chiare le precedenti, la tratteggiata arancione la soluzione vera.",
+   "Vicino a $t_0=0$ le iterate si incollano subito alla soluzione: la riga sotto mostra l'errore su $\\abs t\\le\\frac12$."
+  ],
+  "prova": [
+   "Con $y'=y$ le iterate sono i polinomi di Taylor di $e^t$.",
+   "Con $y'=y^2$ la soluzione esplode in $t=1$: lontano da $0$ le iterate non convergono, ed è per questo che il teorema è locale."
+  ]
+ },
+ "tlc": {
+  "cosa": [
+   "Ogni campione è la somma di $n$ variabili indipendenti con la legge scelta, standardizzata: $Z_n=\\frac{S_n-n\\mu}{\\sigma\\sqrt n}$.",
+   "Le barre blu sono l'istogramma dei campioni, la curva arancione la densità normale standard.",
+   "Con $n=1$ vedi la legge di partenza; aumentando $n$ l'istogramma prende la forma a campana qualunque fosse la legge iniziale."
+  ],
+  "prova": [
+   "Parti dall'esponenziale con n = 1 (molto asimmetrica) e prova n = 5, 30, 100.",
+   "Con la Bernoulli guarda le barre: restano discrete ma l'inviluppo diventa gaussiano.",
+   "Osserva la distanza $\\sup\\abs{F_{Z_n}-\\Phi}$: scende al crescere di $n$."
+  ]
+ },
+ "lgn": {
+  "cosa": [
+   "Otto esperimenti indipendenti: per ognuno la curva è la media $\\bar X_n$ dei primi $n$ lanci.",
+   "L'asse orizzontale è in scala logaritmica, così vedi da $n=1$ a $n=10\\,000$.",
+   "La fascia verde è $\\mu\\pm\\varepsilon$: col tempo tutte le traiettorie ci entrano e ci restano."
+  ],
+  "prova": [
+   "Stringi $\\varepsilon$: servono più lanci, ma alla fine entrano lo stesso.",
+   "Scegli Cauchy: $\\mathbb E\\abs X=\\infty$ e le medie continuano a saltare, la legge non vale."
+  ]
+ },
+ "autovettori": {
+  "cosa": [
+   "La freccia blu $v$ gira sul cerchio unitario, quella arancione è la sua immagine $Av$.",
+   "Quando $Av$ è parallelo a $v$ la scena si ferma e le frecce diventano verdi: $v$ è un **autovettore** e $Av=\\lambda v$.",
+   "Il tratteggio arancione è l'immagine del cerchio (un'ellisse), quello verde gli autospazi."
+  ],
+  "prova": [
+   "Simmetrica: gli autospazi sono perpendicolari e sono gli assi dell'ellisse (teorema spettrale).",
+   "Rotazione di 90°: v e Av non sono mai paralleli, niente autovettori reali.",
+   "Taglio: una sola direzione invariante, la matrice non è diagonalizzabile.",
+   "Attiva la griglia trasformata per vedere come A deforma tutto il piano."
+  ]
+ },
+ "oscillatore": {
+  "cosa": [
+   "In alto la massa sulla molla, in basso il grafico di $x(t)$ che si disegna mentre si muove.",
+   "Lo smorzamento $\\gamma$ confrontato con $\\omega_0=2$ decide il regime.",
+   "Sottosmorzato ($\\gamma<\\omega_0$): oscillazioni dentro l'inviluppo tratteggiato $\\pm e^{-\\gamma t}$."
+  ],
+  "prova": [
+   "Porta $\\gamma$ a $0$: oscillazione armonica che non si smorza.",
+   "Metti $\\gamma=2$ (critico) e poi $\\gamma=4$: confronta quale torna prima a $0$."
+  ]
+ },
+ "campo-cariche": {
+  "cosa": [
+   "Le linee blu sono le linee di campo: escono dalle cariche positive (rosse) ed entrano nelle negative (blu).",
+   "I puntini arancioni scorrono lungo le linee e mostrano il verso del campo.",
+   "Le linee tratteggiate sono le equipotenziali $V=\\text{cost}$: tagliano sempre le linee di campo ad angolo retto."
+  ],
+  "prova": [
+   "Trascina le cariche e guarda le linee ridisegnarsi.",
+   "Con due cariche uguali c'è un punto in mezzo dove il campo si annulla.",
+   "Con +2q e −q metà delle linee va all'infinito."
+  ]
+ },
+ "dalembert": {
+  "cosa": [
+   "Il profilo grigio è la posizione iniziale della corda, ferma all'istante 0.",
+   "Si divide in due metà uguali: la blu va a destra ($\\varphi(x-ct)/2$), l'arancione a sinistra ($\\varphi(x+ct)/2$). La corda (nero) è la loro somma.",
+   "Con gli estremi fissi le onde rimbalzano capovolte: è l'effetto dell'estensione dispari del dato."
+  ],
+  "prova": [
+   "Passa a «estremi fissi» e segui un'onda fino al rimbalzo.",
+   "Cambia la velocità per seguire meglio la sovrapposizione."
+  ]
+ },
+ "lebesgue": {
+  "cosa": [
+   "Riemann divide l'asse x in intervalli e su ognuno prende il valore minimo: rettangoli verticali.",
+   "Lebesgue divide l'asse y in strati di altezza $\\Delta y$ e per ogni strato misura l'insieme $\\{f\\ge y\\}$: strati orizzontali.",
+   "Lo strato arancione e il segmento sotto l'asse mostrano un esempio di insieme di livello e della sua misura."
+  ],
+  "prova": [
+   "Aumenta le suddivisioni e confronta i due valori con l'integrale 0,55.",
+   "Guarda come cambia lo strato arancione: a volte è fatto di più intervalli separati."
+  ]
+ },
+ "newton": {
+  "cosa": [
+   "Da $x_k$ si sale sulla curva, si traccia la tangente e la si segue fino all'asse: lì c'è $x_{k+1}=x_k-\\frac{f(x_k)}{f'(x_k)}$.",
+   "Ogni passo resta disegnato più chiaro, così vedi le iterate avvicinarsi alla radice.",
+   "Nella tabella la differenza tra iterate successive: vicino alla radice le cifre esatte circa raddoppiano a ogni passo."
+  ],
+  "prova": [
+   "Trascina il punto iniziale x₀ sull'asse.",
+   "Con $\\arctan x$ prova $x_0=1{,}2$ (converge) e $x_0=1{,}5$ (diverge)."
+  ]
+ },
+ "esaustione": {
+  "cosa": [
+   "Il cerchio ha raggio 1; in blu il poligono inscritto, in arancione quello circoscritto.",
+   "I semiperimetri valgono $n\\sin\\frac\\pi n$ e $n\\tan\\frac\\pi n$ e stringono $\\pi$ da sotto e da sopra.",
+   "Archimede partì dall'esagono e raddoppiò i lati fino a 96."
+  ],
+  "prova": [
+   "Ferma l'animazione e scegli tu il numero di lati.",
+   "Guarda quante cifre di π sono corrette a ogni raddoppio."
+  ]
+ },
+ "laterali": {
+  "cosa": [
+   "I punti sono gli elementi di $\\Z_n$ disposti come un orologio.",
+   "Prima il poligono blu somma $a$ ripetutamente partendo da $0$ fino a tornare a $0$: i vertici formano $H=\\langle a\\rangle$.",
+   "Poi si colorano i laterali $H, 1+H, 2+H,\\dots$: sono copie ruotate di $H$, tutte della stessa grandezza e disgiunte. Da qui $\\abs G=\\abs H\\cdot[G:H]$."
+  ],
+  "prova": [
+   "Con $n=12$ prova $a=8$, $a=5$ (genera tutto) e $a=6$.",
+   "Scegli $n$ primo: ogni $a\\ne0$ genera tutto il gruppo."
+  ]
+ },
+ "rivestimento": {
+  "cosa": [
+   "In basso la circonferenza $S^1$, in alto l'elica che rappresenta $\\R$; la proiezione $p$ schiaccia l'elica sul cerchio.",
+   "Il laccio arancione sul cerchio si solleva in un cammino blu sull'elica che parte da 0.",
+   "Il punto d'arrivo è un intero: è il numero di giri, cioè il grado. È l'isomorfismo $\\pi_1(S^1)\\cong\\Z$."
+  ],
+  "prova": [
+   "Confronta «due giri» (arriva a 2) e «avanti e indietro» (torna a 0).",
+   "Con il giro orario il sollevamento scende a −1."
+  ]
+ },
+ "fourier": {
+  "cosa": [
+   "La linea tratteggiata è la funzione, quella blu la somma parziale con le prime N armoniche.",
+   "Aumentando $N$ la somma si avvicina alla funzione; l'errore $\\norm{f-S_Nf}_{L^2}^2$ tende a $0$ (Parseval).",
+   "Vicino ai salti dell'onda quadra resta un picco del 9% circa: è il fenomeno di Gibbs, la convergenza non è uniforme."
+  ],
+  "prova": [
+   "Confronta l'onda quadra con quella triangolare: la triangolare è continua e converge molto più in fretta.",
+   "Ferma l'animazione e porta N a 60: il picco di Gibbs si stringe ma non si abbassa."
+  ]
+ },
+ "convergenza": {
+  "cosa": [
+   "La curva blu è il termine attuale f<sub>n</sub>, quelle chiare i precedenti.",
+   "Il punto arancione segue il valore $f_n(x_0)$; la riga sotto elenca gli ultimi valori.",
+   "Ogni successione è un controesempio: converge in un senso ma non in un altro."
+  ],
+  "prova": [
+   "Macchina da scrivere: l'integrale va a 0 ma il valore in x₀ torna a 1 a ogni passata.",
+   "Fuga in altezza: va a 0 in ogni punto ma l'integrale resta 1.",
+   "xⁿ: convergenza puntuale ma non uniforme."
+  ]
+ },
+ "convoluzione": {
+  "cosa": [
+   "In alto: $f(\\tau)$ in arancione e $g(x-\\tau)$ in blu, cioè $g$ ribaltata e spostata di $x$.",
+   "L'area viola è $\\int f(\\tau)\\,g(x-\\tau)\\dd\\tau=(f*g)(x)$.",
+   "In basso il grafico di $f*g$ si disegna mentre $x$ avanza."
+  ],
+  "prova": [
+   "Trascina il punto in basso per scegliere x.",
+   "Con il mollificatore il gradino diventa una curva liscia: la convoluzione regolarizza."
+  ]
+ },
+ "indice": {
+  "cosa": [
+   "Il segmento arancione unisce $z_0$ al punto che percorre la curva; l'arco vicino a $z_0$ conta l'angolo accumulato.",
+   "Alla fine del giro l'angolo è un multiplo di $2\\pi$: il multiplo è l'indice $\\operatorname{Ind}_\\gamma(z_0)$.",
+   "Il colore di fondo indica l'indice di ogni regione."
+  ],
+  "prova": [
+   "Trascina z₀ dentro il cappio interno della lumaca: indice 2.",
+   "Portalo fuori dalla curva: indice 0.",
+   "Con l'otto le due metà hanno indice +1 e −1."
+  ]
+ },
+ "hessiana": {
+  "cosa": [
+   "Le linee sono le curve di livello di $q(x,y)=ax^2+2bxy+cy^2$; lo sfondo colora il segno di $q$.",
+   "Il segno di $\\det H=ac-b^2$ decide: ellissi se positivo (minimo o massimo), iperboli se negativo (sella).",
+   "Le rette colorate sono gli autovettori di H, cioè gli assi principali."
+  ],
+  "prova": [
+   "Premi ▶︎: b varia e vedi le ellissi aprirsi in iperboli quando det H passa per 0.",
+   "Metti a e c negativi: il minimo diventa un massimo."
+  ]
+ },
+ "coniche": {
+  "cosa": [
+   "Il punto rosso è il fuoco $F$, la linea tratteggiata la direttrice.",
+   "Il punto $P$ percorre la conica: il segmento arancione è $\\abs{PF}$, quello verde la distanza dalla direttrice.",
+   "Il loro rapporto è sempre l'eccentricità $e$."
+  ],
+  "prova": [
+   "Muovi e: 0 circonferenza, sotto 1 ellisse, 1 parabola, sopra 1 iperbole."
+  ]
+ },
+ "galton": {
+  "cosa": [
+   "Ogni pallina urta un chiodo per riga e va a destra o a sinistra con probabilità 1/2.",
+   "La casella finale conta i passi a destra: ha legge $\\mathrm{Bin}(n,\\frac12)$.",
+   "Con tante palline l'istogramma si avvicina alla curva normale viola."
+  ],
+  "prova": [
+   "Cambia il numero di righe e riparti.",
+   "All'inizio l'istogramma è irregolare: aspetta che arrivino centinaia di palline."
+  ]
+ },
+ "montecarlo": {
+  "cosa": [
+   "Si lanciano punti a caso nel quadrato unitario: arancioni se cadono nel quarto di cerchio, blu altrimenti.",
+   "La frazione di punti arancioni tende a $\\frac\\pi4$, quindi $4\\cdot$frazione stima $\\pi$.",
+   "A destra la stima al crescere di $n$: oscilla e si stabilizza attorno a $\\pi$ (legge dei grandi numeri)."
+  ],
+  "prova": [
+   "Ricomincia più volte: ogni volta il percorso della stima è diverso, ma l'errore si riduce come 1/√n."
+  ]
+ },
+ "proiettile": {
+  "cosa": [
+   "Il moto orizzontale e quello verticale sono indipendenti.",
+   "La freccia verde $v_x$ resta costante, quella arancione $v_y$ diminuisce di $g$ ogni secondo e cambia segno nel punto più alto.",
+   "La traiettoria è una parabola; il tratteggio grigio è il lancio a 45°."
+  ],
+  "prova": [
+   "Prova 30° e 60°: stessa gittata.",
+   "Porta l'angolo a 45° per la gittata massima."
+  ]
+ },
+ "interferenza": {
+  "cosa": [
+   "Due sorgenti in fase emettono onde circolari: arancione le creste, blu i ventri.",
+   "Dove si incontrano creste con creste l'onda si rinforza, dove creste incontrano ventri si annulla.",
+   "A destra l'intensità sullo schermo, $\\propto\\cos^2(\\pi\\Delta r/\\lambda)$."
+  ],
+  "prova": [
+   "Aumenta la distanza d: le frange si infittiscono.",
+   "Aumenta λ: si allargano."
+  ]
+ },
+ "eulero": {
+  "cosa": [
+   "La tratteggiata è la soluzione esatta, la spezzata blu il metodo di Eulero: da ogni punto si va avanti di $h$ lungo la tangente.",
+   "L'errore si accumula passo dopo passo.",
+   "La riga sotto confronta l'errore finale con passo h e h/2."
+  ],
+  "prova": [
+   "Riduci h: la spezzata si avvicina.",
+   "Attiva Heun: con lo stesso passo è molto più preciso (ordine 2)."
+  ]
+ },
+ "calore": {
+  "cosa": [
+   "La curva rossa è la temperatura $u(x,t)$ su una sbarra con gli estremi a $0$; la tratteggiata il dato iniziale.",
+   "La soluzione è una somma di modi $b_n e^{-n^2t}\\sin nx$; le barre in basso mostrano quanto pesa ciascun modo.",
+   "I modi alti si spengono quasi subito: gli spigoli si arrotondano e alla fine resta solo sin x."
+  ],
+  "prova": [
+   "Scegli i due picchi: si fondono in un'unica gobba.",
+   "Guarda le barre: la prima resta per ultima."
+  ]
+ },
+ "bisezione": {
+  "cosa": [
+   "La fascia verde è l'intervallo $[a_k,b_k]$ in cui $f$ cambia segno, quindi contiene una radice (teorema degli zeri).",
+   "A ogni passo si guarda il segno nel punto medio e si tiene la metà giusta.",
+   "Le barre verdi in basso mostrano gli intervalli: la lunghezza si dimezza, $\\frac{b-a}{2^k}$."
+  ],
+  "prova": [
+   "Conta quanti passi servono per tre cifre decimali esatte (circa 10)."
+  ]
+ }
+};
+  Object.keys(EX).forEach(function (k) { if (SC[k]) SC[k].explain = EX[k]; });
 })();

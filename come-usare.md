@@ -40,7 +40,7 @@ Viene collegata solo la **prima** occorrenza di ogni termine in ciascuna sezione
 
 ## Animazioni interattive
 
-Nei concetti che si capiscono meglio in movimento (gradiente, Lagrange, ritratti di fase, TLC, autovettori, …) la teoria contiene un riquadro **🎬** con un'animazione: **▶︎** la avvia, i cursori cambiano i parametri e i punti con l'alone si trascinano con il dito. Funzionano anche offline. L'elenco completo è nella pagina [🎬 Animazioni](animazioni.md).
+Nei concetti che si capiscono meglio in movimento (gradiente, Lagrange, ritratti di fase, TLC, autovettori, …) sotto il titolo della sezione c'è il pulsante **🎬 Animazione**: si apre a schermo intero con la spiegazione di cosa succede e cosa provare. **▶︎** la avvia, i cursori cambiano i parametri e i punti con l'alone si trascinano con il dito. Funzionano anche offline. L'elenco completo è nella pagina [🎬 Animazioni](animazioni.md).
 
 ## Riquadri disponibili
 
