@@ -614,6 +614,10 @@ Che la trasformazione sia un diffeomorfismo di classe C1 tra l'aperto dove vive 
 > [!NOTE]
 > **🎯 Parte III in 30 secondi.** Gli eventi di **coda** (che non dipendono da nessun numero finito di variabili) hanno probabilità $0$ o $1$ se le variabili sono indipendenti: **legge 0-1 di Kolmogorov**. Il **valore atteso** è l'integrale rispetto a $\mathbb P$; si calcola sulla legge (**trasporto**) e si scambia con i limiti grazie a **convergenza monotona**, **dominata** e **Fatou**. Le disuguaglianze di **Markov, Chebyshev, Jensen, Cauchy–Schwarz** sono gli attrezzi di base. In $L^2$ compaiono **covarianza** e **correlazione**; con **Paley–Zygmund** e **Kochen–Stone** si ottiene un Borel–Cantelli II senza indipendenza.
 
+**🎬 In movimento.** Se $X$ e $Y$ sono indipendenti con densità $f$ e $g$, la densità di $X + Y$ è $f * g$. Con due uniformi su $[0,1]$ si ottiene la densità triangolare su $[0,2]$.
+
+<div class="anim" id="anim-convoluzione-2" data-anim="convoluzione" data-preset="bb">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ## 10. Blocchi disgiunti e legge 0-1 di Kolmogorov
 
 📖 Lezione 7
@@ -1124,6 +1128,10 @@ Il minimo è esponenziale con tasso uguale alla somma dei tassi. L'indice che lo
 > [!NOTE]
 > **🎯 Parte V in 30 secondi.** La media empirica $\bar X_n = S_n / n$ di v.a. i.i.d. converge alla media vera: **in probabilità** (legge debole, basta Chebyshev con varianza finita) e **quasi certamente** (legge forte, Kolmogorov: basta $X \in L^1$). La forte implica la debole, non il viceversa. Le applicazioni delle slide: i polinomi di **Bernstein** (dimostrazione probabilistica di Weierstrass), il metodo **Monte Carlo** e **Glivenko–Cantelli** (la F.D.R. empirica converge uniformemente).
 
+**🎬 In movimento.** Nella tavola di Galton ogni pallina fa $n$ scelte indipendenti destra/sinistra: la casella finale ha legge $\mathrm{Bin}(n, \frac12)$ e l'istogramma si avvicina alla densità normale con la stessa media e varianza.
+
+<div class="anim" id="anim-galton" data-anim="galton">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ## 19. Legge debole e legge forte
 
 📖 Lezione 13 (Williams, cap. 7)
@@ -1161,7 +1169,7 @@ quindi la serie $\sum_n (S_n/n)^4$ è finita q.c. e il suo termine generale tend
 
 **🎬 In movimento.** Otto traiettorie indipendenti della media empirica $\bar X_n$ (asse orizzontale in scala logaritmica). Al crescere di $n$ entrano tutte nella fascia $\mu \pm \varepsilon$ e ci restano, come dice la legge forte. Con la legge di Cauchy, dove $\mathbb E\abs{X} = \infty$, le medie continuano a saltare.
 
-<div class="anim" data-anim="lgn" data-preset="moneta"></div>
+<div class="anim" id="anim-lgn" data-anim="lgn" data-preset="moneta">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!TIP]
 > **Intuizione:** la debole dice "per $n$ grande fissato, è improbabile essere lontani da $\mu$"; la forte dice "**quasi ogni** traiettoria prima o poi entra nella fascia attorno a $\mu$ e non ne esce più". La forte è un'affermazione su tutta la successione, la debole su ogni singolo $n$.
@@ -1230,6 +1238,10 @@ Perché la stima di Chebyshev usa la varianza della binomiale divisa per n al qu
 ---
 > [!NOTE]
 > **🎯 Parte VI in 30 secondi.** La **matrice di covarianza** $V$ di un vettore è simmetrica e semidefinita positiva, e ogni tale matrice è realizzabile. Un vettore è **normale** $N(\mu, V)$ se la sua MGF è $e^{\langle t, \mu\rangle + \frac12 \langle t, Vt\rangle}$: equivalentemente $X = V^{1/2}Z + \mu$ con $Z$ normale standard. Ha densità solo se $V$ è invertibile. Le trasformazioni affini restano normali, e per i vettori normali **scorrelato equivale a indipendente**. Proiettando una normale standard su sottospazi ortogonali si ottengono pezzi indipendenti con norme $\chi^2$: è il **teorema di Cochran**, da cui la $t$ di Student e gli intervalli di confidenza.
+
+**🎬 In movimento.** I punti uniformi nel quadrato cadono nel quarto di cerchio con probabilità $\frac{\pi}{4}$: la frequenza osservata, moltiplicata per $4$, converge a $\pi$ per la legge forte, con errore dell'ordine di $\frac{1}{\sqrt n}$.
+
+<div class="anim" id="anim-montecarlo" data-anim="montecarlo">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ## 21. Matrice di covarianza
 
@@ -1326,6 +1338,10 @@ $$AVA^T = \begin{pmatrix}1 & 1 \\ 1 & -1\end{pmatrix}\begin{pmatrix}4 & 1 \\ 1 &
 Quindi $Y \sim N\big((0,2)^T, \begin{pmatrix}8 & 2 \\ 2 & 4\end{pmatrix}\big)$. Verifica veloce: $\mathrm{Cov}(Y_1, Y_2) = \mathrm{Var}X_1 - \mathrm{Var}X_2 = 4 - 2 = 2$. Siccome la covarianza è $\ne 0$, $Y_1$ e $Y_2$ **non** sono indipendenti. $\square$
 
 </details>
+
+**🎬 In movimento.** Campioni di un vettore normale con correlazione $\rho$: le ellissi di concentrazione, gli assi principali (autovettori di $\Sigma$) e la retta $\mathbb E[Y\mid X]$.
+
+<div class="anim" id="anim-normale2d" data-anim="normale2d" data-preset="0.7">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 
@@ -1567,7 +1583,7 @@ Il limite è la funzione caratteristica di $N(0,1)$, continua in $0$: si conclud
 
 **🎬 In movimento.** Ogni campione è una somma di $n$ variabili i.i.d. standardizzata, $Z_n = \frac{S_n - n\mu}{\sigma\sqrt n}$. Con $n = 1$ l'istogramma è la legge di partenza (asimmetrica per l'esponenziale, discreta per la Bernoulli); aumentando $n$ si avvicina alla densità $N(0,1)$ e la distanza $\sup_z\abs{F_{Z_n}(z) - \Phi(z)}$ scende.
 
-<div class="anim" data-anim="tlc" data-preset="expo"></div>
+<div class="anim" id="anim-tlc" data-anim="tlc" data-preset="expo">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!THM]
 > **TLC di Lindeberg.** Per ogni $n$ siano $X_{n,1}, \dots, X_{n,n}$ indipendenti con $\mathbb E[X_{n,k}] = 0$, $\sigma_{n,k}^2 = \mathbb E[X_{n,k}^2] < \infty$ e $s_n^2 = \sum_k \sigma_{n,k}^2 > 0$. Se vale la **condizione di Lindeberg**

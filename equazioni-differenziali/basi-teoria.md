@@ -93,7 +93,7 @@ Per il teorema delle contrazioni (Banach–Caccioppoli) $T$ ha un unico punto fi
 
 **🎬 In movimento.** Le iterate di Picard $y_{k+1}(t) = y_0 + \int_{t_0}^t f(s, y_k(s))\dd s$ partono dalla costante $y_0$ e si avvicinano alla soluzione (tratteggiata). Con $y' = y$ sono i polinomi di Taylor di $e^t$. Con $y' = y^2$ la convergenza avviene solo vicino a $t_0 = 0$: la soluzione $\frac{1}{1-t}$ esplode in $t = 1$, ed è per questo che il teorema è **locale**.
 
-<div class="anim" data-anim="picard" data-preset="exp"></div>
+<div class="anim" id="anim-picard" data-anim="picard" data-preset="exp">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!WARNING]
 > **Attenzione:** il teorema è **locale**. $\delta$ può essere molto piccolo, e la soluzione può non esistere per tutti i tempi anche se $f$ è $C^\infty$ su tutto $\R^2$: vedi $y' = y^2$ in [sezione 4](#_4-soluzioni-massimali-e-prolungamento).
@@ -337,7 +337,7 @@ Per $\vec y\,{}' = A\vec y$ con $A\in\R^{2\times2}$, posti $\tau = \operatorname
 
 **🎬 In movimento.** Le scie blu sono soluzioni che scorrono lungo il campo; tocca un punto per tracciare la sua orbita. Per i sistemi lineari la scena mostra $\operatorname{tr}A$, $\det A$, gli autovalori e la classificazione; con **scegli A** puoi muovere i coefficienti e vedere il passaggio da nodo a fuoco a centro.
 
-<div class="anim" data-anim="ritratto-fase" data-preset="sella"></div>
+<div class="anim" id="anim-ritratto-fase" data-anim="ritratto-fase" data-preset="sella">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!TIP]
 > **Verso di rotazione** di un fuoco o centro: guarda il segno della componente $y'$ nel punto $(1, 0)$, cioè $a_{21}$. Se $a_{21} > 0$ le orbite girano in senso **antiorario**.
@@ -418,13 +418,17 @@ $$a\,u_{xx} + 2b\,u_{xy} + c\,u_{yy} + (\text{termini di ordine} \le 1) = 0.$$
 
 **🎬 In movimento.** Con velocità iniziale nulla la formula di d'Alembert dà $u = \frac12[\varphi(x-ct) + \varphi(x+ct)]$: il profilo iniziale si divide in due metà che viaggiano in versi opposti lungo le caratteristiche $x \pm ct = \text{cost}$.
 
-<div class="anim" data-anim="dalembert" data-preset="inf"></div>
+<div class="anim" id="anim-dalembert" data-anim="dalembert" data-preset="inf">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!NOTE]
 > **Soluzione fondamentale del calore** su $\R$: $\Phi(x, t) = \dfrac{1}{\sqrt{4\pi t}}e^{-x^2/(4t)}$, e $u = \Phi(\cdot, t) * g$. Il calore ha velocità di propagazione **infinita** e regolarizza istantaneamente il dato; le onde hanno velocità finita $c$ e trasportano le singolarità.
 
 > [!WARNING]
 > **Attenzione:** nella separazione delle variabili i modi alti decadono come $e^{-k^2t}$: per $t$ grande domina il primo modo, $u\approx b_1e^{-t}\sin x$. Nelle onde invece i modi non decadono: oscillano come $\cos(kct)$ e $\sin(kct)$.
+
+**🎬 In movimento (calore).** Al contrario delle onde, nell'equazione del calore il dato non viaggia: si smussa e decade. I modi alti spariscono per primi.
+
+<div class="anim" id="anim-calore" data-anim="calore" data-preset="due">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 
@@ -831,7 +835,7 @@ $\frac{x'}{x} = h - ay$; integrando su un periodo, $\ln x(T) - \ln x(0) = 0 = hT
 
 **🎬 In movimento.** Le orbite attorno all'equilibrio $(1,1)$ sono chiuse, perché sono curve di livello dell'integrale primo: prede e predatori oscillano periodicamente, con i predatori in ritardo di fase.
 
-<div class="anim" data-anim="ritratto-fase" data-preset="lv"></div>
+<div class="anim" id="anim-ritratto-fase-2" data-anim="ritratto-fase" data-preset="lv">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!TIP]
 > **Intuizione (principio di Volterra):** se si aggiunge una pesca $-\varepsilon x$ e $-\varepsilon y$, le medie diventano $\frac{k + \varepsilon}{b}$ per le prede e $\frac{h - \varepsilon}{a}$ per i predatori: una pesca moderata **favorisce le prede**. È l'osservazione sui pesci dell'Adriatico che diede origine al modello.

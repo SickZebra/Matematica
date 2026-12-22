@@ -188,7 +188,7 @@ La dimostrazione è un'applicazione immediata del [teorema di Lagrange](#_6-late
 
 **🎬 In movimento.** In $\Z_n$ il sottogruppo $H = \langle a\rangle$ si ottiene sommando $a$ finché si torna a $0$ (il poligono blu); poi i laterali $H, 1+H, \dots$ si colorano uno alla volta. Sono tutti grandi quanto $H$ e non si sovrappongono: è la dimostrazione del teorema di Lagrange vista dall'alto.
 
-<div class="anim" data-anim="laterali" data-preset="12"></div>
+<div class="anim" id="anim-laterali" data-anim="laterali" data-preset="12">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!WARNING]
 > **Attenzione:** il viceversa di Lagrange è **falso**. $A_4$ ha ordine $12$ ma non ha sottogruppi di ordine $6$. Per i primi il viceversa vale parzialmente: vedi [Cauchy e Sylow](#_11-teoremi-di-sylow).
@@ -255,6 +255,10 @@ La dimostrazione è un'applicazione immediata del [teorema di Lagrange](#_6-late
 
 > [!NOTE]
 > **Teorema di Cayley.** Ogni gruppo di ordine $n$ è isomorfo a un sottogruppo di $S_n$ (tramite l'azione per moltiplicazione a sinistra su se stesso). $A_n$ è **semplice** per $n \ge 5$.
+
+**🎬 In movimento.** I gettoni seguono le frecce $i\to\sigma(i)$: ogni ciclo gira per conto suo e tutti tornano a casa dopo l'$\operatorname{mcm}$ delle lunghezze dei cicli, cioè l'ordine di $\sigma$.
+
+<div class="anim" id="anim-permutazioni" data-anim="permutazioni" data-preset="a">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 

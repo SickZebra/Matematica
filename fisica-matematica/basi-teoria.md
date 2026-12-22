@@ -368,7 +368,7 @@ $$
 
 **🎬 In movimento.** Il ritratto di fase del pendolo $\ddot x = -\sin x$: attorno ai minimi del potenziale $(2k\pi, 0)$ le orbite sono chiuse (stabilità secondo Lyapunov, piccole oscillazioni), attorno ai massimi $((2k+1)\pi, 0)$ c'è una sella (instabile).
 
-<div class="anim" data-anim="ritratto-fase" data-preset="pendolo"></div>
+<div class="anim" id="anim-ritratto-fase-3" data-anim="ritratto-fase" data-preset="pendolo">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!WARNING]
 > **Attenzione:** la linearizzazione decide la stabilità solo se $B$ è definita positiva (minimo non degenere). Se $\nabla^2V$ ha autovalori nulli servono i termini di ordine superiore.
@@ -412,7 +412,7 @@ con $a_n$ coefficienti di Fourier in seni di $f$ e $b_n\omega_n$ quelli di $g$. 
 
 **🎬 In movimento.** Sulla corda infinita il dato iniziale si divide in due onde che viaggiano in versi opposti. Con gli estremi fissi si usa l'estensione dispari e $2\ell$-periodica del dato: arrivata a un estremo, ogni onda torna indietro **capovolta**.
 
-<div class="anim" data-anim="dalembert" data-preset="fix"></div>
+<div class="anim" id="anim-dalembert-2" data-anim="dalembert" data-preset="fix">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 
@@ -446,6 +446,10 @@ $$
 
 > [!TIP]
 > **Intuizione:** al contrario delle onde, il calore ha **velocità di propagazione infinita** (un dato a supporto compatto rende $u>0$ ovunque per ogni $t>0$) ed è **irreversibile**: liscia istantaneamente i dati, e il problema all'indietro nel tempo è mal posto.
+
+**🎬 In movimento.** La soluzione per serie di Fourier: ogni modo $\sin nx$ si smorza come $e^{-n^2 t}$. Il gradino iniziale si arrotonda istantaneamente (effetto regolarizzante) e per tempi lunghi resta solo il primo modo.
+
+<div class="anim" id="anim-calore-2" data-anim="calore" data-preset="grad">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 

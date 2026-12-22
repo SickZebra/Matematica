@@ -328,7 +328,7 @@ No. Le curve lipschitziane e quelle $C^1$ sì (📖 Teor. 1.3.5–1.3.6), ma ci 
 
 **🎬 In movimento.** Il punto si avvicina all'origine lungo una retta di angolo $\theta$ o lungo una parabola $y = kx^2$. Per $\frac{xy}{x^2+y^2}$ il valore limite cambia con $\theta$ (vale $\frac12\sin 2\theta$), quindi il limite non esiste; per $\frac{x^2y}{x^4+y^2}$ tutte le rette danno $0$ ma la parabola $y = x^2$ dà $\frac12$; per $\frac{x^2y}{x^2+y^2}$ ogni cammino dà $0$, e infatti $\abs{f} \le \abs{y}$.
 
-<div class="anim" data-anim="limite-direzioni" data-preset="a"></div>
+<div class="anim" id="anim-limite-direzioni" data-anim="limite-direzioni" data-preset="a">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!WARNING]
 > **Attenzione:** le rette non bastano. Per $h(x,y) = \dfrac{x^2y}{x^4 + y^2}$ il limite lungo ogni retta per l'origine è $0$, ma lungo $y = x^2$ vale $\tfrac12$. In polari: $h = \dfrac{\rho\cos^2\theta\sin\theta}{\rho^2\cos^4\theta + \sin^2\theta}$, e per $\theta$ vicino a $0$ il denominatore è piccolo: la maggiorazione **non** è uniforme in $\theta$. Il teorema ponte chiede *tutte* le curve, non solo le rette.
@@ -469,7 +469,7 @@ Vicino alla sella i livelli sono simili a iperboli, e il livello della sella è 
 
 **🎬 In movimento.** Trascina $P$ e guarda la freccia blu $\nabla f(P)$: è sempre perpendicolare alla curva di livello che passa per $P$. Mentre la direzione $v$ ruota, il segmento verde è la proiezione del gradiente su $v$, cioè $f_v(P) = \langle \nabla f(P), v\rangle$: massimo quando $v$ è parallelo al gradiente, nullo quando $v$ è tangente alla curva di livello.
 
-<div class="anim" data-anim="gradiente" data-preset="ell"></div>
+<div class="anim" id="anim-gradiente" data-anim="gradiente" data-preset="ell">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!WARNING]
 > **Attenzione:** la formula del gradiente può valere senza che $f$ sia differenziabile (📖 Oss. 3.1.24). Non è un test di differenziabilità: lo è solo al contrario (se fallisce, $f$ non è differenziabile).
@@ -659,6 +659,10 @@ che è $> 0$ per $0 < \norm{h}$ abbastanza piccolo. $\square$
 > 3. per **max e min assoluti su un compatto** (Weierstrass): punti critici interni, poi il bordo (parametrizzato o con [Lagrange](#_16-moltiplicatori-di-lagrange)), poi confronta i valori.
 
 **Esempio.** $f(x,y) = x^3 - 3x + y^2$. $Df = (3x^2 - 3,\ 2y) = 0$ dà $(\pm1, 0)$. $D^2 f = \begin{pmatrix} 6x & 0 \\ 0 & 2\end{pmatrix}$: in $(1,0)$ il determinante è $12 > 0$ con $f_{xx} = 6 > 0$, minimo; in $(-1,0)$ è $-12 < 0$, sella.
+
+**🎬 In movimento.** Le curve di livello della forma quadratica $q(h) = \langle H h, h\rangle$ che approssima $f(x_0 + h) - f(x_0)$ in un punto critico. Con $\det H > 0$ sono ellissi (minimo o massimo), con $\det H < 0$ iperboli (sella); a $\det H = 0$ il test non decide.
+
+<div class="anim" id="anim-hessiana" data-anim="hessiana">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 
@@ -851,6 +855,10 @@ Il segno di $g''$ dice se la curva di livello è convessa o concava vicino a $x_
 > [!WARNING]
 > **Attenzione:** se $f_y(x_0, y_0) = 0$ Dini non si applica, ma la conclusione **può** valere lo stesso o no. $f(x,y) = y^3 - x$ ha $f_y(0,0) = 0$ eppure $y = x^{1/3}$ è una funzione (solo non derivabile in $0$); $f(x,y) = y^2 - x$ invece non si esplicita in $y$ vicino a $(0,0)$.
 
+**🎬 In movimento.** Il punto $P$ scorre sulla curva $F=0$: dove $\partial_y F(P)\neq 0$ compare il rettangolo in cui la curva è il grafico di una $y=g(x)$, con pendenza $g'(x_0)=-\frac{\partial_x F}{\partial_y F}$. Dove la tangente diventa verticale il rettangolo si chiude.
+
+<div class="anim" id="anim-implicita" data-anim="implicita" data-preset="cer">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 15. Varietà, spazio tangente e spazio normale
@@ -924,7 +932,7 @@ Dunque $Df(x_0) \perp T_\Sigma(x_0)$, cioè $Df(x_0) \in N_\Sigma(x_0) = \operat
 
 **🎬 In movimento.** È l'esempio appena svolto: il punto percorre il vincolo $x^2 + y^2 = 1$ e si ferma nei punti in cui $\nabla f$ e $\nabla g$ sono paralleli. Proprio lì la curva di livello di $f$ (in viola scuro) è tangente al cerchio, e nel grafico in basso $\varphi \mapsto f(\cos\varphi, \sin\varphi)$ ha un massimo o un minimo.
 
-<div class="anim" data-anim="lagrange" data-preset="xy"></div>
+<div class="anim" id="anim-lagrange" data-anim="lagrange" data-preset="xy">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ### ✅ Verifica veloce – Capitolo 4
 
@@ -1182,7 +1190,7 @@ Per la [derivata delle restrizioni](#_8-formula-del-gradiente-e-differenziale-to
 
 **🎬 In movimento.** Il punto percorre la curva e accumula il lavoro $\int_\gamma F\cdot\dd\gamma$. Con il campo conservativo i due cammini da $A$ a $B$ danno lo stesso valore $U(B) - U(A) = \tfrac12$ e la circonferenza dà $0$; con il campo $(-y, x)$ il quarto di cerchio dà $\frac{\pi}{2}$ e la spezzata $2$, quindi quel campo non è conservativo.
 
-<div class="anim" data-anim="lavoro" data-preset="con"></div>
+<div class="anim" id="anim-lavoro" data-anim="lavoro" data-preset="con">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 
@@ -1252,7 +1260,7 @@ dove si è usata la chiusura $\partial_j A_i = \partial_i A_j$. L'integranda è 
 
 **🎬 In movimento.** Il vortice $\omega = \frac{-y\dd x + x\dd y}{x^2+y^2}$ è chiuso ma non esatto in $\R^2\setminus\{0\}$: sulla circonferenza attorno all'origine il lavoro vale $2\pi \ne 0$. Invece da $A$ a $B$ il quarto di cerchio e la spezzata danno lo stesso valore $\frac{\pi}{2}$, perché le due curve sono omotope in una regione che non contiene l'origine.
 
-<div class="anim" data-anim="lavoro" data-preset="vor" data-curva="cer"></div>
+<div class="anim" id="anim-lavoro-2" data-anim="lavoro" data-preset="vor" data-curva="cer">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ### ✅ Verifica veloce – Capitolo 6
 
@@ -1337,6 +1345,10 @@ La dispensa del corso arriva allo stesso risultato con la sostituzione $t = y/x$
 
 </details>
 
+**🎬 In movimento.** Una fetta alla volta: su ogni segmento verticale (o orizzontale) si integra in una sola variabile, e sommando le fette si ottiene l'integrale doppio. Nei due ordini il risultato è lo stesso.
+
+<div class="anim" id="anim-fubini" data-anim="fubini" data-preset="par">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 23. Cambiamento di variabili e simmetrie
@@ -1372,7 +1384,7 @@ $$
 
 **🎬 In movimento.** Il rettangolo $[0, R]\times[0, 2\pi]$ del piano $(\rho, \theta)$ si deforma nel disco. Le celle hanno tutte la stessa area $\Delta\rho\,\Delta\theta$ nel rettangolo, ma la loro immagine ha area $\rho_m\,\Delta\rho\,\Delta\theta$: più ci si allontana dall'origine, più la cella si allarga. È il fattore $\abs{\det D\Phi} = \rho$.
 
-<div class="anim" data-anim="polari"></div>
+<div class="anim" id="anim-polari" data-anim="polari">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!WARNING]
 > **Attenzione:** l'errore più frequente all'esame è dimenticare il fattore $\rho$: in polari $\dd x\dd y = \rho\dd\rho\dd\theta$, sempre. E controlla che $\Phi$ sia iniettiva: con $\theta \in [0, 4\pi]$ conteresti il disco due volte.
@@ -1477,6 +1489,10 @@ Per esempio $\int x\dd y$, oppure $-\int y\dd x$, oppure la media $\tfrac12\int(
 > [!NOTE]
 > **🎯 Capitolo 8 in 30 secondi.** Si integra in $\C$ lungo curve: $\int_\gamma f(z)\dd z$. Il fatto centrale è **Cauchy–Goursat**: l'integrale di una olomorfa su un bordo è zero. Da qui la **formula di Cauchy**, che ricostruisce $f$ dentro un disco dai valori sul bordo, e una cascata di conseguenze: olomorfa $\Rightarrow$ analitica, **Liouville**, **teorema fondamentale dell'algebra**. Attorno a una singolarità isolata $f$ ha uno **sviluppo di Laurent**; il coefficiente $c_{-1}$ è il **residuo**, e il **teorema dei residui** trasforma integrali (anche reali, impossibili con le primitive) in somme di residui.
 
+**🎬 In movimento.** Il rettangolo viene diviso in celle: ogni cella ha una piccola circolazione $\approx \operatorname{rot}F\cdot$ area, i lati interni si cancellano a coppie e resta solo il bordo. È il cuore della formula di Gauss–Green.
+
+<div class="anim" id="anim-gauss-green" data-anim="gauss-green" data-preset="vor">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ## 25. Integrale complesso e indice di avvolgimento
 
 📖 Dispense §8.1 (e §1.4 per le curve in $\C$)
@@ -1505,6 +1521,10 @@ Per $k \ne -1$ l'integranda $e^{i(k+1)t}$ ha media nulla su un periodo; per $k =
 
 > [!TIP]
 > **Intuizione:** $\frac{\dd\zeta}{\zeta - z}$ è il differenziale di $\log(\zeta - z) = \ln\abs{\zeta - z} + i\arg(\zeta - z)$. Lungo una curva chiusa la parte $\ln\abs{\cdot}$ torna al valore iniziale, mentre l'argomento aumenta di $2\pi$ per ogni giro: dividendo per $2\pi i$ si contano i giri. È la versione complessa della [forma dell'angolo](#_21-forme-chiuse-rotore-e-omotopia).
+
+**🎬 In movimento.** Il segmento arancione unisce $z_0$ al punto che percorre la curva: l'indice è il numero di giri completi che compie. Trascina $z_0$ nelle diverse regioni: l'indice è costante su ogni componente connessa del complementare della curva e vale $0$ in quella illimitata.
+
+<div class="anim" id="anim-indice" data-anim="indice" data-preset="lim">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 

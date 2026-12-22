@@ -280,6 +280,10 @@ La successione è di Cauchy e converge a un $x^*$. $T$ è continua, quindi $Tx^*
 > [!TIP]
 > **Intuizione:** l'equivalenza omotopica permette di "schiacciare" e "allargare", ma non di strappare o incollare. Un disco, una palla e $\R^n$ sono indistinguibili per l'omotopia; un cerchio e una corona circolare pure.
 
+**🎬 In movimento.** Un laccio si deforma con continuità in un altro nel piano bucato. Se a metà strada dovrebbe attraversare il buco, l'omotopia non esiste: lo dice l'indice di avvolgimento.
+
+<div class="anim" id="anim-omotopia" data-anim="omotopia" data-preset="contr">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 11. Gruppo fondamentale
@@ -343,7 +347,7 @@ Esempi: $p:\R\to S^1$, $t\mapsto e^{2\pi it}$; $z\mapsto z^n$ su $S^1$; $S^n\to\
 
 **🎬 In movimento.** Il laccio $\gamma$ su $S^1$ (arancione) si solleva in modo unico a un cammino $\tilde\gamma$ sull'elica $\R$ (blu) che parte da $0$. Il punto d'arrivo $\tilde\gamma(1)$ sta nella fibra $p^{-1}(1) = \Z$ ed è il numero di giri: è l'isomorfismo $\pi_1(S^1) \cong \Z$.
 
-<div class="anim" data-anim="rivestimento" data-preset="g1"></div>
+<div class="anim" id="anim-rivestimento" data-anim="rivestimento" data-preset="g1">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 **Dimostrazione.** Uso il rivestimento $p:\R\to S^1$, $p(t)=e^{2\pi it}$, con $p^{-1}(1)=\Z$.
 

@@ -193,6 +193,10 @@ per la [continuità dal basso](#_1-sigma-algebre-e-misure) applicata alla misura
 > [!WARNING]
 > **Attenzione:** la disuguaglianza di Fatou può essere stretta. Con $f_n = n\,\chi_{(0,1/n)}$ su $\R$: $f_n\to0$ ovunque, ma $\int f_n = 1$ per ogni $n$. La massa "scappa" concentrandosi.
 
+**🎬 In movimento.** Le funzioni semplici $s_n$ arrotondano $f$ per difetto ai multipli di $2^{-n}$: crescono con $n$ e i loro integrali salgono fino a $\int f$, come dice il teorema.
+
+<div class="anim" id="anim-monotona" data-anim="monotona" data-preset="sin">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 7. Convergenza dominata
@@ -237,7 +241,7 @@ Poiché $\int2g < \infty$, si semplifica: $\limsup\int\abs{f_n - f}\le0$. $\squa
 
 **🎬 In movimento.** Riemann suddivide il **dominio** in intervalli; Lebesgue suddivide i **valori** in strati e misura gli insiemi $\{f \ge y\}$ (è la funzione semplice $\varphi_n$ della costruzione dell'integrale). Per una funzione continua le due approssimazioni tendono allo stesso numero, $\int_0^1 f = 0{,}55$.
 
-<div class="anim" data-anim="lebesgue" data-preset="leb"></div>
+<div class="anim" id="anim-lebesgue" data-anim="lebesgue" data-preset="leb">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!WARNING]
 > **Attenzione – integrali impropri.** $\int_0^\infty\frac{\sin x}{x}\dd x$ converge come integrale improprio di Riemann (vale $\pi/2$), ma $\frac{\sin x}{x}\notin L^1(0,\infty)$, perché $\int_0^\infty\frac{\abs{\sin x}}{x} = +\infty$. Per le funzioni positive, invece, improprio di Riemann e Lebesgue coincidono (per Beppo Levi).
@@ -349,6 +353,10 @@ Nella macchina da scrivere gli intervalli scorrono su $[0,1]$ restringendosi: og
 > [!THM]
 > **Teorema di Egorov.** Se $\mu(X) < \infty$ e $f_n\to f$ q.o. (con $f$ finita q.o.), per ogni $\delta > 0$ esiste $E$ con $\mu(X\setminus E) < \delta$ su cui $f_n\to f$ uniformemente.
 
+**🎬 In movimento.** I quattro controesempi classici: la successione che va a $0$ ovunque ma con integrale $1$ (fuga in altezza e fuga all'infinito), la macchina da scrivere che va a $0$ in $L^1$ e in misura ma in nessun punto, e $x^n$ che converge puntualmente ma non uniformemente. Trascina $x_0$ e guarda la successione dei valori $f_n(x_0)$.
+
+<div class="anim" id="anim-convergenza" data-anim="convergenza" data-preset="mac">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 13. Spazi di Hilbert e proiezione
@@ -396,6 +404,10 @@ e l'ultimo termine è $\ge4d^2$ per la convessità. Quindi $(y_n)$ è di Cauchy;
 
 > [!WARNING]
 > **Attenzione:** convergenza in $L^2$ non è convergenza puntuale. Per $f\in L^2$ la serie converge q.o. (teorema di Carleson, molto profondo), ma per $f$ solo continua può divergere in qualche punto.
+
+**🎬 In movimento.** Le somme parziali $S_N f$ della serie di Fourier rispetto al sistema ortonormale trigonometrico. L'errore $\norm{f - S_N f}_{L^2}^2$ scende a zero, come garantisce l'identità di Parseval, ma per l'onda quadra la convergenza non è uniforme: vicino ai salti resta un picco di circa il $9\%$ (fenomeno di Gibbs).
+
+<div class="anim" id="anim-fourier" data-anim="fourier" data-preset="quad">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 
@@ -533,6 +545,10 @@ Quindi l'integrale interno è finito per quasi ogni $x$, e $\norm{f*g}_1\le\norm
 
 > [!TIP]
 > **Strategia di attacco per calcolare $\chi_{(a,b)}*g$:** vale $(\chi_{(a,b)}*g)(x) = \int_{x-b}^{x-a}g(u)\dd u$. Si spezza in casi secondo la posizione dell'intervallo $(x - b, x - a)$ rispetto ai punti in cui cambia la formula di $g$ (per $e^{-\abs u}$, il punto $u = 0$).
+
+**🎬 In movimento.** Per calcolare $(f*g)(x)$ si ribalta $g$, la si trasla di $x$ e si integra il prodotto con $f$. Con il mollificatore si vede l'effetto regolarizzante: il gradino diventa una funzione liscia.
+
+<div class="anim" id="anim-convoluzione" data-anim="convoluzione" data-preset="mol">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ## A3. Proiezioni su convessi chiusi: le ricette
 

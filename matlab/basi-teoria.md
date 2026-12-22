@@ -416,6 +416,10 @@ end
 
 Convergenza **lineare** con fattore $\tfrac12$: si guadagna una cifra decimale ogni $\log_2 10 \approx 3{,}3$ passi. Lenta ma **sempre** convergente.
 
+**🎬 In movimento.** A ogni passo si tiene la metà dell'intervallo in cui $f$ cambia segno (teorema degli zeri): l'ampiezza si dimezza, quindi servono circa $\log_2\frac{b-a}{\varepsilon}$ passi per la precisione $\varepsilon$.
+
+<div class="anim" id="anim-bisezione" data-anim="bisezione" data-preset="cub">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ### 11.2 Metodo di Newton
 
 > [!DEF]
@@ -440,7 +444,7 @@ Con $x_k \to \alpha$ anche $\xi_k \to \alpha$, e per continuità si ottiene il l
 
 **🎬 In movimento.** A ogni passo si traccia la tangente in $(x_k, f(x_k))$ e la si segue fino all'asse $x$. Nella tabella guarda $\abs{x_k - x_{k-1}}$: vicino alla radice il numero di cifre esatte circa raddoppia a ogni passo (convergenza quadratica). Con $\arctan x$ e $\abs{x_0} > 1{,}39$ le iterate si allontanano.
 
-<div class="anim" data-anim="newton" data-preset="cub"></div>
+<div class="anim" id="anim-newton" data-anim="newton" data-preset="cub">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 > [!WARNING]
 > **Attenzione:** se la radice è **multipla** ($f'(\alpha) = 0$) Newton converge solo linearmente. Criteri di arresto: $\abs{x_{k+1} - x_k} < \text{tol}$ **e** un numero massimo di iterazioni.
@@ -479,6 +483,10 @@ T = h * (sum(f(x)) - (f(a) + f(b))/2);   % trapezi vettorizzato
 T2 = trapz(x, f(x));                      % stessa cosa, predefinita
 I = integral(f, a, b);                    % adattiva, precisione ~1e-10
 ```
+
+**🎬 In movimento.** Punto medio, trapezi e Simpson a confronto sulla stessa funzione: l'area azzurra è quella calcolata, e dimezzando il passo l'errore cala di $4$ o di $16$ volte.
+
+<div class="anim" id="anim-quadratura" data-anim="quadratura" data-preset="sin">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 
@@ -525,3 +533,7 @@ plot(t, Y(:,1))        % posizione: ogni colonna di Y è una componente
 
 > [!TIP]
 > **Verifica:** quando conosci la soluzione esatta, disegna l'errore con `semilogy(t, abs(y - yesatta))`. Per Eulero, dimezzando $h$ l'errore al tempo finale deve circa dimezzarsi (ordine 1).
+
+**🎬 In movimento.** Il metodo di Eulero segue la tangente per un passo $h$ alla volta. L'errore finale è circa proporzionale a $h$ (ordine $1$): dimezzando $h$ si dimezza. Il metodo di Heun, che media due pendenze, ha errore proporzionale a $h^2$.
+
+<div class="anim" id="anim-eulero" data-anim="eulero" data-preset="exp">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>

@@ -268,10 +268,12 @@
     S.P = palette();
     host.innerHTML = '';
     host.classList.add('anim-ready', 'rif-skip');
-    var head = el('div', 'anim-head');
-    head.appendChild(el('span', 'anim-badge', '🎬'));
-    head.appendChild(el('span', 'anim-title', host.getAttribute('data-titolo') || scene.title));
-    host.appendChild(head);
+    if (!host.hasAttribute('data-senza-titolo')) {
+      var head = el('div', 'anim-head');
+      head.appendChild(el('span', 'anim-badge', '🎬'));
+      head.appendChild(el('span', 'anim-title', host.getAttribute('data-titolo') || scene.title));
+      host.appendChild(head);
+    }
     S.box = el('div', 'anim-canvas');
     S.canvas = el('canvas');
     S.canvas.setAttribute('role', 'img');
@@ -281,6 +283,8 @@
     S.hint = el('div', 'anim-hint');
     S.ctrl = el('div', 'anim-controls');
     S.out = el('div', 'anim-readout');
+    S.leg = el('div', 'anim-legend');
+    host.appendChild(S.leg);
     host.appendChild(S.ctrl);
     host.appendChild(S.out);
     S.ctx = S.canvas.getContext('2d');
@@ -301,7 +305,9 @@
       rb.addEventListener('click', function () { S.t = 0; S.holdT = 0; S.reset(); S.redraw(); });
       S.ctrl.insertBefore(rb, S.playBtn ? S.playBtn.nextSibling : S.ctrl.firstChild);
     }
-    if (S.hintText) { S.hint.textContent = S.hintText; host.insertBefore(S.hint, S.ctrl); }
+    if (S.hintText) { S.hint.textContent = S.hintText; host.insertBefore(S.hint, S.leg); }
+    S.legendItems = S.legendItems || scene.legend || null;
+    S.drawLegend();
     if (!S.ctrl.children.length) S.ctrl.style.display = 'none';
 
     S.bindPointer();
@@ -318,6 +324,27 @@
     S.redraw();
   }
   var SP = Stage.prototype;
+  // Legenda: [[colore, tipo, etichetta], ...]; colore = chiave della tavolozza (blue, orange, …),
+// tipo = arrow | line | dash | dot | area | ring | grad (sfondo blu→arancione); etichetta con $LaTeX$
+SP.legend = function (items) { this.legendItems = items; this.drawLegend(); };
+  SP.drawLegend = function () {
+    var S = this, items = S.legendItems, P = palette();
+    S.legDark = P.dark;
+    if (!S.leg) return;
+    if (!items || !items.length) { S.leg.style.display = 'none'; return; }
+    S.leg.style.display = '';
+    S.leg.innerHTML = '<span class="anim-legend-title">Legenda</span>' + items.map(function (it) {
+      var c = P[it[0]] || it[0], t = it[1], sw;
+      if (t === 'arrow') sw = '<line x1="2" y1="8" x2="19" y2="8" stroke="' + c + '" stroke-width="2.5"/><path d="M17 3 L24 8 L17 13 Z" fill="' + c + '"/>';
+      else if (t === 'dash') sw = '<line x1="2" y1="8" x2="24" y2="8" stroke="' + c + '" stroke-width="2.5" stroke-dasharray="5 3"/>';
+      else if (t === 'dot') sw = '<circle cx="13" cy="8" r="5" fill="' + c + '"/>';
+      else if (t === 'ring') sw = '<circle cx="13" cy="8" r="5" fill="' + P.bg + '" stroke="' + c + '" stroke-width="2"/>';
+      else if (t === 'area') sw = '<rect x="3" y="2" width="20" height="12" rx="2" fill="' + rgba(c, 0.45) + '" stroke="' + c + '"/>';
+      else if (t === 'grad') sw = '<defs><linearGradient id="lg' + c.slice(1) + '"><stop offset="0" stop-color="' + P.blue + '"/><stop offset=".5" stop-color="' + P.bg + '"/><stop offset="1" stop-color="' + P.orange + '"/></linearGradient></defs><rect x="2" y="2" width="22" height="12" rx="2" fill="url(#lg' + c.slice(1) + ')" stroke="' + P.axis + '"/>';
+      else sw = '<line x1="2" y1="8" x2="24" y2="8" stroke="' + c + '" stroke-width="3" stroke-linecap="round"/>';
+      return '<span class="anim-legend-item"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true">' + sw + '</svg>' + inlineTex(it[2]) + '</span>';
+    }).join('');
+  };
   SP.param = function (name, def) { var v = this.host.getAttribute('data-' + name); return v == null || v === '' ? def : v; };
   SP.view = function (box, opt) { var v = new View(this, box, opt); this.views.push(v); return v; };
   SP.setPlaying = function (on) {
@@ -347,7 +374,7 @@
   SP.resize = function () {
     var S = this, w = Math.round(S.box.clientWidth);
     if (!w) return;
-    var h = Math.round(w * S.ratio), maxH = Math.max(280, window.innerHeight * 0.68);
+    var h = Math.round(w * S.ratio), maxH = Math.max(260, window.innerHeight * (S.host.closest('#anim-viewer') ? 0.56 : 0.68));
     if (h > maxH) h = Math.round(maxH);
     if (w === S.w && h === S.h) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -361,6 +388,7 @@
   SP.render = function () {
     var S = this, c = S.ctx;
     S.P = palette();
+    if (S.legendItems && S.legDark !== S.P.dark) S.drawLegend();
     c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
     c.fillStyle = S.P.bg; c.fillRect(0, 0, S.w, S.h);
     S.draw(S.P);
@@ -514,15 +542,106 @@
   };
 
   /* ───────── Montaggio nelle pagine Docsify ───────── */
+  /* ───────── Pulsanti e visore a schermo intero ─────────
+     Nella pagina ogni animazione è un pulsante (nel punto del testo e sotto il titolo
+     della sezione). Toccandolo si apre il visore: animazione grande, controlli e la
+     spiegazione di cosa succede. Il canvas esiste solo mentre il visore è aperto. */
+  function inlineTex(s) { // "testo con $formula$" → HTML con KaTeX
+    return String(s).replace(/\$([^$]+)\$/g, function (m, t) { return tex(t); }).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  }
+  function shortTitle(sc) { return sc.title.split(':')[0]; }
+  var viewer = null;
+
+  function closeViewer() {
+    if (!viewer) return;
+    if (viewer.stage) viewer.stage.dispose();
+    document.removeEventListener('keydown', viewer.onKey);
+    viewer.root.parentNode && viewer.root.parentNode.removeChild(viewer.root);
+    document.documentElement.classList.remove('anim-lock');
+    var back = viewer.from; viewer = null;
+    if (back && back.isConnected && back.focus) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function openViewer(host, from) {
+    closeViewer();
+    var sc = SCENES[host.getAttribute('data-anim')];
+    if (!sc) return;
+    var root = el('div', null);
+    root.id = 'anim-viewer';
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', sc.title);
+    root.innerHTML = '<div class="av-backdrop"></div><div class="av-panel"><div class="av-head">' +
+      '<span class="av-title">🎬 ' + (host.getAttribute('data-titolo') || sc.title) + '</span>' +
+      '<button type="button" class="av-close" aria-label="Chiudi">✕</button></div>' +
+      '<div class="av-body"><div class="av-stage"></div><div class="av-explain"></div></div></div>';
+    document.body.appendChild(root);
+    document.documentElement.classList.add('anim-lock');
+    var stageHost = el('div', 'anim');
+    ['data-anim', 'data-preset', 'data-curva'].forEach(function (a) { if (host.hasAttribute(a)) stageHost.setAttribute(a, host.getAttribute(a)); });
+    stageHost.setAttribute('data-senza-titolo', '');
+    root.querySelector('.av-stage').appendChild(stageHost);
+
+    // Spiegazione: cosa succede, cosa provare, e il paragrafo della sezione
+    var ex = sc.explain || {}, html = '';
+    if (ex.cosa) html += '<h4>📖 Cosa succede</h4><ul>' + ex.cosa.map(function (t) { return '<li>' + inlineTex(t) + '</li>'; }).join('') + '</ul>';
+    if (ex.prova) html += '<h4>👆 Prova a</h4><ul>' + ex.prova.map(function (t) { return '<li>' + inlineTex(t) + '</li>'; }).join('') + '</ul>';
+    var p = host.previousElementSibling;
+    if (p && p.tagName === 'P' && /In movimento/.test(p.textContent)) {
+      var c = p.cloneNode(true), st = c.querySelector('strong');
+      if (st && /In movimento/.test(st.textContent)) st.parentNode.removeChild(st);
+      c.querySelectorAll('a').forEach(function (a) { a.replaceWith.apply(a, a.childNodes); });
+      html += '<h4>📍 In questa sezione</h4><p>' + c.innerHTML.trim() + '</p>';
+    }
+    root.querySelector('.av-explain').innerHTML = html;
+
+    viewer = { root: root, from: from, onKey: function (e) { if (e.key === 'Escape') closeViewer(); } };
+    root.querySelector('.av-close').addEventListener('click', closeViewer);
+    root.querySelector('.av-backdrop').addEventListener('click', closeViewer);
+    document.addEventListener('keydown', viewer.onKey);
+    try { viewer.stage = new Stage(stageHost, sc); window.STUDIO_ANIM.attive.push(viewer.stage); }
+    catch (e) { stageHost.innerHTML = '<div class="anim-missing">Errore nell\'animazione.</div>'; if (window.console) console.error(e); }
+    root.querySelector('.av-close').focus({ preventScroll: true });
+  }
+
+  function makeButton(cls, label, host) {
+    var b = el('button', cls, label);
+    b.type = 'button';
+    b.addEventListener('click', function () { openViewer(host, b); });
+    return b;
+  }
+
   function mountAll() {
+    closeViewer();
     var list = window.STUDIO_ANIM.attive;
     for (var i = list.length - 1; i >= 0; i--) if (!list[i].canvas.isConnected) list[i].dispose();
     document.querySelectorAll('.markdown-section .anim[data-anim]:not(.anim-ready)').forEach(function (host) {
+      host.classList.add('anim-ready', 'rif-skip', 'anim-card');
       var sc = SCENES[host.getAttribute('data-anim')];
-      if (!sc) { host.classList.add('anim-ready'); host.innerHTML = '<div class="anim-missing">Animazione non trovata: ' + host.getAttribute('data-anim') + '</div>'; return; }
-      try { list.push(new Stage(host, sc)); }
-      catch (e) { host.innerHTML = '<div class="anim-missing">Errore nell\'animazione.</div>'; if (window.console) console.error(e); }
+      if (!sc) { host.innerHTML = '<div class="anim-missing">Animazione non trovata: ' + host.getAttribute('data-anim') + '</div>'; return; }
+      var title = host.getAttribute('data-titolo') || sc.title;
+      host.innerHTML = '';
+      host.appendChild(makeButton('anim-open', '<span class="anim-open-icon">▶︎</span><span class="anim-open-text"><b>Apri l’animazione</b>' +
+        '<small>' + title + '</small><small class="anim-open-sub">a schermo intero, con la spiegazione passo per passo</small></span>', host));
+      // Pulsante anche sotto il titolo della sezione, così si vede subito
+      var h = host.previousElementSibling;
+      while (h && !/^H[1-3]$/.test(h.tagName)) h = h.previousElementSibling;
+      if (h && h.tagName !== 'H1') {
+        var bar = h.nextElementSibling;
+        if (!bar || !bar.classList.contains('anim-pills')) { bar = el('div', 'anim-pills rif-skip'); h.parentNode.insertBefore(bar, h.nextSibling); }
+        bar.appendChild(makeButton('anim-pill', '🎬 <span>Animazione:</span> ' + shortTitle(sc), host));
+      }
     });
+    // Link diretti a un'animazione (…?id=anim-…): si porta il pulsante in vista e si apre il visore
+    var m = location.hash.match(/[?&]id=(anim-[\w-]+)/);
+    var target = m && document.getElementById(m[1]);
+    if (target) {
+      setTimeout(function () {
+        var y = target.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo(0, Math.max(0, y));
+        openViewer(target, target.querySelector('button'));
+      }, 80);
+    }
   }
   function onTheme() { window.STUDIO_ANIM.attive.forEach(function (s) { s.redraw(); }); }
   if (darkMQ.addEventListener) darkMQ.addEventListener('change', onTheme);
@@ -530,6 +649,8 @@
 
   window.STUDIO_ANIM.util = { num: num, tnum: tnum, tex: tex, rgba: rgba, mix: mix, clamp: clamp, niceStep: niceStep };
   window.STUDIO_ANIM.mount = mountAll;
+  window.STUDIO_ANIM.apri = openViewer;
+  window.STUDIO_ANIM.chiudi = closeViewer;
 
   var cfg = window.$docsify = window.$docsify || {};
   cfg.plugins = (cfg.plugins || []).concat([function (hook) { hook.doneEach(mountAll); }]);

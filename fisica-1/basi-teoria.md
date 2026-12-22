@@ -132,6 +132,10 @@ $$
 massima per $\alpha = 45^\circ$. La **quota massima** si ha quando $v_y = 0$, cioè $t^* = v_0\sin\alpha/g$:
 $$h_{\max} = \frac{v_0^2\sin^2\alpha}{2g}.$$
 
+**🎬 In movimento.** La componente orizzontale della velocità resta costante, quella verticale diminuisce di $g$ ogni secondo. Cambia $v_0$ e $\theta$: la gittata $R = \frac{v_0^2\sin 2\theta}{g}$ è massima a $45°$ e angoli complementari danno la stessa gittata.
+
+<div class="anim" id="anim-proiettile" data-anim="proiettile">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ### 2.3 Componenti intrinseche e moto circolare
 
 > [!THM]
@@ -371,6 +375,10 @@ Per la Terra $v_f \approx 11{,}2\,\mathrm{km/s}$.
 > [!WARNING]
 > **Attenzione:** $U = -GMm/r$ è negativa. Un'energia totale negativa significa orbita **legata**, non un errore di calcolo.
 
+**🎬 In movimento.** Il pianeta sull'ellisse: gli spicchi percorsi in tempi uguali hanno tutti la stessa area, quindi vicino al Sole il pianeta corre e lontano rallenta.
+
+<div class="anim" id="anim-keplero" data-anim="keplero">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
+
 ---
 
 ## 8. Oscillazioni
@@ -407,7 +415,7 @@ L'equazione caratteristica $\lambda^2 + 2\gamma\lambda + \omega_0^2 = 0$ ha radi
 
 **🎬 In movimento.** Muovi $\gamma$ con $\omega_0 = 2$: sotto $2$ la massa oscilla dentro l'inviluppo $\pm e^{-\gamma t}$, a $\gamma = 2$ (critico) torna a zero nel modo più rapido senza oscillare, sopra $2$ torna a zero più lentamente.
 
-<div class="anim" data-anim="oscillatore" data-preset="0.3"></div>
+<div class="anim" id="anim-oscillatore" data-anim="oscillatore" data-preset="0.3">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ### 8.3 Oscillatore forzato e risonanza
 
@@ -511,6 +519,10 @@ cioè tutta l'energia cinetica nel sistema del CM ([König](#_9-sistemi-di-punti
 
 > [!NOTE]
 > Se un corpo è **vincolato** (per esempio un'asta incernierata), durante l'urto la reazione del perno è impulsiva e $\vec P$ **non** si conserva. Si conserva invece il momento angolare rispetto al perno, perché la reazione ha momento nullo rispetto ad esso.
+
+**🎬 In movimento.** Due carrelli che si urtano con coefficiente di restituzione $e$ regolabile: la quantità di moto totale resta costante, l'energia cinetica solo se l'urto è elastico.
+
+<div class="anim" id="anim-urti" data-anim="urti">🎬 Animazione in caricamento… se non compare, ricarica la pagina.</div>
 
 ---
 
