@@ -774,5 +774,35 @@
       });
     });
   }
+
+  /* ---------- Versione nuova del sito ---------- */
+  // Una scheda lasciata aperta (o l'app nella schermata Home) resta alla versione con cui è stata caricata.
+  // Su GitHub Pages "Last-Modified" cambia a ogni pubblicazione: se cambia, si propone di ricaricare.
+  function watchUpdates() {
+    var base = null, last = 0;
+    function check() {
+      if (document.hidden || Date.now() - last < 60000) return;
+      last = Date.now();
+      fetch('index.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+        var v = r.ok && r.headers.get('Last-Modified');
+        if (!v) return;
+        if (!base) base = v;
+        else if (v !== base && !$('.st-update')) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'st-update';
+          b.textContent = 'Il sito è stato aggiornato. Ricarica';
+          b.addEventListener('click', function () { location.reload(); });
+          document.body.appendChild(b);
+        }
+      }).catch(function () { last = 0; });
+    }
+    check();
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('pageshow', check);
+    setInterval(check, 5 * 60000);
+  }
+  if (window.fetch) window.addEventListener('load', watchUpdates);
+
   cfg.plugins = (cfg.plugins || []).concat([plugin]);
 })();
