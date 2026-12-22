@@ -4,7 +4,6 @@
   --tabs-h: 54px;
   --glass: rgba(255,255,255,.86);
   --tap: rgba(31,58,104,.07);
-  --heading-color: #16233d;
   --heading-font-weight: 700;
   --heading-h1-font-size: 1.85rem;
   --heading-h2-font-size: 1.4rem;
@@ -17,8 +16,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --glass: rgba(20,22,27,.88); --tap: rgba(143,179,255,.12); --heading-color: #e9edf6;
-    --base-background-color: #14161b; --sidebar-background: #181b21; --base-color: #d5d9e2; --strong-color: #eef1f7;
+    --glass: rgba(20,22,27,.88); --tap: rgba(143,179,255,.12);
     --table-row-even-background: #1b1e25; --code-block-background: #1b1e25; --code-inline-background: #262b35;
   }
   .markdown-section .alert.callout {
@@ -215,24 +213,7 @@ html.st-lock, html.st-lock body { overflow: hidden; }
 
 /* Home */
 #resume:empty { display: none; }
-#resume.st-riprendi { padding: 0; background: none; }
-.st-riprendi h4 { margin: 0 0 .5em; }
-.markdown-section .st-riprendi a, .markdown-section #oggi > a {
-  display: block; padding: 11px 14px; border-radius: 12px; background: var(--accent-soft); color: inherit; text-decoration: none; margin-bottom: 8px;
-}
-.st-riprendi small, #oggi small { display: block; color: var(--muted); font-size: .8em; }
-.st-riprendi b, #oggi b { color: var(--accent); font-weight: 600; }
-.markdown-section #oggi > a { display: flex; align-items: center; gap: 12px; }
-#oggi > a span { font-size: 1.5em; }
 .markdown-section #oggi details a { display: block; padding: 9px 0; border-top: 1px solid var(--card-border); color: inherit; text-decoration: none; }
-@media (max-width: 47.99em) {
-  .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .markdown-section a.card { display: flex; flex-direction: column; padding: 12px; }
-  .card-top { flex-direction: column; gap: 0; margin-bottom: auto; }
-  .card-name { line-height: 1.3; }
-  .card-bottom { flex-direction: column; gap: 0; }
-}
-
 .markdown-section summary { box-sizing: border-box; }
 
 /* Programma: testo allineato accanto alla casella, riga intera comoda da toccare */

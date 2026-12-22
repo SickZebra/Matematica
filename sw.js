@@ -9,9 +9,12 @@ const CORE = ['./', 'index.html', 'assets/plugins.js', 'assets/rimandi.js', 'ass
   'README.md', '_sidebar.md', 'piano-esami.md', 'registro-errori.md', 'come-usare.md',
   'assets/icon-180.png', 'assets/icon-512.png'];
 
-const APP = ['assets/studio-app.js', 'assets/studio-app.css', 'ripasso.md'];
+const APP = ['assets/studio-app.js', 'assets/studio-app.css', 'assets/tema.js', 'assets/tema.css', 'assets/motivi.js', 'ripasso.md'];
 // Librerie: la cartella contiene la versione, quindi il contenuto non cambia mai.
 const VENDOR = [
+  'assets/vendor/caratteri-1/grotesk.woff2',
+  'assets/vendor/caratteri-1/serif.woff2',
+  'assets/vendor/caratteri-1/serif-corsivo.woff2',
   'assets/vendor/docsify-4.13.1/docsify.min.js',
   'assets/vendor/docsify-4.13.1/zoom-image.min.js',
   'assets/vendor/docsify-plugins/docsify-copy-code.min.js',
