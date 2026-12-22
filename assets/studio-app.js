@@ -25,6 +25,7 @@
       return out;
     }
   };
+  var T = window.Tema, I = T.icona;
   function $(sel, el) { return (el || document).querySelector(sel); }
   function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -34,11 +35,11 @@
   function plurale(n, uno, molti) { return n + ' ' + (n === 1 ? uno : molti); }
 
   var PAGINE = [
-    { id: '', icona: '📋', nome: 'Programma', tipo: 'Programma' },
-    { id: 'basi-teoria', icona: '🧱', nome: 'Teoria', tipo: 'Teoria' },
-    { id: 'esami-simili', icona: '🏋️', nome: 'Esercizi', tipo: 'Esercizio' },
-    { id: 'esami-svolti', icona: '✅', nome: 'Esami', tipo: 'Esame svolto' },
-    { id: 'formulario', icona: '📄', nome: 'Formule', tipo: 'Formulario' }
+    { id: '', icona: 'programma', nome: 'Programma', tipo: 'Programma' },
+    { id: 'basi-teoria', icona: 'teoria', nome: 'Teoria', tipo: 'Teoria' },
+    { id: 'esami-simili', icona: 'esercizi', nome: 'Esercizi', tipo: 'Esercizio' },
+    { id: 'esami-svolti', icona: 'esami', nome: 'Esami', tipo: 'Esame svolto' },
+    { id: 'formulario', icona: 'formule', nome: 'Formule', tipo: 'Formulario' }
   ];
   // "/analisi-2/basi-teoria" → { subject: "analisi-2", page: "basi-teoria" }
   function info(path) {
@@ -110,7 +111,7 @@
 
     var side = $('.sidebar');
     if (side) {
-      var s = make('button', 'st-side-search', '🔍 Cerca');
+      var s = make('button', 'st-side-search', I('cerca') + 'Cerca');
       s.type = 'button';
       s.addEventListener('click', function (e) { e.stopPropagation(); openSearch(); });
       side.insertBefore(s, $('.sidebar-nav', side));
@@ -149,7 +150,7 @@
     var list = make('div', 'st-toc');
     var now = null;
     heads.forEach(function (h) {
-      if (h.hidden || (many && h.tagName === 'H3')) return;
+      if (h.hidden || h.tagName === 'H1' || (many && h.tagName === 'H3')) return;
       var b = make('button', h.tagName === 'H3' ? 'sub' : '', '<span>' + headHtml(h) + '</span>' + markOf(h));
       b.type = 'button';
       if (h === current || (many && current && parentHead(current) === h)) { b.classList.add('on'); now = b; }
@@ -174,9 +175,9 @@
     ks.forEach(function (k) { out[k] = pos[k]; });
     store.set('studio:pos', JSON.stringify(out));
   }
-  function pageTitle() { var h = $('h1', section()); return h ? headText(h).replace(/^[^\p{L}]+/u, '') : ''; }
+  function pageTitle() { return heads[0] ? headText(heads[0]).replace(/^[^\p{L}]+/u, '') : ''; }
 
-  var ticking = false, lastY = 0, saveTimer;
+  var ticking = false, lastY = 0, saveTimer, suHero = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
@@ -194,6 +195,8 @@
     if (found !== current) { current = found; paintNow(); }
     $('.st-read', bar).style.transform = 'scaleX(' + (max > 200 ? Math.min(1, Math.max(0, y / max)) : 0) + ')';
     bar.classList.toggle('scrolled', y > 8);
+    var su = y < T.altezza() - 60;
+    if (su !== suHero) { suHero = su; bar.classList.toggle('su-hero', su); paintNow(); }
     // Le schede in basso si nascondono mentre leggi e tornano appena scorri in su
     if (Math.abs(y - lastY) > 12) {
       tabs.classList.toggle('via', y > lastY && y > 160 && y < max - 40);
@@ -205,7 +208,7 @@
   function paintNow() {
     var span = $('.st-now span', bar);
     if (current && current.tagName !== 'H1') span.innerHTML = headHtml(current);
-    else span.textContent = pageTitle();
+    else span.textContent = suHero ? 'Indice' : nome(info(curPath).subject) || pageTitle();
   }
 
   var chip;
@@ -230,7 +233,7 @@
     tabs.classList.remove('via');
     tabs.innerHTML = !i.subject ? '' : PAGINE.map(function (p) {
       return '<a href="#/' + i.subject + '/' + p.id + '"' + (p.id === i.page ? ' class="on" aria-current="page"' : '') + '>' +
-        '<span>' + p.icona + '</span>' + p.nome + '</a>';
+        I(p.icona) + p.nome + '</a>';
     }).join('');
   }
 
@@ -241,8 +244,8 @@
     if (!p) return;
     var grid = make('div', 'st-mat rif-skip');
     grid.innerHTML = PAGINE.slice(1).map(function (pg) {
-      return '<a href="#/' + i.subject + '/' + pg.id + '"><span>' + pg.icona + '</span><b>' + pg.nome + '</b><small data-p="' + pg.id + '"></small></a>';
-    }).join('') + '<a href="#/ripasso?materia=' + i.subject + '"><span>🃏</span><b>Ripasso</b><small data-p="ripasso"></small></a>';
+      return '<a href="#/' + i.subject + '/' + pg.id + '"><i>' + I(pg.icona) + '</i><b>' + pg.nome + '</b><small data-p="' + pg.id + '"></small></a>';
+    }).join('') + '<a href="#/ripasso?materia=' + i.subject + '"><i>' + I('ripasso') + '</i><b>Ripasso</b><small data-p="ripasso"></small></a>';
     p.replaceWith(grid);
     function put(id, txt) { var s = $('[data-p="' + id + '"]', grid); if (s) s.textContent = txt; }
     var pos = positions()['/' + i.subject + '/basi-teoria'];
@@ -263,6 +266,8 @@
     $$('.pagination-item a').forEach(function (a) {
       var m = (a.getAttribute('href') || '').match(/^#\/([^/?]+)\//), sub = $('.pagination-item-subtitle', a);
       if (sub) sub.textContent = m ? nome(m[1]) : '';
+      var tit = $('.pagination-item-title', a);
+      if (tit) T.deEmoji(tit);
     });
   }
 
@@ -383,7 +388,7 @@
           return '<button type="button" data-box="' + esc(b.key) + '"><small class="' + b.type.toLowerCase() + '">' + (b.type === 'DEF' ? 'Definizione' : 'Teorema') + ' · ' + esc(nome(b.subject)) + '</small><b>' + rich(b.title, r.words) + '</b></button>';
         }).join('') : '') + (ss.length ? '<h4>Nelle pagine <span>' + ss.length + '</span></h4>' + ss.slice(0, 25).map(function (o) {
           var s = o.x;
-          return '<button type="button" data-sec="/' + s.subject + '/' + s.pg.id + '" data-k="' + s.k + '"><small>' + s.pg.icona + ' ' + s.pg.tipo + ' · ' + esc(nome(s.subject)) + '</small><b>' + rich(s.title, r.words) + '</b><p>' + snippet(s, r.words) + '</p></button>';
+          return '<button type="button" data-sec="/' + s.subject + '/' + s.pg.id + '" data-k="' + s.k + '"><small>' + s.pg.tipo + ' · ' + esc(nome(s.subject)) + '</small><b>' + rich(s.title, r.words) + '</b><p>' + snippet(s, r.words) + '</p></button>';
         }).join('') + (ss.length > 25 ? '<p class="st-muted">Sono i primi 25 su ' + ss.length + ': aggiungi una parola per restringere.</p>' : '') : '');
       });
     }
@@ -405,7 +410,7 @@
     input.select();
   }
   function closeSidebar() { if (innerWidth < 768 && document.body.classList.contains('close')) { var t = $('.sidebar-toggle'); if (t) t.click(); } }
-  function goHead(k) { goTo($$('h1,h2,h3', section()).filter(function (h) { return !h.closest('.rif-skip'); })[k]); }
+  function goHead(k) { goTo(heads[k]); }
 
   /* ───────── 5. Esercizi: riuscito / da rifare ───────── */
   function esKey(h) {
@@ -430,7 +435,7 @@
       var v = make('div', 'st-voto rif-skip', '<span>Com\'è andata?</span><button type="button" data-v="ok">✓ Riuscito</button><button type="button" data-v="no">↻ Da rifare</button>');
       if (hr) sec.insertBefore(v, hr); else nodes[nodes.length - 1].after(v);
       nodes.push(v);
-      var es = { h: h, key: key, nodes: nodes, v: v, stars: (headText(h).match(/⭐/g) || []).length, title: headText(h) };
+      var es = { h: h, key: key, nodes: nodes, v: v, stars: (headText(h).match(/⭐/g) || []).length, title: headText(h).replace(/\s*⭐+/, ' ·') };
       list.push(es);
       v.addEventListener('click', function (e) {
         var b = e.target.closest('button');
@@ -447,7 +452,7 @@
     var panel = make('div', 'st-filtri rif-skip');
     panel.innerHTML = '<div class="bar"><span></span></div><p></p><div class="st-chips">' +
       '<button type="button" data-s="">Tutti</button><button type="button" data-s="todo">Da fare</button><button type="button" data-s="no">Da rifare</button>' +
-      (stars ? '<i></i><button type="button" data-d="1" aria-label="Difficoltà 1">⭐</button><button type="button" data-d="2" aria-label="Difficoltà 2">⭐⭐</button><button type="button" data-d="3" aria-label="Difficoltà 3">⭐⭐⭐</button>' : '') +
+      (stars ? '<i></i><button type="button" data-d="1" aria-label="Difficoltà 1">' + T.difficolta(1) + '</button><button type="button" data-d="2" aria-label="Difficoltà 2">' + T.difficolta(2) + '</button><button type="button" data-d="3" aria-label="Difficoltà 3">' + T.difficolta(3) + '</button>' : '') +
       '</div><p class="st-muted st-vuoto" hidden>Nessun esercizio con questi filtri.</p>';
     var first = $('h2', sec);
     if (first) sec.insertBefore(panel, first); else sec.appendChild(panel);
@@ -535,7 +540,7 @@
     el.innerHTML = (tot.due.length ? '<button type="button" class="st-big" data-m="">Ripassa le carte in scadenza oggi <b>' + tot.due.length + '</b></button>' : '') +
       '<div class="st-mazzi">' + esami().map(function (e) {
         var cs = all.filter(function (b) { return b.subject === e.slug; }), s = stats(cs), pct = cs.length ? Math.round(100 * s.known / cs.length) : 0;
-        return '<a href="#/ripasso?materia=' + e.slug + '"><b>' + esc(e.nome) + '</b><div class="bar"><span style="width:' + pct + '%"></span></div>' +
+        return '<a data-materia="' + e.slug + '" href="#/ripasso?materia=' + e.slug + '"><i>' + window.Motivi(e.slug) + '</i><b>' + esc(e.nome) + '</b><div class="bar"><span style="width:' + pct + '%"></span></div>' +
           '<small>' + (s.due.length ? '<em>' + s.due.length + ' da ripassare</em> · ' : '') + s.known + ' / ' + cs.length + ' imparate</small></a>';
       }).join('') + '</div>';
     var big = $('.st-big', el);
@@ -564,11 +569,11 @@
     });
   }
   function session(el, queue, back) {
-    var total = queue.length, done = 0, first = { ok: 0, no: 0 }, seen = {};
+    var subject0 = queue[0].subject, total = queue.length, done = 0, first = { ok: 0, no: 0 }, seen = {};
     section().classList.add('st-sessione'); // durante le carte restano solo le carte
     function next() {
       if (!queue.length) {
-        el.innerHTML = '<div class="st-fine"><div>🎉</div><h2>Sessione finita</h2><p><b>' + first.ok + '</b> su ' + total + ' ricordate al primo colpo.' +
+        el.innerHTML = '<div class="st-fine">' + window.Motivi(subject0) + '<h2>Sessione finita</h2><p><b>' + first.ok + '</b> su ' + total + ' ricordate al primo colpo.' +
           (first.no ? ' Le altre tornano domani.' : '') + '</p><button type="button" class="st-big">Continua</button></div>';
         $('.st-big', el).addEventListener('click', back);
         window.scrollTo(0, 0);
@@ -592,7 +597,7 @@
           var r = $('.st-retro', el);
           r.innerHTML = render(b.md, b.subject);
           if (R.link) R.link(r, b.subject, b.key);
-          r.appendChild(make('p', '', '<a href="#/' + b.subject + '/basi-teoria?id=rif-' + b.id + '">📖 Apri nella teoria</a>'));
+          r.appendChild(make('p', '', '<a href="#/' + b.subject + '/basi-teoria?id=rif-' + b.id + '">Apri nella teoria</a>'));
           r.hidden = false;
           $('.st-dom', el).hidden = true;
           act.innerHTML = '<button type="button" data-v="0" class="no">Non la so</button><button type="button" data-v="1" class="meh">Quasi</button><button type="button" data-v="2" class="ok">La so</button>';
@@ -612,24 +617,55 @@
   }
 
   /* ───────── Home: riprendi e oggi ───────── */
+  // Ultime pagine lette, dalla più recente
+  function recenti() {
+    var pos = positions();
+    return Object.keys(pos).filter(function (k) { return info(k).subject; }).sort(function (a, b) { return pos[b].t - pos[a].t; }).map(function (k) {
+      var i = info(k), pg = PAGINE.filter(function (p) { return p.id === i.page; })[0];
+      return { k: k, i: i, id: pos[k].id, s: pos[k].s, dove: nome(i.subject) + (pg ? ' · ' + pg.nome : '') };
+    });
+  }
+  // Testata della pagina: il titolo del file Markdown passa qui, nell'articolo resta nascosto.
+  function paintHero(i) {
+    var h1 = heads[0] && heads[0].tagName === 'H1' ? heads[0] : null, o = null, slug = i.subject;
+    if (h1 && i.subject) {
+      var e = esami().filter(function (x) { return x.slug === i.subject; })[0], home = i.page === '';
+      o = { motivo: slug, titolo: home ? e.nome : headText(h1).replace(/^.*?\s[–-]\s/, '').replace(/^[^\p{L}]+/u, ''), su: home ? '' : '<a class="su" href="#/' + slug + '/">' + esc(e.nome) + '</a>' };
+      if (home) {
+        o.giu = '<p class="giu">' + e.cfu + ' CFU · codice ' + esc(e.codice) + '<br>' + (e.data ? 'Appello del ' + new Date(e.data + 'T09:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Data dell\'appello da fissare') + '</p>';
+        var tab = $('table', section()); // CFU, codice e data sono già nella testata
+        if (tab && /CFU/.test(tab.textContent)) {
+          var utile = tab.rows[1] && tab.rows[1].cells[3] ? tab.rows[1].cells[3].textContent.trim() : '';
+          if (/\p{L}/u.test(utile)) o.giu = o.giu.replace('</p>', '<br>Utile anche per ' + esc(utile) + '</p>');
+          tab.hidden = true;
+        }
+      }
+    } else if (h1 && $('#dashboard')) {
+      var p = recenti()[0];
+      slug = p ? p.i.subject : 'analisi-2';
+      o = p ? { casa: true, motivo: slug, su: '<p class="su">' + esc(p.dove.replace(/ · Esercizi$/, '') + (/^Esercizio \d+ · /.test(p.s) ? ' · ' + p.s.split(' · ')[0] : '')) + '</p>', titolo: p.s.replace(/^Esercizio \d+ · /, ''), giu: '<a class="vai" href="#' + esc(p.k) + '?id=' + encodeURIComponent(p.id) + '">Riprendi a leggere</a>' }
+        : { casa: true, motivo: slug, titolo: 'Studio Matematica', giu: '<p class="giu">' + esami().length + ' esami da preparare. Scegli una materia e comincia.</p><a class="vai" href="#/piano-esami">Da dove inizio?</a>' };
+    }
+    if (h1) { h1.hidden = !!o; if (!o) T.deEmoji(h1); }
+    T.testata(o);
+    T.colore(slug || (curPath === '/ripasso' ? (location.hash.match(/materia=([a-z0-9-]+)/) || [])[1] : null));
+  }
+
   function paintHome() {
     var r = $('#resume'), o = $('#oggi');
     if (r) {
-      var pos = positions();
-      var last = Object.keys(pos).filter(function (k) { return info(k).subject; }).sort(function (a, b) { return pos[b].t - pos[a].t; }).slice(0, 3);
-      if (last.length) {
-        r.className = 'st-riprendi rif-skip';
-        r.innerHTML = '<h4>Riprendi da qui</h4>' + last.map(function (k) {
-          return '<a href="#' + esc(k) + '?id=' + encodeURIComponent(pos[k].id) + '"><small>' + esc(pos[k].h) + '</small><b>' + esc(pos[k].s) + '</b></a>';
-        }).join('');
-      }
+      var last = recenti().slice(1, 3);
+      r.className = 'st-altre rif-skip';
+      r.innerHTML = last.map(function (p) {
+        return '<a data-materia="' + p.i.subject + '" href="#' + esc(p.k) + '?id=' + encodeURIComponent(p.id) + '"><i>' + window.Motivi(p.i.subject) + '</i><div><small>' + esc(p.dove) + '</small><b>' + esc(p.s) + '</b></div></a>';
+      }).join('');
     }
     if (o) {
       var redo = toRedo();
       deck(null).then(function (all) {
         if (!o.isConnected) return;
         var due = stats(all).due.length;
-        o.innerHTML = '<a href="#/ripasso"><span>🃏</span><div><b>' + (due ? plurale(due, 'carta da ripassare', 'carte da ripassare') + ' oggi' : 'Ripassa definizioni e teoremi') + '</b><small>' +
+        o.innerHTML = '<a href="#/ripasso"><i>' + I('ripasso') + '</i><div><b>' + (due ? plurale(due, 'carta da ripassare', 'carte da ripassare') + ' oggi' : 'Ripassa definizioni e teoremi') + '</b><small>' +
           (due ? 'Definizioni e teoremi in scadenza' : plurale(all.length, 'carta', 'carte') + ' dalla teoria, a intervalli crescenti') + '</small></div></a>' +
           (redo.length ? '<details><summary>↻ ' + plurale(redo.length, 'esercizio da rifare', 'esercizi da rifare') + '</summary>' + redo.slice(0, 12).map(function (e, n) {
             return '<a href="#/' + e.subject + '/' + e.page + '" data-n="' + n + '"><small>' + esc(nome(e.subject)) + '</small> ' + esc(e.n) + '</a>';
@@ -707,7 +743,11 @@
       lastY = 0;
       paintTabs(i);
       setupExercises();
+      paintHero(i);
       paintMaterial(i);
+      T.titoli(section());
+      T.menu();
+      suHero = null;
       paintNow();
       paintHome();
       var rv = $('#ripasso'), tr = $('#trasferisci');
@@ -730,7 +770,7 @@
       // Docsify non ridisegna la pagina se cambia solo "?materia=...": ci pensa questo.
       window.addEventListener('hashchange', function () {
         var rv = $('#ripasso'), m = location.hash.match(/^#\/ripasso(?:\.md)?(?:\?(?:.*&)?materia=([a-z0-9-]+))?/);
-        if (rv && m) { buildReview(rv, m[1]); window.scrollTo(0, 0); }
+        if (rv && m) { T.colore(m[1]); buildReview(rv, m[1]); window.scrollTo(0, 0); }
       });
     });
   }

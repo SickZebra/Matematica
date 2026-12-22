@@ -156,12 +156,10 @@
       '<span><b>' + cfuTot + '</b> CFU</span><span id="dash-global">…</span></div>' +
       '<div class="cards">' + esami.map(function (e) {
         var c = countdown(e.data);
-        return '<a class="card" href="#/' + e.slug + '/">' +
-          '<div class="card-top"><span class="card-name">' + e.nome + '</span>' +
-          '<span class="cfu">' + e.cfu + ' CFU</span></div>' +
-          '<div class="bar"><span id="bar-' + e.slug + '"></span></div>' +
-          '<div class="card-bottom"><small id="pct-' + e.slug + '">…</small>' +
-          '<small class="date ' + c.cls + '">' + c.txt + '</small></div></a>';
+        return '<a class="card" data-materia="' + e.slug + '" href="#/' + e.slug + '/">' + (window.Motivi ? window.Motivi(e.slug) : '') +
+          '<span class="card-name">' + e.nome + '</span>' +
+          '<small>' + e.cfu + ' CFU' + (e.data ? ' · <span class="' + (c.cls === 'urgent' || c.cls === 'soon' ? 'presto' : '') + '">' + c.txt + '</span>' : '') + '</small>' +
+          '<div class="bar"><span id="bar-' + e.slug + '"></span></div><small id="pct-' + e.slug + '">…</small></a>';
       }).join('') + '</div>';
 
     var tot = { done: 0, total: 0, cfuDone: 0 };
