@@ -54,14 +54,14 @@ La teoria è costruita **a mattoncini**: ogni argomento richiama esplicitamente 
 
 > [!DEF]
 > Sia $\Omega\subseteq\R\times\R^n$ aperto e $f : \Omega\to\R^n$ continua. Una **soluzione** del problema di Cauchy
-> $$\vec y\,' = f(t, \vec y), \qquad \vec y(t_0) = \vec y_0$$
+> $$\vec y\,{}' = f(t, \vec y), \qquad \vec y(t_0) = \vec y_0$$
 > su un intervallo $I\ni t_0$ è una funzione $\vec y\in C^1(I)$ con $(t, \vec y(t))\in\Omega$ e che soddisfa l'equazione per ogni $t\in I$.
 
 > [!THM]
 > **Forma integrale.** Una funzione continua $\vec y : I\to\R^n$ è soluzione se e solo se
 > $$\vec y(t) = \vec y_0 + \int_{t_0}^tf(s, \vec y(s))\dd s\qquad\text{per ogni}\ t\in I.$$
 
-**Dimostrazione.** Se $\vec y$ è soluzione, si integra l'equazione tra $t_0$ e $t$. Viceversa, se vale l'uguaglianza, l'integranda è continua, quindi per il teorema fondamentale del calcolo $\vec y$ è $C^1$ con $\vec y\,' = f(t, \vec y)$, e $\vec y(t_0) = \vec y_0$. $\square$
+**Dimostrazione.** Se $\vec y$ è soluzione, si integra l'equazione tra $t_0$ e $t$. Viceversa, se vale l'uguaglianza, l'integranda è continua, quindi per il teorema fondamentale del calcolo $\vec y$ è $C^1$ con $\vec y\,{}' = f(t, \vec y)$, e $\vec y(t_0) = \vec y_0$. $\square$
 
 > [!NOTE]
 > Ogni equazione di ordine $n$, $y^{(n)} = g(t, y, \dots, y^{(n-1)})$, diventa un sistema del primo ordine ponendo $\vec Y = (y, y', \dots, y^{(n-1)})$. Tutta la teoria si fa quindi per i sistemi del primo ordine.
@@ -197,11 +197,11 @@ Per il teorema delle contrazioni (Banach–Caccioppoli) $T$ ha un unico punto fi
 > [!PREREQ]
 > [Esistenza globale per i lineari](#_4-soluzioni-massimali-e-prolungamento), Geometria: [dimensione e determinante](/geometria-1/basi-teoria.md#_0-richiami-di-algebra-lineare).
 
-Sistema lineare: $\vec y\,' = A(t)\vec y + \vec b(t)$, con $A, \vec b$ continue su un intervallo $I$.
+Sistema lineare: $\vec y\,{}' = A(t)\vec y + \vec b(t)$, con $A, \vec b$ continue su un intervallo $I$.
 
 > [!THM]
 > **Struttura delle soluzioni.**
-> 1. Le soluzioni dell'omogeneo $\vec y\,' = A(t)\vec y$ formano uno spazio vettoriale di **dimensione $n$**.
+> 1. Le soluzioni dell'omogeneo $\vec y\,{}' = A(t)\vec y$ formano uno spazio vettoriale di **dimensione $n$**.
 > 2. La soluzione generale del completo è $\vec y = \vec y_p + \vec y_{\text{om}}$ (una particolare più la generale dell'omogeneo).
 
 **Dimostrazione di 1.** La mappa $\vec y\mapsto\vec y(t_0)$ dallo spazio delle soluzioni a $\R^n$ è lineare; è iniettiva per l'unicità ed è suriettiva per l'esistenza (globale, perché il sistema è lineare). Quindi è un isomorfismo. $\square$
@@ -241,7 +241,7 @@ Per un blocco $2\times2$: $e^{tJ} = e^{\lambda t}\begin{pmatrix} 1 & t \\ 0 & 1 
 $$e^{tA} = e^{\alpha t}\begin{pmatrix} \cos\beta t & -\sin\beta t \\ \sin\beta t & \cos\beta t \end{pmatrix}.$$
 
 > [!TIP]
-> **Strategia di attacco:** riduci $A$ a forma di Jordan (o reale canonica), $A = PJP^{-1}$; calcola $e^{tJ}$ blocco per blocco; poi $e^{tA} = Pe^{tJ}P^{-1}$. Spesso non serve $P^{-1}$: per risolvere $\vec y\,' = A\vec y$ basta scrivere $\vec y = \sum c_i\,(\text{soluzioni dagli autovettori e catene})$ e imporre il dato.
+> **Strategia di attacco:** riduci $A$ a forma di Jordan (o reale canonica), $A = PJP^{-1}$; calcola $e^{tJ}$ blocco per blocco; poi $e^{tA} = Pe^{tJ}P^{-1}$. Spesso non serve $P^{-1}$: per risolvere $\vec y\,{}' = A\vec y$ basta scrivere $\vec y = \sum c_i\,(\text{soluzioni dagli autovettori e catene})$ e imporre il dato.
 
 ---
 
@@ -251,11 +251,11 @@ $$e^{tA} = e^{\alpha t}\begin{pmatrix} \cos\beta t & -\sin\beta t \\ \sin\beta t
 > [Matrice fondamentale](#_7-spazio-delle-soluzioni-e-wronskiano), [esponenziale](#_8-esponenziale-di-matrice).
 
 > [!THM]
-> **Formula di Duhamel.** Se $\Phi$ è una matrice fondamentale di $\vec y\,' = A(t)\vec y$, la soluzione di $\vec y\,' = A(t)\vec y + \vec b(t)$, $\vec y(t_0) = \vec y_0$ è
+> **Formula di Duhamel.** Se $\Phi$ è una matrice fondamentale di $\vec y\,{}' = A(t)\vec y$, la soluzione di $\vec y\,{}' = A(t)\vec y + \vec b(t)$, $\vec y(t_0) = \vec y_0$ è
 > $$\vec y(t) = \Phi(t)\Phi(t_0)^{-1}\vec y_0 + \Phi(t)\int_{t_0}^t\Phi(s)^{-1}\vec b(s)\dd s.$$
 > Per $A$ costante: $\displaystyle\vec y(t) = e^{(t-t_0)A}\vec y_0 + \int_{t_0}^te^{(t - s)A}\vec b(s)\dd s$.
 
-**Derivazione.** Si cerca $\vec y = \Phi(t)\vec c(t)$ ("le costanti variano"). Sostituendo: $\Phi'\vec c + \Phi\vec c\,' = A\Phi\vec c + \vec b$, e poiché $\Phi' = A\Phi$ resta $\Phi\vec c\,' = \vec b$, cioè $\vec c\,' = \Phi^{-1}\vec b$. Si integra. $\square$
+**Derivazione.** Si cerca $\vec y = \Phi(t)\vec c(t)$ ("le costanti variano"). Sostituendo: $\Phi'\vec c + \Phi\vec c\,{}' = A\Phi\vec c + \vec b$, e poiché $\Phi' = A\Phi$ resta $\Phi\vec c\,{}' = \vec b$, cioè $\vec c\,{}' = \Phi^{-1}\vec b$. Si integra. $\square$
 
 > [!THM]
 > **Caso scalare del secondo ordine.** Per $y'' + p\,y' + q\,y = g(t)$ con $y_1, y_2$ soluzioni indipendenti dell'omogenea e $W = y_1y_2' - y_2y_1'$:
@@ -272,10 +272,10 @@ $$e^{tA} = e^{\alpha t}\begin{pmatrix} \cos\beta t & -\sin\beta t \\ \sin\beta t
 > [Esponenziale di matrice](#_8-esponenziale-di-matrice), Analisi II: [differenziabilità e Jacobiana](/analisi-2/basi-teoria.md#_8-formula-del-gradiente-e-differenziale-totale).
 
 > [!DEF]
-> Un sistema è **autonomo** se $\vec y\,' = f(\vec y)$ (non dipende da $t$). Un **equilibrio** è un punto $\vec y^*$ con $f(\vec y^*) = \vec 0$: la funzione costante $\vec y\equiv\vec y^*$ è soluzione. Le **orbite** sono le immagini delle soluzioni nello spazio delle fasi; per l'unicità due orbite non si intersecano.
+> Un sistema è **autonomo** se $\vec y\,{}' = f(\vec y)$ (non dipende da $t$). Un **equilibrio** è un punto $\vec y^*$ con $f(\vec y^*) = \vec 0$: la funzione costante $\vec y\equiv\vec y^*$ è soluzione. Le **orbite** sono le immagini delle soluzioni nello spazio delle fasi; per l'unicità due orbite non si intersecano.
 
 > [!DEF]
-> **Linearizzazione** in $\vec y^*$: $\vec z\,' = J_f(\vec y^*)\,\vec z$, con $\vec z = \vec y - \vec y^*$.
+> **Linearizzazione** in $\vec y^*$: $\vec z\,{}' = J_f(\vec y^*)\,\vec z$, con $\vec z = \vec y - \vec y^*$.
 
 > [!THM]
 > **Stabilità per linearizzazione.** Sia $A = J_f(\vec y^*)$.
@@ -324,7 +324,7 @@ $$e^{tA} = e^{\alpha t}\begin{pmatrix} \cos\beta t & -\sin\beta t \\ \sin\beta t
 > [!PREREQ]
 > [Esponenziale di matrice](#_8-esponenziale-di-matrice), [stabilità per linearizzazione](#_10-equilibri-e-linearizzazione).
 
-Per $\vec y\,' = A\vec y$ con $A\in\R^{2\times2}$, posti $\tau = \operatorname{tr}A$, $\Delta = \det A$, gli autovalori sono le radici di $\lambda^2 - \tau\lambda + \Delta = 0$.
+Per $\vec y\,{}' = A\vec y$ con $A\in\R^{2\times2}$, posti $\tau = \operatorname{tr}A$, $\Delta = \det A$, gli autovalori sono le radici di $\lambda^2 - \tau\lambda + \Delta = 0$.
 
 | Condizione | Autovalori | Tipo | Stabilità |
 |---|---|---|---|

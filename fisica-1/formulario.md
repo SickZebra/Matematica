@@ -11,7 +11,7 @@ Le formule e gli enunciati da avere sempre sotto mano, in forma compatta per il 
 | $R$ | $8{,}314\,\mathrm{J/(mol\,K)}$ |
 | $1\,\mathrm{atm}$ | $1{,}013\cdot10^5\,\mathrm{Pa}$ |
 | $c_{\text{acqua}}$ | $4186\,\mathrm{J/(kg\,K)}$ |
-| $0\,^\circ\mathrm C$ | $273{,}15\,\mathrm K$ |
+| $0\,{}^\circ\mathrm C$ | $273{,}15\,\mathrm K$ |
 
 ## Cinematica
 
@@ -19,15 +19,15 @@ Le formule e gli enunciati da avere sempre sotto mano, in forma compatta per il 
 - Proiettile: gittata $\dfrac{v_0^2\sin2\alpha}{g}$, quota max $\dfrac{v_0^2\sin^2\alpha}{2g}$
 - Componenti intrinseche: $a_t = \dot v$, $\ a_n = \dfrac{v^2}{\rho}$
 - Circolare: $v = \omega R$, $\ a_n = \omega^2 R$, $\ a_t = \alpha R$, $\ T = \dfrac{2\pi}{\omega}$
-- Moti relativi: $\vec v = \vec v\,' + \vec v_{O'} + \vec\omega\times\vec r\,'$
-- Coriolis: $\vec a = \vec a\,' + \vec a_{\text{tr}} + 2\vec\omega\times\vec v\,'$
+- Moti relativi: $\vec v = \vec v\,{}' + \vec v_{O'} + \vec\omega\times\vec r\,{}'$
+- Coriolis: $\vec a = \vec a\,{}' + \vec a_{\text{tr}} + 2\vec\omega\times\vec v\,{}'$
 
 ## Dinamica del punto
 
 - $\vec F = m\vec a = \dfrac{\dd\vec p}{\dd t}$, $\quad \vec J = \Delta\vec p$
 - Attrito: statico $f_s \le \mu_s N$, dinamico $f_d = \mu_d N$
 - Piano inclinato: $a = g(\sin\theta - \mu_d\cos\theta)$; fermo se $\tan\theta \le \mu_s$
-- Forze apparenti: centrifuga $m\omega^2 r$ (verso l'esterno), Coriolis $-2m\vec\omega\times\vec v\,'$
+- Forze apparenti: centrifuga $m\omega^2 r$ (verso l'esterno), Coriolis $-2m\vec\omega\times\vec v\,{}'$
 - $\dfrac{\dd\vec L_O}{\dd t} = \vec M_O$, $\quad \vec L_O = \vec r\times m\vec v$
 
 ## Lavoro ed energia

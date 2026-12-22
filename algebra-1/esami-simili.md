@@ -15,7 +15,7 @@ Esercizi di allenamento nello stile degli scritti di Algebra. **Prova da solo**,
 
 ## Aritmetica
 
-### Esercizio 1 ⭐
+### Esercizio 1 ⭐ MCD e identità di Bézout
 
 Calcolare $d = \operatorname{MCD}(252, 198)$ con l'algoritmo di Euclide e trovare $x, y\in\Z$ con $252x + 198y = d$.
 
@@ -53,7 +53,7 @@ Quindi $x = 4$, $y = -5$.
 
 ---
 
-### Esercizio 2 ⭐
+### Esercizio 2 ⭐ Inverso modulo 43
 
 Calcolare l'inverso di $17$ modulo $43$ e risolvere $17x\equiv5 \pmod{43}$.
 
@@ -82,7 +82,7 @@ Quindi $17\cdot(-5)\equiv1$, cioè $17^{-1}\equiv-5\equiv38 \pmod{43}$.
 
 ---
 
-### Esercizio 3 ⭐⭐
+### Esercizio 3 ⭐⭐ Sistema di congruenze (teorema cinese)
 
 Risolvere il sistema
 $$
@@ -124,7 +124,7 @@ $$
 
 ---
 
-### Esercizio 4 ⭐
+### Esercizio 4 ⭐ Potenze modulo n
 
 Calcolare l'ultima cifra di $7^{222}$ e il resto di $3^{100}$ nella divisione per $7$.
 
@@ -149,7 +149,7 @@ $$3^{100}\equiv3^4 = 81 = 11\cdot7 + 4\equiv4 \pmod7.$$
 
 ## Gruppi
 
-### Esercizio 5 ⭐⭐
+### Esercizio 5 ⭐⭐ Ordine e segno di una permutazione
 
 In $S_9$ sia $\sigma = (1\ 3\ 5)(2\ 6)(4\ 7\ 8\ 9)$. Calcolare ordine e segno di $\sigma$. Poi scrivere in cicli disgiunti $\tau = (1\ 2\ 3)(3\ 4\ 5)\in S_5$ (composizione da destra a sinistra).
 
@@ -182,7 +182,7 @@ Quindi $\tau = (1\ 2\ 3\ 4\ 5)$, un $5$-ciclo: ordine $5$, pari (prodotto di due
 
 ---
 
-### Esercizio 6 ⭐⭐
+### Esercizio 6 ⭐⭐ Sottogruppi di un gruppo ciclico
 
 Elencare tutti i sottogruppi di $\Z/12\Z$ con i loro generatori. Quanti generatori ha $\Z/12\Z$? Qual è l'ordine di $[8]$?
 
@@ -211,7 +211,7 @@ Elencare tutti i sottogruppi di $\Z/12\Z$ con i loro generatori. Quanti generato
 
 ---
 
-### Esercizio 7 ⭐⭐
+### Esercizio 7 ⭐⭐ Un quoziente di C* con il primo teorema di isomorfismo
 
 Sia $S^1 = \{z\in\C : \abs z = 1\}$. Dimostrare che $S^1$ è un sottogruppo normale di $(\C^*, \cdot)$ e che $\C^*/S^1\cong(\R_{>0}, \cdot)$.
 
@@ -243,7 +243,7 @@ Cerca un omomorfismo suriettivo $\C^*\to\R_{>0}$ con nucleo $S^1$.
 
 ---
 
-### Esercizio 8 ⭐⭐⭐
+### Esercizio 8 ⭐⭐⭐ Nessun gruppo di ordine 30 è semplice
 
 Dimostrare che nessun gruppo di ordine $30$ è semplice.
 
@@ -283,7 +283,7 @@ In tutto $44 > 30$ elementi: assurdo.
 
 ---
 
-### Esercizio 9 ⭐⭐
+### Esercizio 9 ⭐⭐ Gruppi abeliani di ordine 72
 
 Classificare i gruppi abeliani di ordine $72$, scrivendoli sia con i divisori elementari sia con i fattori invarianti.
 
@@ -314,7 +314,7 @@ Classificare i gruppi abeliani di ordine $72$, scrivendoli sia con i divisori el
 
 ## Anelli e campi
 
-### Esercizio 10 ⭐⭐
+### Esercizio 10 ⭐⭐ Il quoziente degli interi di Gauss
 
 Dimostrare che $\Z[x]/(x^2 + 1)\cong\Z[i]$. Dedurre che $(x^2 + 1)$ è primo ma non massimale in $\Z[x]$, e trovare un ideale massimale che lo contiene.
 
@@ -341,7 +341,7 @@ In $\mathbb F_3$ il polinomio $x^2 + 1$ non ha radici ($0^2 + 1 = 1$, $1^2 + 1 =
 
 ---
 
-### Esercizio 11 ⭐⭐
+### Esercizio 11 ⭐⭐ Irriducibilità in Q[x]
 
 Stabilire se sono irriducibili in $\Q[x]$:
 $$f = x^3 - 3x + 1, \qquad g = x^4 + 10x + 5, \qquad h = x^4 + x + 1.$$
@@ -365,7 +365,7 @@ $$f = x^3 - 3x + 1, \qquad g = x^4 + 10x + 5, \qquad h = x^4 + x + 1.$$
 
 ---
 
-### Esercizio 12 ⭐⭐⭐
+### Esercizio 12 ⭐⭐⭐ Estensioni di campi e il campo con 8 elementi
 
 (a) Calcolare $[\Q(\sqrt2,\sqrt3):\Q]$ e il polinomio minimo di $\alpha = \sqrt2 + \sqrt3$. (b) In $\mathbb F_8 = \mathbb F_2[x]/(x^3 + x + 1)$, detta $\beta$ la classe di $x$, calcolare $\beta^{-1}$ e l'ordine di $\beta$ nel gruppo moltiplicativo.
 

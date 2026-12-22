@@ -18,11 +18,12 @@
   <meta name="theme-color" content="#14161b" media="(prefers-color-scheme: dark)">
 
   <!-- Tema chiaro/scuro automatico -->
-  <link rel="stylesheet" media="(prefers-color-scheme: light)" href="https://cdn.jsdelivr.net/npm/docsify-themeable@0.9.0/dist/css/theme-simple.css">
-  <link rel="stylesheet" media="(prefers-color-scheme: dark)" href="https://cdn.jsdelivr.net/npm/docsify-themeable@0.9.0/dist/css/theme-simple-dark.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify-sidebar-collapse@1.3.5/dist/sidebar.min.css">
+  <link rel="stylesheet" media="(prefers-color-scheme: light)" href="assets/vendor/docsify-plugins/theme-simple.css">
+  <link rel="stylesheet" media="(prefers-color-scheme: dark)" href="assets/vendor/docsify-plugins/theme-simple-dark.css">
+  <link rel="stylesheet" href="assets/vendor/katex-0.16.11/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/docsify-plugins/sidebar.min.css">
   <link rel="stylesheet" href="assets/studio.css">
+  <link rel="stylesheet" href="assets/studio-app.css">
 </head>
 <body>
   <div id="app">Caricamento…</div>
@@ -50,18 +51,13 @@
 
     window.$docsify = {
       name: "Studio Matematica",
-      repo: "https://github.com/SickZebra/Matematica",
       loadSidebar: true,
       alias: { "/.*/_sidebar.md": "/_sidebar.md" },
       subMaxLevel: 0,
       auto2top: true,
+      topMargin: 64,
       maxLevel: 3,
       relativePath: false,
-      search: {
-        placeholder: "Cerca in tutto il workspace…",
-        noData: "Nessun risultato",
-        depth: 3
-      },
       pagination: {
         previousText: "Precedente",
         nextText: "Successivo",
@@ -91,19 +87,19 @@
     };
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="assets/vendor/katex-0.16.11/katex.min.js"></script>
   <script src="assets/plugins.js"></script>
   <script src="assets/rimandi.js"></script>
+  <script src="assets/studio-app.js"></script>
   <script src="assets/animazioni.js"></script>
   <script src="assets/animazioni-scene.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/zoom-image.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-plugin-flexible-alerts@1.1.1/dist/docsify-plugin-flexible-alerts.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-sidebar-collapse@1.3.5/dist/docsify-sidebar-collapse.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@2.1.1/dist/docsify-copy-code.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination@2.10.1/dist/docsify-pagination.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-themeable@0.9.0/dist/js/docsify-themeable.min.js"></script>
+  <script src="assets/vendor/docsify-4.13.1/docsify.min.js"></script>
+  <script src="assets/vendor/docsify-4.13.1/zoom-image.min.js"></script>
+  <script src="assets/vendor/docsify-plugins/docsify-plugin-flexible-alerts.min.js"></script>
+  <script src="assets/vendor/docsify-plugins/docsify-sidebar-collapse.min.js"></script>
+  <script src="assets/vendor/docsify-plugins/docsify-copy-code.min.js"></script>
+  <script src="assets/vendor/docsify-plugins/docsify-pagination.min.js"></script>
+  <script src="assets/vendor/docsify-plugins/docsify-themeable.min.js"></script>
   <script>
     // Funziona anche offline (metro, aula senza rete) dopo la prima visita
     if ("serviceWorker" in navigator && location.protocol === "https:") {

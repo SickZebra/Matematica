@@ -19,7 +19,7 @@ Esercizi di allenamento nello stile degli scritti di Fisica I. **Prova da solo**
 
 ## Cinematica e dinamica del punto
 
-### Esercizio 1 ⭐
+### Esercizio 1 ⭐ Lancio orizzontale
 
 Un sasso viene lanciato orizzontalmente dal bordo di una scogliera alta $h = 20\,\mathrm m$ con velocità $v_0 = 10\,\mathrm{m/s}$. Calcolare: (a) il tempo di volo; (b) la distanza orizzontale percorsa; (c) il modulo della velocità all'impatto e l'angolo con l'orizzontale.
 
@@ -72,7 +72,7 @@ L'angolo sotto l'orizzontale è $\arctan(19{,}8/10) \approx 63^\circ$.
 
 ---
 
-### Esercizio 2 ⭐
+### Esercizio 2 ⭐ Due blocchi, un filo e l'attrito
 
 Un blocco di massa $m_1 = 2\,\mathrm{kg}$ è appoggiato su un tavolo orizzontale con coefficiente di attrito dinamico $\mu_d = 0{,}2$. Un filo ideale, che passa su una carrucola ideale al bordo del tavolo, lo collega a un blocco di massa $m_2 = 1\,\mathrm{kg}$ che pende verticalmente. Il sistema è in moto. Calcolare l'accelerazione e la tensione del filo.
 
@@ -120,7 +120,7 @@ $$T = m_2(g - a) = 1\cdot 7{,}84\,\mathrm N = 7{,}84\,\mathrm N.$$
 
 ---
 
-### Esercizio 3 ⭐⭐
+### Esercizio 3 ⭐⭐ Moneta su una piattaforma rotante
 
 Una piattaforma orizzontale ruota con velocità angolare costante $\omega$ attorno a un asse verticale. Una monetina è appoggiata a distanza $r$ dall'asse, con coefficiente di attrito statico $\mu_s$. Trovare la distanza massima $r_{\max}$ alla quale la moneta resta ferma rispetto alla piattaforma. Risolvere sia nel sistema inerziale sia in quello rotante.
 
@@ -147,7 +147,7 @@ r &\le \frac{\mu_s g}{\omega^2} = r_{\max}.
 \end{aligned}
 $$
 
-**Metodo 2 – Sistema rotante.** La moneta è ferma: la somma di forze reali e apparenti è nulla. Agisce la centrifuga $m\omega^2 r$ verso l'esterno (Coriolis è nulla perché $\vec v\,' = \vec 0$), bilanciata dall'attrito verso l'asse: $f_s = m\omega^2 r$. Si ritrova la stessa condizione. ✓
+**Metodo 2 – Sistema rotante.** La moneta è ferma: la somma di forze reali e apparenti è nulla. Agisce la centrifuga $m\omega^2 r$ verso l'esterno (Coriolis è nulla perché $\vec v\,{}' = \vec 0$), bilanciata dall'attrito verso l'asse: $f_s = m\omega^2 r$. Si ritrova la stessa condizione. ✓
 
 > [!TIP]
 > **Intuizione:** $r_{\max}$ non dipende dalla massa. Raddoppiando $\omega$, la zona "sicura" si riduce a un quarto.
@@ -158,7 +158,7 @@ $$
 
 ## Energia e oscillazioni
 
-### Esercizio 4 ⭐⭐
+### Esercizio 4 ⭐⭐ Giro della morte
 
 Un carrellino parte da fermo da un'altezza $h$ su una guida liscia che termina in un giro della morte circolare di raggio $R$. (a) Trovare l'altezza minima $h_{\min}$ per cui il carrellino percorre il giro senza staccarsi. (b) Con $h = h_{\min}$, trovare la reazione della guida nel punto più basso.
 
@@ -210,7 +210,7 @@ $$
 
 ---
 
-### Esercizio 5 ⭐⭐
+### Esercizio 5 ⭐⭐ Blocco contro una molla
 
 Un blocco di massa $m = 0{,}5\,\mathrm{kg}$ scivola su un piano orizzontale liscio con velocità $v_0 = 2\,\mathrm{m/s}$ e urta l'estremo libero di una molla orizzontale di costante $k = 200\,\mathrm{N/m}$, fissata dall'altro lato. Calcolare (a) la compressione massima; (b) il tempo durante il quale il blocco resta a contatto con la molla.
 
@@ -249,7 +249,7 @@ $$\Delta t = \frac{\pi}{\omega_0} = \frac{\pi}{20}\,\mathrm s \approx 0{,}157\,\
 
 ## Urti
 
-### Esercizio 6 ⭐⭐
+### Esercizio 6 ⭐⭐ Pendolo balistico
 
 Un proiettile di massa $m = 10\,\mathrm g$ si conficca in un blocco di legno di massa $M = 2\,\mathrm{kg}$ sospeso a un filo (pendolo balistico). Il blocco risale di $h = 5\,\mathrm{cm}$. Calcolare la velocità del proiettile e la frazione di energia cinetica dissipata nell'urto.
 
@@ -301,7 +301,7 @@ Quindi si dissipa il $\frac{M}{m+M} \approx 99{,}5\%$ dell'energia.
 
 ## Corpo rigido
 
-### Esercizio 7 ⭐⭐
+### Esercizio 7 ⭐⭐ Carrucola con massa
 
 Un disco omogeneo di massa $M = 2\,\mathrm{kg}$ e raggio $R$ può ruotare senza attrito attorno al proprio asse orizzontale fisso. Sul bordo è avvolto un filo ideale a cui è appeso un corpo di massa $m = 1\,\mathrm{kg}$. Il sistema parte da fermo. Calcolare l'accelerazione del corpo, la tensione del filo e la velocità dopo una discesa di $h = 1\,\mathrm m$.
 
@@ -355,7 +355,7 @@ $$
 
 ---
 
-### Esercizio 8 ⭐⭐⭐
+### Esercizio 8 ⭐⭐⭐ Proiettile contro un'asta incernierata
 
 Un'asta omogenea di massa $M = 3\,\mathrm{kg}$ e lunghezza $\ell = 1\,\mathrm m$ è incernierata senza attrito nell'estremo superiore $O$ e pende verticalmente in quiete. Un proiettile di massa $m = 0{,}1\,\mathrm{kg}$ con velocità orizzontale $v = 50\,\mathrm{m/s}$ colpisce l'estremo inferiore e vi resta conficcato. Calcolare (a) la velocità angolare subito dopo l'urto; (b) l'angolo massimo di cui ruota il sistema. (c) Si conserva la quantità di moto nell'urto?
 
@@ -410,7 +410,7 @@ $$
 
 ## Gravitazione
 
-### Esercizio 9 ⭐⭐
+### Esercizio 9 ⭐⭐ Satellite geostazionario
 
 Un satellite geostazionario si muove su un'orbita circolare equatoriale con periodo uguale a quello di rotazione terrestre, $T = 86\,164\,\mathrm s$ (giorno siderale). Dati $GM_T = 3{,}986\cdot 10^{14}\,\mathrm{m^3/s^2}$ e $R_T = 6371\,\mathrm{km}$, calcolare il raggio dell'orbita, la quota e la velocità orbitale.
 
@@ -453,7 +453,7 @@ $$v = \sqrt{\frac{GM_T}{r}} \approx 3{,}07\,\mathrm{km/s}.$$
 
 ## Fluidi
 
-### Esercizio 10 ⭐
+### Esercizio 10 ⭐ Cubo che galleggia
 
 Un cubo di legno di lato $10\,\mathrm{cm}$ e densità $\rho_\ell = 600\,\mathrm{kg/m^3}$ galleggia in acqua ($\rho_a = 1000\,\mathrm{kg/m^3}$). (a) Che frazione del volume è immersa? (b) Quale massa minima va appoggiata sopra il cubo per immergerlo completamente?
 
@@ -478,7 +478,7 @@ $$m = (\rho_a - \rho_\ell)\, V = 0{,}4\,\mathrm{kg}.$$
 
 ---
 
-### Esercizio 11 ⭐⭐
+### Esercizio 11 ⭐⭐ Getto da un serbatoio (Torricelli)
 
 Un grande serbatoio aperto contiene acqua fino a un'altezza di $2{,}6\,\mathrm m$ dal suolo. Sulla parete c'è un piccolo foro a $H = 0{,}8\,\mathrm m$ dal suolo. A che distanza orizzontale dalla parete il getto tocca terra?
 
@@ -520,7 +520,7 @@ $$
 
 ## Termodinamica
 
-### Esercizio 12 ⭐⭐
+### Esercizio 12 ⭐⭐ Ciclo di un gas perfetto
 
 Una mole di gas perfetto monoatomico compie il ciclo reversibile $A \to B \to C \to A$, con $A = (p_0, V_0)$:
 
@@ -581,9 +581,9 @@ Si ha $\eta < \eta_C$, come impone il [teorema di Carnot](/fisica-1/basi-teoria.
 
 ---
 
-### Esercizio 13 ⭐⭐⭐
+### Esercizio 13 ⭐⭐⭐ Mescolamento ed entropia
 
-In un recipiente isolato si mescolano $1\,\mathrm{kg}$ di acqua a $80\,^\circ\mathrm C$ e $1\,\mathrm{kg}$ di acqua a $20\,^\circ\mathrm C$ ($c = 4186\,\mathrm{J/(kg\,K)}$, capacità del recipiente trascurabile). Calcolare la temperatura di equilibrio e la variazione di entropia dell'universo.
+In un recipiente isolato si mescolano $1\,\mathrm{kg}$ di acqua a $80\,{}^\circ\mathrm C$ e $1\,\mathrm{kg}$ di acqua a $20\,{}^\circ\mathrm C$ ($c = 4186\,\mathrm{J/(kg\,K)}$, capacità del recipiente trascurabile). Calcolare la temperatura di equilibrio e la variazione di entropia dell'universo.
 
 <details>
 <summary>💡 Suggerimento</summary>
@@ -599,7 +599,7 @@ Il mescolamento è irreversibile, ma $S$ è una funzione di stato: per ciascuna 
 > [Calorimetria](/fisica-1/basi-teoria.md#_14-temperatura-calore-e-primo-principio), [entropia](/fisica-1/basi-teoria.md#_16-secondo-principio-macchine-termiche-entropia).
 
 **Passo 1 – Temperatura di equilibrio.** Masse e calori specifici uguali:
-$$T_e = \frac{T_1 + T_2}{2} = 50\,^\circ\mathrm C = 323{,}15\,\mathrm K.$$
+$$T_e = \frac{T_1 + T_2}{2} = 50\,{}^\circ\mathrm C = 323{,}15\,\mathrm K.$$
 
 **Passo 2 – Entropia di ciascuna massa.** Con $\dd S = mc\,\dd T/T$ lungo un percorso reversibile:
 $$

@@ -19,7 +19,7 @@ Esercizi di allenamento nello stile degli scritti e degli orali di Analisi reale
 
 ## Misura
 
-### Esercizio 1 ⭐
+### Esercizio 1 ⭐ Insiemi di misura nulla
 
 Dimostrare che $\lambda(\Q\cap[0,1]) = 0$ e che l'insieme di Cantor ha misura nulla. Dedurre che un insieme di misura nulla può essere più che numerabile.
 
@@ -43,7 +43,7 @@ Quindi $\lambda(C) = 1 - 1 = 0$ (misura del complementare in $[0,1]$, finita).
 
 ## Passaggio al limite
 
-### Esercizio 2 ⭐⭐
+### Esercizio 2 ⭐⭐ Un limite con la convergenza dominata
 
 Calcolare
 $$\lim_{n\to\infty}\int_0^1\frac{nx}{1 + n^2x^2}\dd x.$$
@@ -78,7 +78,7 @@ perché il logaritmo cresce più lentamente di ogni potenza. ✓
 
 ---
 
-### Esercizio 3 ⭐⭐
+### Esercizio 3 ⭐⭐ Passare al limite con dominio variabile
 
 Dimostrare che
 $$\lim_{n\to\infty}\int_0^n\Big(1 - \frac xn\Big)^n\dd x = 1.$$
@@ -114,7 +114,7 @@ $$\lim_n\int_0^\infty f_n = \int_0^\infty e^{-x}\dd x = 1.$$
 
 ---
 
-### Esercizio 4 ⭐⭐⭐
+### Esercizio 4 ⭐⭐⭐ Integrale e somma di 1/k²
 
 Dimostrare che
 $$\int_0^\infty\frac{x}{e^x - 1}\dd x = \sum_{k\ge1}\frac1{k^2} = \frac{\pi^2}{6}.$$
@@ -151,7 +151,7 @@ dove l'ultimo valore viene da [Parseval per $f(x) = x$](/analisi-2/esami-simili.
 
 ---
 
-### Esercizio 5 ⭐⭐
+### Esercizio 5 ⭐⭐ Controesempi per Fatou e per la dominazione
 
 Mostrare con un esempio che nel lemma di Fatou la disuguaglianza può essere stretta, e che nella convergenza dominata l'ipotesi di dominazione non si può togliere.
 
@@ -179,7 +179,7 @@ Fatou dà $0\le1$: **stretta**.
 
 ## Fubini–Tonelli
 
-### Esercizio 6 ⭐⭐⭐
+### Esercizio 6 ⭐⭐⭐ Quando Fubini non si applica
 
 Sia $f(x,y) = \dfrac{x^2 - y^2}{(x^2 + y^2)^2}$ su $(0,1)^2$. Calcolare i due integrali iterati e spiegare perché non contraddicono Fubini.
 
@@ -219,7 +219,7 @@ usando $\abs{x^2 - y^2} = \rho^2\abs{\cos2\theta}$. Quindi $f\notin L^1$ e Fubin
 
 ## Spazi Lp e convergenze
 
-### Esercizio 7 ⭐⭐
+### Esercizio 7 ⭐⭐ Inclusioni tra L¹ e L²
 
 (a) Dimostrare che su $[0,1]$ vale $\norm f_1\le\norm f_2$. (b) Mostrare che in $\R$ non vale né $L^2\subseteq L^1$ né $L^1\subseteq L^2$.
 
@@ -244,7 +244,7 @@ $$\int_0^1\abs f\cdot1\le\Big(\int_0^1\abs f^2\Big)^{1/2}\Big(\int_0^11^2\Big)^{
 
 ---
 
-### Esercizio 8 ⭐⭐
+### Esercizio 8 ⭐⭐ Gli intervalli che scorrono
 
 Su $[0,1]$ si numerino gli intervalli diadici $I_n = [j2^{-k}, (j+1)2^{-k}]$ con $n = 2^k + j$, $0\le j < 2^k$, e sia $f_n = \chi_{I_n}$. Dimostrare che $f_n\to0$ in $L^1$ e in misura, ma non quasi ovunque. Trovare una sottosuccessione convergente q.o.
 
@@ -268,7 +268,7 @@ Su $[0,1]$ si numerino gli intervalli diadici $I_n = [j2^{-k}, (j+1)2^{-k}]$ con
 
 ## Hilbert
 
-### Esercizio 9 ⭐⭐
+### Esercizio 9 ⭐⭐ Proiezione su polinomi di primo grado in L²
 
 In $L^2(-1,1)$ trovare il polinomio $p$ di grado $\le1$ più vicino a $f(x) = x^2$ e calcolare la distanza $\norm{f - p}_2$.
 
@@ -305,7 +305,7 @@ quindi $\norm{f - p}_2 = \sqrt{8/45} = \dfrac{2\sqrt{10}}{15}\approx0{,}42$.
 
 ## Derivazione
 
-### Esercizio 10 ⭐⭐
+### Esercizio 10 ⭐⭐ Quali funzioni sono assolutamente continue?
 
 Dire se sono assolutamente continue su $[0,1]$: (a) $f(x) = \sqrt x$; (b) la funzione di Cantor $c(x)$; (c) $g(x) = x\sin(1/x)$, $g(0) = 0$.
 

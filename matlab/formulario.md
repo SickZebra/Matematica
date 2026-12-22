@@ -111,7 +111,7 @@ switch x, case 1, ..., otherwise, ..., end
 - Eulero esplicito: $y_{n+1} = y_n + h\,f(t_n, y_n)$, ordine $1$
 - `[t, Y] = ode45(f, [t0 tf], y0)`: `f(t,y)` restituisce una **colonna**
 - `Y(:,k)` è la componente $k$ in tutti gli istanti
-- Ordine 2 $\to$ sistema: $\vec y = (x, x')$, $\ \vec y\,' = (y_2,\ g(t, y_1, y_2))$
+- Ordine 2 $\to$ sistema: $\vec y = (x, x')$, $\ \vec y\,{}' = (y_2,\ g(t, y_1, y_2))$
 
 > [!WARNING]
 > **Le 5 trappole d'esame:** (1) `x^2` invece di `x.^2` su un vettore; (2) variabili chiamate `i`, `sum`, `max`; (3) confronto `==` tra numeri reali; (4) indici che partono da $0$ nelle formule di quadratura; (5) `ode45` con una funzione che restituisce una riga.

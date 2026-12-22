@@ -514,7 +514,7 @@ end
 
 **Sistemi ed equazioni di ordine superiore.** Un'equazione di ordine $2$ si riduce a un sistema del primo ordine. Per l'oscillatore smorzato $x'' + 2\gamma x' + \omega^2 x = 0$ si pone $\vec y = (x, x')$:
 $$
-\vec y\,' = \begin{pmatrix} y_2 \\ -\omega^2 y_1 - 2\gamma y_2 \end{pmatrix}.
+\vec y\,{}' = \begin{pmatrix} y_2 \\ -\omega^2 y_1 - 2\gamma y_2 \end{pmatrix}.
 $$
 
 ```matlab

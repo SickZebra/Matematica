@@ -120,7 +120,7 @@ $$
 ## 4. Archimede e il metodo di esaustione
 
 > [!PREREQ]
-> [Mattoncino 3](#_3-euclide-e-gli-elementi); limiti e integrali: [Analisi II](/analisi-2/README.md).
+> [Mattoncino 3](#_3-euclide-e-gli-elementi); limiti e integrali: [Analisi II](/analisi-2/).
 
 **Archimede di Siracusa** (c. 287–212 a.C.) è il più grande matematico dell'antichità. Morì durante il sacco romano di Siracusa.
 
