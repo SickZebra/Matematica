@@ -23,7 +23,7 @@ Esercizi di allenamento ordinati come i capitoli delle dispense di Garroni e Mal
 
 ## Capitolo 1–2 · Curve, limiti e continuità
 
-### Esercizio 1 ⭐
+### Esercizio 1 ⭐ Lunghezza della cicloide
 
 Sia $\varphi(t) = (t - \sin t,\ 1 - \cos t)$, $t \in [0, 2\pi]$ (un arco di **cicloide**: il percorso di un punto sul bordo di una ruota di raggio $1$). Stabilire in quali punti la curva è regolare e calcolarne la lunghezza.
 
@@ -67,7 +67,7 @@ $$
 
 </details>
 
-### Esercizio 2 ⭐
+### Esercizio 2 ⭐ Due limiti nell'origine
 
 Stabilire se esistono i limiti in $(0,0)$ di
 $$f(x,y) = \frac{x^2y}{x^2+y^2}, \qquad g(x,y) = \frac{xy}{x^2+y^2}.$$
@@ -107,7 +107,7 @@ Per $m = 0$ vale $0$, per $m = 1$ vale $\tfrac12$: due restrizioni con limiti di
 
 ## Capitolo 3 · Calcolo differenziale
 
-### Esercizio 3 ⭐⭐
+### Esercizio 3 ⭐⭐ Continua e derivabile, ma differenziabile?
 
 Sia $f(x,y) = \dfrac{x^2y}{x^2+y^2}$ per $(x,y) \ne (0,0)$ e $f(0,0) = 0$. Stabilire se $f$ è continua, se ha derivate parziali e se è differenziabile in $(0,0)$. Calcolare le derivate direzionali in $(0,0)$.
 
@@ -143,7 +143,7 @@ $$f_v(0,0) = \lim_{t\to0}\frac{t^3\cos^2\alpha\sin\alpha}{t\cdot t^2} = \cos^2\a
 
 </details>
 
-### Esercizio 4 ⭐⭐
+### Esercizio 4 ⭐⭐ Punti critici e Hessiana
 
 Trovare e classificare i punti critici di $f(x,y) = x^3 + y^3 - 3xy$.
 
@@ -182,7 +182,7 @@ $$H = \begin{pmatrix} 6x & -3 \\ -3 & 6y \end{pmatrix}, \qquad \det H = 36xy - 9
 
 </details>
 
-### Esercizio 5 ⭐⭐
+### Esercizio 5 ⭐⭐ Derivare sotto il segno di integrale
 
 1. Calcolare $F'(x)$ per $x > 0$, dove $\displaystyle F(x) = \int_x^{x^2}\frac{\sin(xt)}{t}\dd t$.
 2. Per $a > 0$ sia $\displaystyle I(a) = \int_0^{\pi/2}\ln\big(a^2\cos^2 t + \sin^2 t\big)\dd t$. Calcolare $I'(a)$ e dedurre $I(a)$.
@@ -238,7 +238,7 @@ Per continuità vale anche in $a = 1$.
 
 ## Capitolo 4 · Dini, varietà, moltiplicatori di Lagrange
 
-### Esercizio 6 ⭐⭐
+### Esercizio 6 ⭐⭐ Funzione implicita e retta tangente
 
 Verificare che l'equazione $x^2 + y^3 + xy - 3 = 0$ definisce, vicino a $(1,1)$, una funzione $y = g(x)$. Calcolare $g'(1)$ e scrivere la retta tangente.
 
@@ -261,7 +261,7 @@ $$g'(1) = -\frac{\partial_xF(1,1)}{\partial_yF(1,1)} = -\frac34.$$
 
 </details>
 
-### Esercizio 7 ⭐⭐
+### Esercizio 7 ⭐⭐ Massimi e minimi vincolati su una circonferenza
 
 Trovare massimo e minimo di $f(x,y) = x + 2y$ sulla circonferenza $x^2 + y^2 = 5$.
 
@@ -289,7 +289,7 @@ Dalle prime due $\lambda \ne 0$ e $y = 2x$. Sostituendo: $5x^2 = 5$, quindi $x =
 
 </details>
 
-### Esercizio 8 ⭐⭐⭐
+### Esercizio 8 ⭐⭐⭐ Estremi su un'intersezione cilindro-piano
 
 Sia $\Sigma = \{(x,y,z) : x^2 + y^2 = 2,\ x + z = 1\}$ (l'intersezione di un cilindro con un piano).
 
@@ -332,7 +332,7 @@ Dalla terza $\mu = 1$, e la prima diventa $2\lambda x = 0$. Dalla seconda $\lamb
 
 ## Capitolo 5 · Funzioni olomorfe e serie di potenze
 
-### Esercizio 9 ⭐
+### Esercizio 9 ⭐ Ricostruire una funzione olomorfa
 
 Verificare che $u(x,y) = e^x(x\cos y - y\sin y)$ è armonica e trovare $v$ tale che $f = u + iv$ sia intera. Scrivere $f$ in funzione di $z$.
 
@@ -370,7 +370,7 @@ $$v = e^x\big(x\sin y + y\cos y - \sin y + \sin y\big) + c(x) = e^x(x\sin y + y\
 
 </details>
 
-### Esercizio 10 ⭐⭐
+### Esercizio 10 ⭐⭐ Raggio di convergenza e somma
 
 Trovare raggio e insieme di convergenza di $\displaystyle\sum_{n\ge1}\frac{x^n}{n\,3^n}$ e calcolarne la somma.
 
@@ -401,7 +401,7 @@ $$\sum_{n\ge1}\frac{x^n}{n3^n} = -\ln\Big(1 - \frac x3\Big) = \ln\frac{3}{3 - x}
 
 ## Capitolo 6 · Forme differenziali
 
-### Esercizio 11 ⭐⭐
+### Esercizio 11 ⭐⭐ Forma esatta e potenziale
 
 Sia $\omega = (2xy + 1)\dd x + (x^2 + 3y^2)\dd y$. Stabilire se è esatta, trovarne un potenziale e calcolare l'integrale lungo una qualsiasi curva da $(0,0)$ a $(1,2)$.
 
@@ -430,7 +430,7 @@ $$
 
 </details>
 
-### Esercizio 12 ⭐⭐
+### Esercizio 12 ⭐⭐ La forma angolare lungo tre curve
 
 Sia $\omega = \dfrac{x\dd y - y\dd x}{x^2 + y^2}$ in $\R^2 \setminus \{(0,0)\}$. Calcolare $\int_\gamma\omega$ quando $\gamma$ è:
 1. l'ellisse $\frac{x^2}{4} + y^2 = 1$ percorsa in senso antiorario;
@@ -471,7 +471,7 @@ Sulla circonferenza unitaria antioraria l'integrale è $2\pi$ (📖 Oss. 6.2.24)
 
 ## Capitolo 7 · Integrali doppi e teoremi nel piano
 
-### Esercizio 13 ⭐
+### Esercizio 13 ⭐ Integrale doppio in coordinate polari
 
 Calcolare $\displaystyle\iint_D x^2\dd x\dd y$, dove $D = \{(x,y) : 1 \le x^2 + y^2 \le 4,\ y \ge 0\}$.
 
@@ -504,7 +504,7 @@ $$
 
 </details>
 
-### Esercizio 14 ⭐⭐
+### Esercizio 14 ⭐⭐ Stokes nel piano, in due modi
 
 Sia $\Omega$ il disco unitario. Calcolare $\displaystyle\int_{\partial\Omega^+}y^3\dd x - x^3\dd y$ in due modi: direttamente e con la formula di Stokes nel piano.
 
@@ -541,7 +541,7 @@ usando $\int_0^{2\pi}\sin^4 t\dd t = \int_0^{2\pi}\cos^4 t\dd t = \frac{3\pi}{4}
 
 ## Capitolo 8 · Analisi complessa e residui
 
-### Esercizio 15 ⭐⭐
+### Esercizio 15 ⭐⭐ Singolarità e residui
 
 Sia $f(z) = \dfrac{e^z}{z^2(z - 1)}$.
 1. Classificare le singolarità di $f$ e calcolarne i residui.
@@ -581,7 +581,7 @@ Infiniti termini negativi: $0$ è essenziale, con $\operatorname{Res} = \frac16$
 
 </details>
 
-### Esercizio 16 ⭐⭐
+### Esercizio 16 ⭐⭐ Integrale trigonometrico con i residui
 
 Calcolare $\displaystyle\int_0^{2\pi}\frac{\dd t}{2 + \cos t}$ con il teorema dei residui.
 
@@ -612,7 +612,7 @@ $$\int_0^{2\pi}\frac{\dd t}{2 + \cos t} = 2\pi i\cdot\frac{1}{\sqrt3\,i} = \frac
 
 </details>
 
-### Esercizio 17 ⭐⭐⭐
+### Esercizio 17 ⭐⭐⭐ Integrali impropri con i residui
 
 Calcolare
 $$\text{(a)}\ \int_{-\infty}^{+\infty}\frac{\dd x}{(x^2 + 1)^2}, \qquad \text{(b)}\ \int_{-\infty}^{+\infty}\frac{\cos x}{x^2 + 4}\dd x .$$
@@ -665,7 +665,7 @@ La parte immaginaria, $\int\frac{\sin x}{x^2 + 4}\dd x = 0$, è coerente con il 
 
 ## Capitolo 9 · Superfici, integrali tripli, Stokes e divergenza
 
-### Esercizio 18 ⭐
+### Esercizio 18 ⭐ Integrale triplo su un paraboloide
 
 Calcolare
 $$\iiint_E z \dd x\dd y\dd z,$$
@@ -716,7 +716,7 @@ $$
 
 </details>
 
-### Esercizio 19 ⭐⭐
+### Esercizio 19 ⭐⭐ Volume del cono gelato
 
 Calcolare il volume del "cono gelato"
 $$E = \left\{(x,y,z) : x^2+y^2+z^2 \le 4,\ \ z \ge \sqrt{x^2+y^2}\right\}.$$
@@ -753,7 +753,7 @@ L'integrale si spezza in un prodotto perché gli estremi sono costanti e la funz
 
 </details>
 
-### Esercizio 20 ⭐⭐⭐
+### Esercizio 20 ⭐⭐⭐ Lavoro con il teorema di Stokes
 
 Sia $F(x,y,z) = (y, z, x)$ e sia $\gamma$ la circonferenza intersezione della sfera $x^2 + y^2 + z^2 = 1$ con il piano $x + y + z = 0$, percorsa in senso antiorario se vista dal punto $(1,1,1)$. Calcolare il lavoro $\int_\gamma\langle F, T\rangle\dd s$.
 
@@ -792,7 +792,7 @@ $$
 
 </details>
 
-### Esercizio 21 ⭐⭐⭐
+### Esercizio 21 ⭐⭐⭐ Flusso con il teorema della divergenza
 
 Calcolare il flusso uscente del campo $F = (x^3, y^3, z^3)$ attraverso la sfera $x^2 + y^2 + z^2 = R^2$.
 
@@ -837,7 +837,7 @@ Quindi $\Phi = \dfrac{3}{R}\cdot\dfrac{4\pi R^6}{5} = \dfrac{12\pi R^5}{5}$. ✓
 
 Quattro esercizi con la **stessa struttura** della [prova del 26/11/2026](/analisi-2/esami-svolti.md), ma con numeri nuovi. Tempo consigliato: 2 ore, senza aprire gli svolgimenti. Poi correggi con le soluzioni e segna gli errori nel [registro errori](/registro-errori.md).
 
-### Esercizio 22 ⭐
+### Esercizio 22 ⭐ Simulazione: lunghezza e retta tangente
 
 Si consideri la curva $\varphi(t) = \big(t^2,\ \tfrac23 t^3\big)$, $t \in [0, \sqrt3]$.
 1. Calcolare la lunghezza della curva.
@@ -867,7 +867,7 @@ $$y - 2\sqrt3 = \sqrt3(x - 3) \iff y = \sqrt3\,x - \sqrt3 .$$
 
 </details>
 
-### Esercizio 23 ⭐⭐
+### Esercizio 23 ⭐⭐ Simulazione: derivata direzionale e differenziabilità
 
 Sia
 $$
@@ -901,7 +901,7 @@ $f$ non è differenziabile in $(0,0)$.
 
 </details>
 
-### Esercizio 24 ⭐⭐
+### Esercizio 24 ⭐⭐ Simulazione: estremi di un'esponenziale su un semidisco
 
 Sia $f(x,y) = \dfrac{e^{x^2 - xy + y^2}}{e^{2(x + y)}}$.
 1. Determinare e classificare i punti stazionari liberi di $f$.
@@ -942,7 +942,7 @@ $\psi'(s) = -s - 2 < 0$ su $[-1,\sqrt2]$: decrescente. $\psi(-1) = 3$ (in $(-1,0
 
 </details>
 
-### Esercizio 25 ⭐⭐
+### Esercizio 25 ⭐⭐ Simulazione: Dini in due punti e un limite
 
 Si consideri l'equazione $f(x,y) = y^2 - ye^x + 2x = 0$.
 1. Mostrare che esistono esattamente due punti con ascissa $0$ intorno ai quali l'equazione definisce una funzione implicita $y = \varphi(x)$, e calcolare $\varphi'(0)$ in ciascuno.
@@ -1251,7 +1251,7 @@ Quindi $A = \tfrac12\int_0^{2\pi}\tfrac34\sin^2(2t)\dd t = \tfrac38\cdot\pi = \t
 
 ## Complementi (fuori dalle dispense)
 
-### Esercizio 35 ⭐⭐
+### Esercizio 35 ⭐⭐ Convergenza puntuale e uniforme
 
 Studiare la convergenza puntuale e uniforme di $f_n(x) = nx\,e^{-nx}$ su $[0, +\infty)$ e su $[a, +\infty)$ con $a > 0$.
 
@@ -1283,7 +1283,7 @@ Convergenza **uniforme**.
 
 </details>
 
-### Esercizio 36 ⭐⭐⭐
+### Esercizio 36 ⭐⭐⭐ Serie di Fourier di x e somma di 1/n²
 
 Calcolare la serie di Fourier di $f(x) = x$ su $(-\pi, \pi)$, prolungata per periodicità. Usarla per dimostrare che
 $$\sum_{n\ge1}\frac{1}{n^2} = \frac{\pi^2}{6}.$$
@@ -1329,7 +1329,7 @@ $$
 
 </details>
 
-### Esercizio 37 ⭐⭐
+### Esercizio 37 ⭐⭐ Equazione lineare con risonanza
 
 Risolvere il problema di Cauchy
 $$y'' - 3y' + 2y = e^x, \qquad y(0) = 0,\quad y'(0) = 0.$$

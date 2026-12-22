@@ -43,7 +43,7 @@ La teoria è costruita **a mattoncini**: ogni argomento richiama esplicitamente 
 ## 1. Sintassi proposizionale
 
 > [!PREREQ]
-> Induzione sui naturali: [Algebra I](/algebra-1/README.md).
+> Induzione sui naturali: [Algebra I](/algebra-1/).
 
 > [!DEF]
 > Fissato un insieme di **lettere proposizionali** $P=\{p_0,p_1,\dots\}$, l'insieme delle **formule** è il più piccolo insieme di stringhe tale che:

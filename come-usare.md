@@ -8,6 +8,27 @@
 
 Il tema chiaro o scuro segue automaticamente le impostazioni del telefono.
 
+## Orientarsi nelle pagine
+
+- **Barra in alto:** mostra la sezione che stai leggendo. Toccala per aprire l'**indice della pagina**. ☰ apre il menu delle materie, la lente la ricerca.
+- **Schede in basso:** Programma, Teoria, Esercizi, Esami e Formule della materia in cui sei. Si nascondono mentre leggi e tornano appena scorri verso l'alto.
+- **Riprendi:** quando riapri una pagina ti propone di tornare al punto in cui eri. La Home ricorda le ultime tre pagine.
+- **Ricerca:** cerca in tutte le materie e mostra per primi le definizioni e i teoremi. Se sei dentro una materia puoi limitarla a quella.
+
+## Studiare attivamente
+
+- **Esercizi:** dopo ogni svolgimento segna **✓ Riuscito** o **↻ Da rifare**. In cima alla pagina puoi filtrare per stato e difficoltà, e la Home raccoglie gli esercizi da rifare.
+- **[🃏 Ripasso](ripasso.md):** le definizioni e i teoremi diventano carte che tornano a distanza sempre maggiore.
+
+## Portare i progressi da iPhone a iPad
+
+Spunte, esercizi segnati, carte e posizione di lettura restano sul dispositivo. Per averli anche sull'altro, copia il codice qui e incollalo lì. I progressi si **uniscono**: niente di quello che c'è già viene cancellato.
+
+<div id="trasferisci"></div>
+
+> [!NOTE]
+> Su iPhone e iPad l'app nella schermata Home e Safari tengono i progressi separati. Usa sempre la stessa, oppure passa il codice anche tra loro due.
+
 ## Chiedere modifiche a Claude dal telefono
 
 Il sito è un repository GitHub, quindi Claude può modificarlo anche quando non hai il PC:

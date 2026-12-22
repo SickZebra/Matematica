@@ -14,7 +14,7 @@ Esercizi di allenamento nello stile delle prove al computer. **Scrivi il codice 
 
 ## Linguaggio
 
-### Esercizio 1 ⭐
+### Esercizio 1 ⭐ Grafico e massimo di una funzione
 
 Disegnare $f(x) = x^2 e^{-x}$ su $[0, 5]$ con $501$ punti, e trovare con MATLAB il massimo di $f$ sul campione e il punto in cui è raggiunto. Confrontare con il risultato esatto.
 
@@ -49,7 +49,7 @@ ymax                           % 0.5413
 
 ---
 
-### Esercizio 2 ⭐
+### Esercizio 2 ⭐ Vettori senza cicli
 
 Dato `v = [7 2 9 4 1 8 3]`, scrivere **senza cicli** le istruzioni che: (a) contano gli elementi maggiori della media; (b) azzerano quegli elementi in una copia `w`; (c) invertono l'ordine di `v`; (d) sommano gli elementi di posto pari.
 
@@ -75,7 +75,7 @@ sum(v(2:2:end))         % (d) 2 + 4 + 8 = 14
 
 ---
 
-### Esercizio 3 ⭐⭐
+### Esercizio 3 ⭐⭐ Somme armoniche con while
 
 Scrivere una funzione `n = primo_supera(L)` che restituisce il più piccolo $n$ tale che
 $$H_n = \sum_{k=1}^n \frac1k > L.$$
@@ -120,7 +120,7 @@ find(cumsum(1 ./ (1:1000)) > 5, 1)   % 83
 
 ---
 
-### Esercizio 4 ⭐⭐
+### Esercizio 4 ⭐⭐ La serie di Leibniz per π
 
 Approssimare $\pi$ con la serie di Leibniz
 $$\pi = 4\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+1}$$
@@ -154,7 +154,7 @@ Entrambi danno $3{,}1405926538$.
 
 ---
 
-### Esercizio 5 ⭐⭐
+### Esercizio 5 ⭐⭐ Sistema tridiagonale
 
 Costruire senza cicli la matrice tridiagonale $A \in \R^{10\times10}$ con $2$ sulla diagonale e $-1$ sulle due codiagonali. Risolvere $A\vec x = \vec 1$, controllare il residuo e confrontare con la soluzione esatta $x_i = \dfrac{i\,(n + 1 - i)}{2}$.
 
@@ -185,7 +185,7 @@ cond(A)                          % 48.37
 
 ## Calcolo numerico
 
-### Esercizio 6 ⭐⭐
+### Esercizio 6 ⭐⭐ Bisezione per x = cos x
 
 Con il metodo di bisezione trovare la radice di $x = \cos x$ in $[0, 1]$ con tolleranza $10^{-6}$. Prevedere **prima** quante iterazioni servono, poi verificarlo contandole.
 
@@ -231,7 +231,7 @@ k                  % 19
 
 ---
 
-### Esercizio 7 ⭐⭐
+### Esercizio 7 ⭐⭐ Newton per la radice di 2
 
 Applicare il metodo di Newton a $f(x) = x^2 - 2$ partendo da $x_0 = 1$. Stampare per $5$ iterazioni il valore e l'errore $\abs{x_k - \sqrt2}$, e commentare la velocità di convergenza.
 
@@ -271,7 +271,7 @@ end
 
 ---
 
-### Esercizio 8 ⭐⭐
+### Esercizio 8 ⭐⭐ Trapezi e Simpson a confronto
 
 Calcolare $\displaystyle\int_0^1 e^{-x^2}\dd x$ con i trapezi e con Simpson compositi per $n = 10, 20, 40$. Confrontare con `integral` e verificare l'ordine dei metodi.
 
@@ -308,7 +308,7 @@ end
 
 ---
 
-### Esercizio 9 ⭐⭐⭐
+### Esercizio 9 ⭐⭐⭐ Eulero esplicito e ode45
 
 Risolvere il problema di Cauchy
 $$y' = -2y + t, \qquad y(0) = 1$$
@@ -363,7 +363,7 @@ Dimezzando $h$ l'errore si dimezza ($3{,}50/1{,}72 \approx 2{,}03$; $1{,}72/0{,}
 
 ---
 
-### Esercizio 10 ⭐
+### Esercizio 10 ⭐ Superficie e massimo su griglia
 
 Disegnare la superficie $z = x\,e^{-x^2-y^2}$ su $[-2,2]^2$ e trovare numericamente il massimo sulla griglia. Confrontare con il massimo esatto.
 
@@ -387,7 +387,7 @@ surf(X, Y, Z), shading interp, colorbar
 
 ---
 
-### Esercizio 11 ⭐⭐⭐
+### Esercizio 11 ⭐⭐⭐ Cancellazione numerica
 
 Calcolare le radici di $x^2 - 10^8x + 1 = 0$ con la formula risolutiva standard. Spiegare perché la radice piccola risulta sbagliata e proporre una formula stabile.
 

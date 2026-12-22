@@ -1,4 +1,4 @@
-/* Plugin del workspace: formule KaTeX, checklist cliccabili, dashboard, "riprendi da qui". */
+/* Plugin del workspace: formule KaTeX, checklist cliccabili, dashboard. */
 (function () {
   var cfg = window.$docsify;
   var store = {
@@ -141,25 +141,10 @@
     return { done: done, total: tasks.length };
   }
 
-  function dashboardPlugin(hook, vm) {
+  function dashboardPlugin(hook) {
     hook.doneEach(function () {
       var el = document.getElementById('dashboard');
       if (el) buildDashboard(el);
-      var resume = document.getElementById('resume');
-      if (resume) {
-        var last = store.get('studio:last');
-        var lastTitle = store.get('studio:lastTitle');
-        resume.innerHTML = last
-          ? '▶️ <b>Riprendi da qui:</b> <a href="#/' + last + '">' + (lastTitle || last) + '</a>'
-          : '👋 Benvenuto! Scegli una materia per iniziare.';
-      }
-      // memorizza l'ultima pagina di studio visitata (non la home)
-      var path = vm.route.path.replace(/^\//, '');
-      if (path && path !== '' && path.indexOf('/') > 0) {
-        var h1 = document.querySelector('.markdown-section h1');
-        store.set('studio:last', path);
-        store.set('studio:lastTitle', h1 ? h1.textContent.replace(/[#¶]/g, '').trim() : path);
-      }
     });
   }
 

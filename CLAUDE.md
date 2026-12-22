@@ -8,6 +8,8 @@ Ruolo: docente e tutor universitario di Matematica. Lingua: italiano.
 
 - `index.html`: configurazione Docsify e **dati degli esami** (`window.STUDIO.esami`: CFU, codice, `data` appello "AAAA-MM-GG" oppure `null`).
 - `assets/plugins.js`: rendering KaTeX, checklist cliccabili, dashboard. `assets/studio.css`: stile.
+- `assets/studio-app.js` e `assets/studio-app.css`: barra in alto e indice della pagina, schede della materia, ricerca, "riprendi", esercizi riusciti/da rifare, ripasso a carte (`ripasso.md`), trasferimento dei progressi.
+- `assets/vendor/`: librerie (KaTeX, Docsify e plugin) servite dal sito, senza CDN. Per aggiornarne una segui `assets/vendor/README.md`.
 - `_sidebar.md`: menu laterale (va aggiornato se si aggiungono pagine).
 - Una cartella per esame (`analisi-2/`, `algebra-1/`, …) con:
   - `README.md`: programma d'esame come checklist `- [ ]` / `- [x]`, più le info sull'esame. Le righe `- [ ]` alimentano le barre di avanzamento: usale **solo** per gli argomenti del programma.
@@ -31,6 +33,9 @@ Ruolo: docente e tutor universitario di Matematica. Lingua: italiano.
 2. **Zero salti logici:** esplicita ogni passaggio algebrico e cita il teorema usato in ogni passo.
 3. **Verifica i risultati:** quando possibile ricontrolla con un secondo metodo (per esempio strati contro fili) e scrivi la verifica.
 4. I programmi nei `README.md` sono ricostruiti: se l'utente fornisce quello ufficiale, sostituiscilo.
+
+5. **Titoli degli esercizi:** `### Esercizio N ⭐⭐ Titolo breve`. Il titolo compare nell'indice e nella ricerca. Il numero identifica l'esercizio nei progressi salvati: aggiungi quelli nuovi in fondo, senza rinumerare.
+6. **Carte di ripasso:** nascono da sole dai riquadri `[!DEF]` e `[!THM]` che iniziano con un titolo in grassetto. Un teorema senza titolo non diventa una carta.
 
 ## Formattazione obbligatoria
 

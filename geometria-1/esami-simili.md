@@ -16,7 +16,7 @@ Esercizi di allenamento nello stile degli scritti di Geometria. **Prova da solo*
 
 ## Endomorfismi
 
-### Esercizio 1 ⭐
+### Esercizio 1 ⭐ Diagonalizzare una matrice 3×3
 
 Stabilire se la matrice
 $$A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 3 & 0 \\ 2 & -4 & 2 \end{pmatrix}$$
@@ -61,7 +61,7 @@ $$P = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 0 & 1 \\ -2 & 1 & -2 \end{pmatrix}, \qqua
 
 ---
 
-### Esercizio 2 ⭐⭐
+### Esercizio 2 ⭐⭐ Diagonalizzabilità con parametro
 
 Al variare di $k \in \R$, stabilire per quali valori la matrice
 $$A_k = \begin{pmatrix} 1 & 0 & 0 \\ k & 1 & 0 \\ 1 & k & 2 \end{pmatrix}$$
@@ -99,7 +99,7 @@ $$J = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}.$$
 
 ---
 
-### Esercizio 3 ⭐⭐⭐
+### Esercizio 3 ⭐⭐⭐ Base di Jordan
 
 Determinare la forma canonica di Jordan, il polinomio minimo e una base di Jordan della matrice
 $$C = \begin{pmatrix} 1 & 1 & 0 & 0 \\ -1 & 3 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 1 & 0 & 0 & 2 \end{pmatrix}.$$
@@ -163,7 +163,7 @@ $$P^{-1}CP = \begin{pmatrix} 2 & 1 & 0 & 0 \\ 0 & 2 & 1 & 0 \\ 0 & 0 & 2 & 0 \\ 
 
 ---
 
-### Esercizio 4 ⭐⭐
+### Esercizio 4 ⭐⭐ Polinomio minimo e inversa con Cayley–Hamilton
 
 Sia
 $$M = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}.$$
@@ -207,7 +207,7 @@ $$M^{-1} = \frac{1}{12}\begin{pmatrix} 6 & 0 & 0 \\ -3 & 6 & 0 \\ 0 & 0 & 4 \end
 
 ## Forme bilineari e spazi euclidei
 
-### Esercizio 5 ⭐⭐
+### Esercizio 5 ⭐⭐ Gram–Schmidt e proiezione ortogonale
 
 In $\R^4$ con il prodotto scalare standard sia $W = \langle\vec v_1, \vec v_2, \vec v_3\rangle$, con
 $$\vec v_1 = (1,1,0,0),\quad \vec v_2 = (1,0,1,0),\quad \vec v_3 = (0,1,1,1).$$
@@ -264,7 +264,7 @@ $$d(\vec w, W) = \tfrac47\sqrt{1+1+1+4} = \frac{4}{\sqrt7}.$$
 
 ---
 
-### Esercizio 6 ⭐⭐
+### Esercizio 6 ⭐⭐ Segnatura con parametro
 
 Al variare di $k \in \R$, determinare la segnatura della forma quadratica
 $$q_k(x, y, z) = x^2 + 2xy + k\,y^2 + 2yz + z^2.$$
@@ -309,7 +309,7 @@ con $D_1 = 1$, $D_2 = k - 1$, $D_3 = k - 2$. Per [Jacobi](/geometria-1/basi-teor
 
 ---
 
-### Esercizio 7 ⭐⭐
+### Esercizio 7 ⭐⭐ Teorema spettrale all'opera
 
 Diagonalizzare con una matrice **ortogonale** la matrice simmetrica
 $$S = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}.$$
@@ -350,7 +350,7 @@ $$Q^{\mathsf T}SQ = \begin{pmatrix} 4 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pma
 
 ## Geometria affine ed euclidea
 
-### Esercizio 8 ⭐⭐
+### Esercizio 8 ⭐⭐ Distanza tra due rette nello spazio
 
 In $\R^3$ si considerino le rette
 $$r : \begin{cases} x = 1 + t \\ y = t \\ z = 0 \end{cases} \qquad s : \begin{cases} x = 0 \\ y = u \\ z = 2 - u \end{cases}$$
@@ -404,7 +404,7 @@ da cui $t = 0$, $u = 1$. I punti sono $H = (1, 0, 0) \in r$ e $K = (0, 1, 1) \in
 
 ---
 
-### Esercizio 9 ⭐⭐
+### Esercizio 9 ⭐⭐ Forma canonica di una conica
 
 Classificare la conica
 $$\mathcal C : 5x^2 + 4xy + 2y^2 - 10x - 4y - 1 = 0,$$
@@ -446,7 +446,7 @@ Il semiasse lungo $\sqrt6$ sta lungo $(1,-2)$ (autovalore più piccolo).
 
 ---
 
-### Esercizio 10 ⭐⭐
+### Esercizio 10 ⭐⭐ Un fascio di coniche con parametro
 
 Classificare, al variare di $k \in \R$, la conica
 $$\mathcal C_k : x^2 + 2kxy + y^2 - 2x = 0.$$
@@ -485,7 +485,7 @@ Gli asintoti hanno direzioni $(m_\pm, 1)$. **Verifica:** il prodotto $m_+m_- = 1
 
 ## Quadriche e proiettivo
 
-### Esercizio 11 ⭐
+### Esercizio 11 ⭐ Riconoscere una quadrica
 
 Riconoscere la quadrica $x^2 + y^2 - z^2 + 2z = 0$.
 
@@ -508,7 +508,7 @@ La segnatura di $A$ è $(2,1)$ e $\det B < 0$: due falde, come da [tabella](/geo
 
 ---
 
-### Esercizio 12 ⭐⭐⭐
+### Esercizio 12 ⭐⭐⭐ Proiettività da quattro punti
 
 In $\mathbb P^2(\R)$ trovare la proiettività che manda i punti
 $$E_0 = [1:0:0],\ E_1 = [0:1:0],\ E_2 = [0:0:1],\ E_3 = [1:1:1]$$
