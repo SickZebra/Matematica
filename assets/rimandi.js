@@ -411,6 +411,7 @@
   function linkExplicit(rootEl, subject, skipBefore) {
     rootEl.querySelectorAll('a[href]').forEach(function (a) {
       if (a.hasAttribute('data-rif') || a.hasAttribute('data-sez')) return;
+      if (a.closest('.rif-skip, h1, h2, h3, h4')) return; // titoli e pulsanti restano navigazione normale
       var href = a.getAttribute('href');
       if (/^rif:/.test(href)) {
         var key = resolve(href, subject);
@@ -683,6 +684,11 @@
   if (cfg) {
     document.addEventListener('click', onClick);
     cfg.plugins = (cfg.plugins || []).concat([plugin]);
+    // Usati da studio-app.js (ricerca e ripasso)
+    core.load = load;
+    core.renderMd = renderMd;
+    core.link = function (el, subject, own) { linkExplicit(el, subject, null); autoLink(el, subject, own); };
+    core.open = function (key) { open({ kind: 'box', key: key }); };
   }
   root.Rimandi = core;
 })(this);

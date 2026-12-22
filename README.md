@@ -1,6 +1,8 @@
 # 📐 Studio Matematica
 
-<div id="resume"></div>
+<div id="resume" class="rif-skip"></div>
+
+<div id="oggi" class="rif-skip"></div>
 
 <div id="dashboard"></div>
 

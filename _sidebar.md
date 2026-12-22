@@ -1,4 +1,5 @@
 - [🏠 Home](/)
+- [🃏 Ripasso](ripasso.md)
 - [📅 Piano esami e prerequisiti](piano-esami.md)
 - [📱 Come usare il workspace](come-usare.md)
 - [🗂️ Registro errori](registro-errori.md)

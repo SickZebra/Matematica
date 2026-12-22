@@ -156,29 +156,29 @@ Se il moto è **uniforme** ($\omega$ costante), il periodo è $T = 2\pi/\omega$ 
 > [!PREREQ]
 > [Cinematica](#_2-cinematica-del-punto), [derivata del versore rotante](#_1-grandezze-fisiche-e-vettori).
 
-Siano $S$ un sistema "fisso" e $S'$ un sistema con origine $O'$ che si muove e ruota con velocità angolare $\vec\omega$ rispetto a $S$. Si scrive $\vec r = \vec r_{O'} + \vec r\,'$.
+Siano $S$ un sistema "fisso" e $S'$ un sistema con origine $O'$ che si muove e ruota con velocità angolare $\vec\omega$ rispetto a $S$. Si scrive $\vec r = \vec r_{O'} + \vec r\,{}'$.
 
 > [!THM]
 > **Teorema delle velocità relative.**
-> $$\vec v = \vec v\,' + \underbrace{\vec v_{O'} + \vec\omega \times \vec r\,'}_{\vec v_{\text{tr}}}.$$
+> $$\vec v = \vec v\,{}' + \underbrace{\vec v_{O'} + \vec\omega \times \vec r\,{}'}_{\vec v_{\text{tr}}}.$$
 >
 > **Teorema di Coriolis (accelerazioni relative).**
-> $$\vec a = \vec a\,' + \vec a_{\text{tr}} + \vec a_{\text{Co}},$$
+> $$\vec a = \vec a\,{}' + \vec a_{\text{tr}} + \vec a_{\text{Co}},$$
 > con
 > $$
 > \begin{aligned}
-> \vec a_{\text{tr}} &= \vec a_{O'} + \dot{\vec\omega} \times \vec r\,' + \vec\omega \times (\vec\omega \times \vec r\,'), \\
-> \vec a_{\text{Co}} &= 2\,\vec\omega \times \vec v\,'.
+> \vec a_{\text{tr}} &= \vec a_{O'} + \dot{\vec\omega} \times \vec r\,{}' + \vec\omega \times (\vec\omega \times \vec r\,{}'), \\
+> \vec a_{\text{Co}} &= 2\,\vec\omega \times \vec v\,{}'.
 > \end{aligned}
 > $$
 
-**Idea della dimostrazione.** Scritto $\vec r\,' = x'\hat x' + y'\hat y' + z'\hat z'$, si deriva usando la regola del prodotto: le derivate delle coordinate danno $\vec v\,'$, le derivate dei versori danno $\vec\omega \times \vec r\,'$ per la [derivata del versore rotante](#_1-grandezze-fisiche-e-vettori). Derivando una seconda volta, il termine $\vec\omega\times\vec v\,'$ compare **due volte** (una dalla derivata di $\vec v\,'$, una dalla derivata di $\vec\omega \times \vec r\,'$): da qui il fattore $2$ di Coriolis. $\square$
+**Idea della dimostrazione.** Scritto $\vec r\,{}' = x'\hat x' + y'\hat y' + z'\hat z'$, si deriva usando la regola del prodotto: le derivate delle coordinate danno $\vec v\,{}'$, le derivate dei versori danno $\vec\omega \times \vec r\,{}'$ per la [derivata del versore rotante](#_1-grandezze-fisiche-e-vettori). Derivando una seconda volta, il termine $\vec\omega\times\vec v\,{}'$ compare **due volte** (una dalla derivata di $\vec v\,{}'$, una dalla derivata di $\vec\omega \times \vec r\,{}'$): da qui il fattore $2$ di Coriolis. $\square$
 
 > [!DEF]
-> **Trasformazioni di Galileo.** Se $S'$ trasla con velocità costante $\vec V$ e senza ruotare, allora $\vec r\,' = \vec r - \vec V t$, $\vec v\,' = \vec v - \vec V$ e $\vec a\,' = \vec a$. L'accelerazione è la stessa nei due sistemi: è il motivo per cui le leggi di Newton valgono in tutti i sistemi inerziali.
+> **Trasformazioni di Galileo.** Se $S'$ trasla con velocità costante $\vec V$ e senza ruotare, allora $\vec r\,{}' = \vec r - \vec V t$, $\vec v\,{}' = \vec v - \vec V$ e $\vec a\,{}' = \vec a$. L'accelerazione è la stessa nei due sistemi: è il motivo per cui le leggi di Newton valgono in tutti i sistemi inerziali.
 
 > [!WARNING]
-> **Attenzione:** il termine $\vec\omega \times (\vec\omega \times \vec r\,')$ punta **verso** l'asse di rotazione (è centripeto). La "forza centrifuga" è $-m$ volte questo termine, quindi punta **verso l'esterno**. Non confondere i segni.
+> **Attenzione:** il termine $\vec\omega \times (\vec\omega \times \vec r\,{}')$ punta **verso** l'asse di rotazione (è centripeto). La "forza centrifuga" è $-m$ volte questo termine, quindi punta **verso l'esterno**. Non confondere i segni.
 
 ---
 
@@ -230,8 +230,8 @@ Il blocco fermo resta fermo finché $\tan\theta \le \mu_s$ (condizione $mg\sin\t
 ### 4.2 Forze apparenti
 
 In un sistema non inerziale $S'$, moltiplicando per $m$ il [teorema di Coriolis](#_3-moti-relativi):
-$$m\vec a\,' = \vec F - m\vec a_{\text{tr}} - m\vec a_{\text{Co}}.$$
-I termini $-m\vec a_{\text{tr}}$ (che contiene la **centrifuga** $-m\,\vec\omega\times(\vec\omega\times\vec r\,')$) e $-2m\,\vec\omega\times\vec v\,'$ (**Coriolis**) sono forze apparenti: non hanno reazione, esistono solo per l'osservatore non inerziale.
+$$m\vec a\,{}' = \vec F - m\vec a_{\text{tr}} - m\vec a_{\text{Co}}.$$
+I termini $-m\vec a_{\text{tr}}$ (che contiene la **centrifuga** $-m\,\vec\omega\times(\vec\omega\times\vec r\,{}')$) e $-2m\,\vec\omega\times\vec v\,{}'$ (**Coriolis**) sono forze apparenti: non hanno reazione, esistono solo per l'osservatore non inerziale.
 
 **Esempio: ascensore.** In un ascensore che accelera verso l'alto con $a$, una bilancia segna $N = m(g + a)$: nel sistema dell'ascensore, alla forza peso si somma la forza apparente $-m\vec a$, diretta verso il basso.
 
@@ -450,23 +450,23 @@ Per la seconda serve anche che le forze interne a coppie stiano sulla congiungen
 > **Leggi di conservazione.** Se $\vec F^{\text{ext}} = \vec 0$ si conserva $\vec P$. Se $\vec M^{\text{ext}}_O = \vec 0$ si conserva $\vec L_O$. Vale componente per componente: se la forza esterna è verticale, si conserva $P_x$.
 
 > [!THM]
-> **Teoremi di König.** Dette $\vec v_i\,'$ le velocità rispetto al CM:
+> **Teoremi di König.** Dette $\vec v_i\,{}'$ le velocità rispetto al CM:
 > $$
 > \begin{aligned}
-> \vec L_O &= \vec r_{\text{CM}} \times M\vec v_{\text{CM}} + \vec L\,', \\
+> \vec L_O &= \vec r_{\text{CM}} \times M\vec v_{\text{CM}} + \vec L\,{}', \\
 > K &= \tfrac12 M v_{\text{CM}}^2 + K',
 > \end{aligned}
 > $$
-> dove $\vec L\,'$ e $K'$ sono momento angolare ed energia cinetica **nel sistema del CM**.
+> dove $\vec L\,{}'$ e $K'$ sono momento angolare ed energia cinetica **nel sistema del CM**.
 
-**Dimostrazione (energia).** Con $\vec v_i = \vec v_{\text{CM}} + \vec v_i\,'$:
+**Dimostrazione (energia).** Con $\vec v_i = \vec v_{\text{CM}} + \vec v_i\,{}'$:
 $$
 \begin{aligned}
-K &= \tfrac12\sum_i m_i\,(\vec v_{\text{CM}} + \vec v_i\,')^2 \\
-&= \tfrac12 M v_{\text{CM}}^2 + \vec v_{\text{CM}}\cdot\sum_i m_i\vec v_i\,' + K'.
+K &= \tfrac12\sum_i m_i\,(\vec v_{\text{CM}} + \vec v_i\,{}')^2 \\
+&= \tfrac12 M v_{\text{CM}}^2 + \vec v_{\text{CM}}\cdot\sum_i m_i\vec v_i\,{}' + K'.
 \end{aligned}
 $$
-Il termine centrale è nullo perché $\sum_i m_i\vec v_i\,' = M\,\vec v\,'_{\text{CM}} = \vec 0$: il CM è fermo nel proprio sistema. $\square$
+Il termine centrale è nullo perché $\sum_i m_i\vec v_i\,{}' = M\,\vec v\,{}'_{\text{CM}} = \vec 0$: il CM è fermo nel proprio sistema. $\square$
 
 ---
 
