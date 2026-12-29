@@ -538,6 +538,73 @@
     ]
   };
 
+  // Scalino 6: la mossa giusta con una catena di Markov
+  DATI['p2-markov'] = {
+    domanda: 'Quale mossa serve?',
+    metodi: [
+      { id: 'classi', nome: 'Grafo, classi e periodo', segnale: '“classificare gli stati”, “per quali valori…”, irriducibile, ergodica' },
+      { id: 'inv', nome: 'Sistema πP = π', segnale: '“tutte le distribuzioni invarianti” con una matrice piccola, o un candidato da verificare' },
+      { id: 'bd', nome: 'Bilancio dettagliato', segnale: 'passi solo tra vicini, o la parola “reversibile”' },
+      { id: 'passo', nome: 'Primo passo', segnale: 'probabilità di arrivare da qualche parte, o tempo medio per arrivarci' },
+      { id: 'lim', nome: 'Convergenza all’equilibrio', segnale: 'il limite di $P(X_n=j)$ per $n\\to\\infty$' },
+      { id: 'cost', nome: 'Prima invento gli stati', segnale: 'nessuna matrice nel testo: un gioco, una somma, una sequenza da vedere' }
+    ],
+    tracce: [
+      { m: 'inv', titolo: 'Due isole', fonte: 'Padova, 7 giugno 2001, es. 1', url: PDB + '070601B.pdf',
+        testo: 'Determinare [[tutte le distribuzioni invarianti]] della catena con $$P=\\begin{pmatrix}0&0&0&0&1\\\\ \\frac14&\\frac14&0&\\frac12&0\\\\0&0&\\frac12&\\frac12&0\\\\0&0&1&0&0\\\\1&0&0&0&0\\end{pmatrix}$$',
+        indizi: ['“Tutte”: aspettati più classi chiuse, e combinazioni convesse.'],
+        passi: ['Classi chiuse $\\{1,5\\}$ e $\\{3,4\\}$. Lo stato $2$ è transitorio.', 'Su $\\{1,5\\}$: $\\left(\\frac12,\\frac12\\right)$. Su $\\{3,4\\}$: $\\left(\\frac23,\\frac13\\right)$.', 'Mescola con un parametro $\\alpha\\in[0,1]$.'], ris: '$\\left(\\frac\\alpha2,0,\\frac{2(1-\\alpha)}3,\\frac{1-\\alpha}3,\\frac\\alpha2\\right)$.', trap: 'Risolvere il sistema $5\\times5$ senza grafo è lungo e fa sbagliare.' },
+      { m: 'bd', titolo: 'Avanti piano, indietro forte', fonte: 'Padova, 7 giugno 2001, es. 2c', url: PDB + '070601B.pdf',
+        testo: 'Catena su $\\N$ con [[$p_{n,n+1}=\\frac1{n+1}$ e $p_{n,n-1}=\\frac n{n+1}$]], zero altrimenti. Trovare una [[distribuzione invariante]].',
+        indizi: ['Solo passi tra vicini: il bilancio dettagliato basta.', 'Infiniti stati: alla fine controlla che la somma converga.'],
+        passi: ['$\\pi_n=\\frac{n+1}{n^2}\\pi_{n-1}$.', 'Itera: $\\pi_n=\\frac{n+1}{n!}\\pi_0$.', 'La somma dei coefficienti è $2e$.'], ris: '$\\pi_n=\\frac{n+1}{2e\\,n!}$.', trap: 'Il bilancio dettagliato è sufficiente, non necessario: se non ha soluzione, un’invariante può esistere lo stesso.' },
+      { m: 'lim', titolo: 'Dove va a finire', fonte: 'Padova, 12 giugno 2001, es. 5', url: PDB + 'probB120601.pdf',
+        testo: 'Catena con $$P=\\begin{pmatrix}\\frac14&\\frac12&\\frac14&0&0\\\\ \\frac14&\\frac14&\\frac12&0&0\\\\0&0&\\frac12&\\frac14&\\frac14\\\\0&0&0&\\frac13&\\frac23\\\\0&0&0&\\frac23&\\frac13\\end{pmatrix}$$ Esiste la [[distribuzione limite]]?',
+        indizi: ['Servono una sola classe chiusa e l’aperiodicità.'],
+        passi: ['L’unica classe chiusa è $\\{4,5\\}$, aperiodica perché $p_{44}>0$.', 'Per simmetria l’invariante è $\\left(\\frac12,\\frac12\\right)$ su $\\{4,5\\}$.'], ris: 'Sì: $\\left(0,0,0,\\frac12,\\frac12\\right)$, da ogni partenza.', trap: 'Se il grafo è letto con cura, $\\{1,2\\}$ e $\\{3\\}$ sono classi separate, perché da $3$ non si torna indietro. La soluzione stampata le unisce, ma il limite non cambia.' },
+      { m: 'classi', titolo: 'Pari e dispari', fonte: 'Padova, 7 giugno 2001, es. 2b', url: PDB + '070601B.pdf',
+        testo: 'Una catena su $\\N$ si muove [[solo tra stati vicini]], sempre con probabilità positiva. Può essere [[ergodica]], cioè convergere all’equilibrio?',
+        indizi: ['A ogni passo cambia la parità.', 'Serve l’aperiodicità.'],
+        passi: ['Tutti gli stati comunicano: irriducibile.', 'Si ritorna solo in un numero pari di passi: periodo $2$.'], ris: 'No.', trap: 'L’invariante può esistere lo stesso: periodo e invariante sono questioni diverse.' },
+      { m: 'passo', titolo: 'Un giocatore sfortunato', fonte: 'Roma Tre, 20 gennaio 2016, es. 2', url: R3 + 'sol_esame1_cp410_2015.pdf',
+        testo: 'Un giocatore ha $10$ euro. A ogni mano vince un euro con probabilità $\\frac13$ e ne perde uno con probabilità $\\frac23$. Calcolare il [[numero medio di mani prima di restare senza soldi]].',
+        indizi: ['Tempo medio di arrivo in $0$: $k_i=1+\\frac13k_{i+1}+\\frac23k_{i-1}$.'],
+        passi: ['Per scendere di un euro serve sempre lo stesso tempo medio $c$: $k_i=ci$.', 'Sostituisci: $ci=1+\\frac c3(i+1)+\\frac{2c}3(i-1)$, cioè $\\frac c3=1$.', '$c=3$.'], ris: '$30$ mani.', trap: 'Giustifica che $c$ è finito: la perdita media è $\\frac13$ di euro a mano. Controllo: $10:\\frac13=30$.' },
+      { m: 'cost', titolo: 'Tre teste di fila', fonte: 'Roma Tre, 7 febbraio 2017, es. 5', url: R3 + 'sol_esame2_cp410_2016.pdf',
+        testo: 'Si lancia una moneta equa. Calcolare il numero medio di lanci per vedere [[tre teste consecutive]].',
+        indizi: ['Nessuna matrice: lo stato è il numero di teste consecutive appena viste.'],
+        passi: ['Stati $0,1,2,3$, con $3$ come arrivo.', 'Primo passo: $k_i=1+\\frac12k_{i+1}+\\frac12k_0$.', 'Risolvi partendo da $k_2$.'], ris: '$14$.', trap: 'Non è $8$: una croce fa ricominciare da capo.' },
+      { m: 'inv', titolo: 'Righe e colonne', fonte: 'Padova, eserciziario Dai Pra, es. 3.6', url: PDB + 'eserciziprobB.pdf',
+        testo: 'Una catena su un insieme finito $S$ ha matrice con [[anche tutte le colonne a somma $1$]]. Mostrare che l’[[uniforme è invariante]].',
+        indizi: ['Le colonne sono proprio quelle che compaiono in $\\pi P=\\pi$.', 'Il candidato è già dato: basta sostituirlo.'],
+        passi: ['$(\\pi P)_j=\\sum_i\\frac1{|S|}p_{ij}$.', '$=\\frac1{|S|}\\sum_ip_{ij}=\\frac1{|S|}$.'], ris: 'Una riga di conto.', trap: 'È invariante, ma è l’unica solo se la classe chiusa è una sola.' },
+      { m: 'lim', titolo: 'Un piccolo parametro', fonte: 'Roma Tre, 20 dicembre 2006, es. 6', url: 'http://www.mat.uniroma3.it/users/caputo/didattica/cp2_2006/esonero_2_solu.pdf',
+        testo: 'Catena con $$P=\\begin{pmatrix}\\varepsilon&1-2\\varepsilon&\\varepsilon&0\\\\1&0&0&0\\\\ \\varepsilon&0&\\varepsilon&1-2\\varepsilon\\\\0&0&1&0\\end{pmatrix}$$ e $0<\\varepsilon<\\frac12$. Calcolare [[$\\lim_nP(X_n=1\\mid X_0=4)$]].',
+        indizi: ['Limite per $n\\to\\infty$: irriducibile e aperiodica, poi l’invariante. La partenza non conta.'],
+        passi: ['Irriducibile, e $p_{11}=\\varepsilon>0$ dà l’aperiodicità.', '$\\pi_2=(1-2\\varepsilon)\\pi_1$, $\\pi_4=(1-2\\varepsilon)\\pi_3$ e, per simmetria, $\\pi_1=\\pi_3$.', 'Normalizza: $\\pi_1(4-4\\varepsilon)=1$.'], ris: '$\\frac1{4(1-\\varepsilon)}$.', trap: 'Per $\\varepsilon=0$ la catena si spezza in due e il limite cambia natura.' },
+      { m: 'classi', titolo: 'Per quali valori', fonte: 'Padova, eserciziario Dai Pra, es. 3.5b', url: PDB + 'eserciziprobB.pdf',
+        testo: 'Per quali $a\\in\\left[0,\\frac12\\right]$ e $b\\in[0,1]$ la catena con $$P=\\begin{pmatrix}\\frac12&\\frac12&0&0\\\\ \\frac12&\\frac12&0&0\\\\0&a&\\frac12&\\frac12-a\\\\b&0&0&1-b\\end{pmatrix}$$ ha [[più di una distribuzione stazionaria]]?',
+        indizi: ['Più di una invariante vuol dire più di una classe chiusa: conta le classi al variare dei parametri.'],
+        passi: ['$\\{1,2\\}$ è sempre chiusa.', '$3$ è sempre transitorio: con probabilità $\\frac12$ esce e non torna più.', '$\\{4\\}$ è chiusa solo se $b=0$.'], ris: 'Se e solo se $b=0$, per ogni $a$.', trap: 'Non serve scrivere nessun sistema.' },
+      { m: 'passo', titolo: 'Un giro da tre', fonte: 'Padova, 4 settembre 2001, es. 3b', url: PDB + '040901solB.pdf',
+        testo: 'In una catena $1\\to3\\to5$ con probabilità $1$, e da $5$ si va in $1$ con probabilità $\\frac{99}{100}$ e in $4$ con probabilità $\\frac1{100}$. Calcolare la probabilità che la [[prima visita in $4$, partendo da $5$, avvenga al passo $k$]].',
+        indizi: ['Prima visita: elenca i percorsi. Ogni fallimento costa esattamente tre passi.'],
+        passi: ['$k=1$: $\\frac1{100}$.', 'Dopo $j$ giri falliti: $k=3j+1$, probabilità $\\left(\\frac{99}{100}\\right)^j\\frac1{100}$.', 'Per gli altri $k$ è $0$.'], ris: '$\\left(\\frac{99}{100}\\right)^{(k-1)/3}\\frac1{100}$ se $k=3j+1$, zero altrimenti.', trap: 'La somma su $k$ fa $1$: prima o poi si arriva in $4$.' },
+      { m: 'cost', titolo: 'Divisibile per sette', fonte: 'Esercizio classico',
+        testo: 'Si sommano i lanci di un dado equo. Calcolare il limite della probabilità che la [[somma dopo $n$ lanci sia un multiplo di $7$]].',
+        indizi: ['La somma ha infiniti valori, ma conta solo il resto modulo $7$: sette stati.'],
+        passi: ['Da ogni resto si va negli altri sei con probabilità $\\frac16$.', 'Irriducibile, e aperiodica: si torna in $2$ e in $3$ passi.', 'Colonne a somma $1$: l’invariante è uniforme.'], ris: '$\\frac17$.', trap: 'Dopo un solo lancio la probabilità è $0$: il limite non dice nulla su $n$ piccolo.' },
+      { m: 'cost', titolo: 'La sequenza 0990', fonte: 'Roma Tre, 30 gennaio 2014, es. 2', url: R3 + '2013/sol_esame2_cp410_2013.pdf',
+        testo: 'Una playlist sceglie ogni volta una canzone a caso tra dieci, numerate da $0$ a $9$. Calcolare il numero medio di canzoni finché si ascolta la [[sequenza $0990$]].',
+        indizi: ['Lo stato è quanta parte della sequenza hai già: attenzione a dove torni quando sbagli.'],
+        passi: ['Stati $0,1,2,3,4$ = lettere già giuste. Se sbagli ma esce $0$, torni in $1$, non in $0$.', '$k_0=10+k_1$, $\\ k_1=1+\\frac1{10}k_2+\\frac1{10}k_1+\\frac8{10}k_0$.', '$k_2=1+\\frac1{10}k_3+\\frac1{10}k_1+\\frac8{10}k_0$, $\\ k_3=1+\\frac9{10}k_0$.'], ris: '$10^4+10=10010$.', trap: 'Il $+10$ nasce perché la sequenza comincia e finisce con $0$.' },
+      { m: 'bd', titolo: 'Attirati dal centro', fonte: 'Roma Tre, 25 gennaio 2007, es. 6', url: 'http://www.mat.uniroma3.it/users/caputo/didattica/cp2_2006/esame_1_sol.pdf',
+        testo: 'Su $\\{-N,\\dots,N\\}$ una catena fa [[passi solo tra vicini]]: verso il centro con probabilità $p$, verso l’esterno con probabilità $1-p$, con $\\frac12\\le p<1$. Trovare la sua [[misura reversibile]].',
+        indizi: ['Passi tra vicini.', 'La parola “reversibile” è il bilancio dettagliato.'],
+        passi: ['Tra $i$ e $i+1$, con $i\\ge0$: $\\pi_i(1-p)=\\pi_{i+1}p$.', 'Quindi $\\pi_i=\\pi_0\\lambda^{|i|}$ con $\\lambda=\\frac{1-p}p$.', 'Normalizza.'], ris: '$\\pi_i=\\frac{\\lambda^{|i|}}{\\sum_{j=-N}^N\\lambda^{|j|}}$.', trap: 'Nel testo originale restare fermi in $0$ o ai bordi non cambia nulla: gli anelli non entrano nel bilancio.' }
+    ]
+  };
+
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function tex(s, d) {
     var m = Object.assign({}, (window.$docsify && window.$docsify.katexMacros) || { '\\R': '\\mathbb{R}', '\\dd': '\\,\\mathrm{d}' });

@@ -81,6 +81,7 @@
     - [🎯 Scalino 3: valore atteso condizionato](/probabilita-2/scalino-3.md)
     - [🎯 Scalino 4: vettori gaussiani](/probabilita-2/scalino-4.md)
     - [🎯 Scalino 5: limiti](/probabilita-2/scalino-5.md)
+    - [🎯 Scalino 6: catene di Markov](/probabilita-2/scalino-6.md)
     - [🧱 Basi di teoria](/probabilita-2/basi-teoria.md)
     - [✅ Esami svolti](/probabilita-2/esami-svolti.md)
     - [🏋️ Esercizi simili](/probabilita-2/esami-simili.md)
