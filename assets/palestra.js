@@ -467,6 +467,77 @@
     ]
   };
 
+  // Scalino 5: la mossa giusta con un limite
+  DATI['p2-lim'] = {
+    domanda: 'Quale mossa serve?',
+    metodi: [
+      { id: 'lgn', nome: 'Legge dei grandi numeri', segnale: 'una media $\\frac1n\\sum$ di variabili i.i.d. in $L^1$, anche nascosta dentro una funzione' },
+      { id: 'tlc', nome: 'Teorema del limite centrale', segnale: 'una somma centrata e divisa per $\\sqrt n$, o una probabilità vicino alla media' },
+      { id: 'fc', nome: 'Funzione caratteristica e Lévy', segnale: 'leggi note che cambiano con $n$, o addendi non identici' },
+      { id: 'rip', nome: 'Funzione di ripartizione', segnale: 'massimi e minimi riscalati' },
+      { id: 'slu', nome: 'Slutsky', segnale: 'due pezzi: uno converge in distribuzione, l’altro a una costante' },
+      { id: 'def', nome: 'Definizione, con una stima', segnale: 'convergenza in probabilità di una legge che si concentra in un punto' }
+    ],
+    tracce: [
+      { m: 'lgn', titolo: 'La media dei quadrati', fonte: 'Roma Tre, 26 gennaio 2017, es. 3a', url: R3 + 'sol_esame1_cp410_2016.pdf',
+        testo: 'Siano $X_i$ [[i.i.d. con media $0$ e varianza $\\sigma^2$]]. Dire se [[$\\frac1n\\sum X_i^2$ converge q.c.]]',
+        indizi: ['Anche le $X_i^2$ sono i.i.d., e sono in $L^1$ perché la varianza è finita.', 'Una media, e convergenza quasi certa: legge forte.'],
+        passi: ['$E[X_1^2]=\\sigma^2$.', 'Legge forte applicata alle $X_i^2$.'], ris: 'Converge a $\\sigma^2$ q.c.', trap: 'Non serve la varianza di $X_i^2$, che potrebbe essere infinita: basta $L^1$.' },
+      { m: 'tlc', titolo: 'Sopra la media', fonte: 'Roma Tre, 25 gennaio 2007, es. 4', url: 'http://www.mat.uniroma3.it/users/caputo/didattica/cp2_2006/esame_1_sol.pdf',
+        testo: 'Siano $X_i$ indipendenti con densità $\\lambda^2te^{-\\lambda t}$ per $t\\ge0$. Dimostrare che [[$P\\left(X_1+\\dots+X_n\\ge\\frac{2n}\\lambda\\right)\\to\\frac12$]].',
+        indizi: ['La soglia è proprio $nE[X_1]$, e il limite $\\frac12$ è la metà destra di una normale.'],
+        passi: ['È una $\\text{Gamma}(2,\\lambda)$: media $\\frac2\\lambda$, varianza finita.', 'Centra e dividi: la probabilità diventa $P(Z_n\\ge0)$.', 'TLC: tende a $P(N(0,1)\\ge0)=\\frac12$.'], ris: '$\\frac12$.', trap: 'La legge dei grandi numeri qui non basta: alla media esatta non decide nulla.' },
+      { m: 'fc', titolo: 'Somma di Poisson', fonte: 'Roma Tre, 26 gennaio 2017, es. 4', url: R3 + 'sol_esame1_cp410_2016.pdf',
+        testo: 'Siano $X_k$ indipendenti con [[funzione caratteristica $e^{\\lambda_k(e^{it}-1)}$]] e $\\sum_k\\lambda_k=1$. Mostrare che [[$Y_n=\\sum_{k\\le n}X_k$ converge in distribuzione]] e calcolare $P(Y_\\infty=0)$.',
+        indizi: ['La traccia ti dà già lo strumento: sono Poisson.', 'Addendi non identici, senza riscalamento: né LGN né TLC.'],
+        passi: ['$\\varphi_{Y_n}(t)=e^{(e^{it}-1)\\sum_{k\\le n}\\lambda_k}\\to e^{e^{it}-1}$.', 'È la caratteristica di $\\text{Pois}(1)$, continua in $0$: Lévy.'], ris: '$Y_\\infty\\sim\\text{Pois}(1)$ e $P(Y_\\infty=0)=e^{-1}$.', trap: 'Somma infinita non vuol dire normale: gli addendi diventano quasi sempre $0$.' },
+      { m: 'def', titolo: 'Una Cauchy schiacciata', fonte: 'Roma Tre, 28 giugno 2017, es. 6', url: R3 + 'sol_esame3_cp410_2016.pdf',
+        testo: 'La variabile $X_n$ ha [[densità $\\frac n{\\pi(1+(nx)^2)}$]]. $X_n$ [[converge in probabilità]]?',
+        indizi: ['Cambiando variabile, $X_n$ ha la legge di $\\frac{X_1}n$: si concentra in $0$.', 'Per una costante basta stimare $P(|X_n|>\\varepsilon)$.'],
+        passi: ['$P(|X_n|>\\varepsilon)=P(|X_1|>n\\varepsilon)$.', 'Tende a $0$, perché $X_1$ è finita.'], ris: 'Sì, a $0$.', trap: 'Chebyshev non si può usare: la Cauchy non ha varianza.' },
+      { m: 'slu', titolo: 'Un segno e un ritardo', fonte: 'Roma Tre, 30 gennaio 2014, es. 3', url: R3 + '2013/sol_esame2_cp410_2013.pdf',
+        testo: 'Siano $X_n\\sim\\text{Exp}(n)$ e $Y_n=\\pm1$ con probabilità $\\frac12\\pm\\frac1n$, indipendenti. Studiare il limite in distribuzione di [[$Z_n=(1+X_n)Y_n$]].',
+        indizi: ['Due fattori: il primo tende a una costante, il secondo ha un limite in distribuzione.'],
+        passi: ['$P(X_n>\\varepsilon)=e^{-n\\varepsilon}\\to0$: $1+X_n\\to1$ in probabilità.', '$Y_n$ tende in distribuzione a $\\pm1$ con probabilità $\\frac12$.', 'Slutsky sul prodotto.'], ris: '$\\pm1$ con probabilità $\\frac12$ ciascuno.', trap: 'La soluzione stampata usa le funzioni caratteristiche: va bene, ma è più lunga.' },
+      { m: 'rip', titolo: 'Quanto manca a uno', fonte: 'Slide di De Santis, lezione 17',
+        testo: 'Siano $U_k$ i.i.d. uniformi su $(0,1)$. Trovare il limite in distribuzione di [[$n\\left(1-\\max_{k\\le n}U_k\\right)$]].',
+        indizi: ['Un massimo riscalato: tutte le $U_k$ sotto una soglia.'],
+        passi: ['Per $x>0$: $P(\\,\\cdot>x)=P\\left(\\max U_k<1-\\frac xn\\right)=\\left(1-\\frac xn\\right)^n$.', 'Tende a $e^{-x}$.'], ris: '$\\text{Exp}(1)$.', trap: 'Fai attenzione al verso: la distanza è grande quando il massimo è piccolo.' },
+      { m: 'slu', titolo: 'Massimo e media insieme', fonte: 'Slide di De Santis, lezione 17',
+        testo: 'Con le stesse uniformi, trovare il limite in distribuzione di [[$\\frac{n(1-\\max_kU_k)}{1+\\bar U_n}$]].',
+        indizi: ['Il numeratore converge in distribuzione, il denominatore a una costante per la legge forte.'],
+        passi: ['Numeratore: $X\\sim\\text{Exp}(1)$.', 'Denominatore: $1+\\bar U_n\\to\\frac32$ q.c.', 'Slutsky: $\\frac23X$.'], ris: '$\\text{Exp}\\left(\\frac32\\right)$.', trap: 'Numeratore e denominatore sono dipendenti: a Slutsky non importa.' },
+      { m: 'fc', titolo: 'Il rumore che si spegne', fonte: 'Roma Tre, 7 febbraio 2017, es. 4', url: R3 + 'sol_esame2_cp410_2016.pdf',
+        testo: 'Siano $X_t\\sim N(0,t)$ e $Y\\sim\\text{Pois}(1)$ indipendenti, e $Z_t=X_t+Y$. Scrivere la [[funzione caratteristica di $Z_t$]] e dire se $Z_t$ [[converge in distribuzione per $t\\downarrow0$]].',
+        indizi: ['Somma di indipendenti con leggi note: prodotto di caratteristiche.', 'Poi Lévy.'],
+        passi: ['$\\varphi_{Z_t}(\\theta)=e^{-t\\theta^2/2}\\,e^{e^{i\\theta}-1}$.', 'Per $t\\downarrow0$ resta la caratteristica della Poisson.'], ris: 'Converge a $\\text{Pois}(1)$.', trap: 'Per ogni $t>0$ la legge di $Z_t$ ha una densità, il limite no: la convergenza in distribuzione lo permette.' },
+      { m: 'def', titolo: 'Tutto vicino a uno', fonte: 'Roma Tre, 30 gennaio 2014, es. 1', url: R3 + '2013/sol_esame2_cp410_2013.pdf',
+        testo: 'La variabile $X_n$ ha [[densità $nt^{n-1}$ su $[0,1]$]]. Dire se $X_n$ [[converge in probabilità]].',
+        indizi: ['Per $n$ grande la massa si concentra vicino a $1$: è il candidato.', 'Stima $P(|X_n-1|>\\varepsilon)$.'],
+        passi: ['$P(X_n<1-\\varepsilon)=(1-\\varepsilon)^n$.', 'Tende a $0$ per ogni $\\varepsilon\\in(0,1)$.'], ris: 'Sì, a $1$.', trap: 'La traccia non dice nulla sulla legge congiunta: della convergenza q.c. non puoi parlare senza costruire le $X_n$.' },
+      { m: 'tlc', titolo: 'Il parametro cresce con n', fonte: 'Roma Tre, 4 febbraio 2016, es. 4', url: R3 + 'sol_esame2_cp410_2015.pdf',
+        testo: 'Siano $E_1,\\dots,E_n$ i.i.d. [[esponenziali di parametro $\\sqrt n$]]. Studiare il limite in distribuzione di [[$E_1+\\dots+E_n-\\sqrt n$]].',
+        indizi: ['La legge cambia con $n$, ma solo per una scala: $E_i=\\frac{W_i}{\\sqrt n}$ con $W_i\\sim\\text{Exp}(1)$.', 'Con le $W_i$ diventa una somma centrata divisa per $\\sqrt n$.'],
+        passi: ['La somma ha la legge di $\\frac1{\\sqrt n}\\sum(W_i-1)$.', '$W_i$ ha media $1$ e varianza $1$: TLC.'], ris: '$N(0,1)$.', trap: 'Prima di citare il TLC riportati a una successione i.i.d. che non dipende da $n$.' },
+      { m: 'lgn', titolo: 'Un prodotto con la radice', fonte: 'Esercizio classico',
+        testo: 'Siano $U_i$ i.i.d. uniformi su $(0,1)$. Calcolare il limite q.c. di [[$\\left(U_1U_2\\cdots U_n\\right)^{1/n}$]].',
+        indizi: ['Il logaritmo trasforma il prodotto in una media.'],
+        passi: ['$\\ln$ dell’espressione: $\\frac1n\\sum\\ln U_i$.', '$E[\\ln U]=\\int_0^1\\ln u\\dd u=-1$: è in $L^1$.', 'Legge forte, poi l’esponenziale è continua.'], ris: '$e^{-1}$.', trap: 'Non è $\\frac12$: la media geometrica è più piccola di quella aritmetica.' },
+      { m: 'slu', titolo: 'Un pezzo in più', fonte: 'Roma Tre, 7 febbraio 2017, es. 3c', url: R3 + 'sol_esame2_cp410_2016.pdf',
+        testo: 'Le $X_i$ sono i.i.d. con media $0$ e varianza $1$, le $Y_i$ i.i.d. $N(0,1)$ indipendenti dalle prime. Studiare [[$\\frac1{\\sqrt n}\\sum\\left(X_i+\\frac{Y_i}{\\sqrt n}\\right)$]].',
+        indizi: ['Spezza la somma: un pezzo diviso per $\\sqrt n$, l’altro diviso per $n$.'],
+        passi: ['$\\frac1{\\sqrt n}\\sum X_i\\to N(0,1)$ per il TLC.', '$\\frac1n\\sum Y_i\\to0$ per la legge forte.', 'Slutsky sulla somma.'], ris: '$N(0,1)$.', trap: 'Gli addendi dipendono da $n$: il TLC non si applica alla somma intera così com’è.' },
+      { m: 'fc', titolo: 'Campane che convergono', fonte: 'Padova, 22 febbraio 2013, es. 4', url: PD + '220213.pdf',
+        testo: 'Sia $\\mu_\\sigma$ la legge $N(0,\\sigma^2)$, con $\\sigma_n,\\sigma>0$. Dimostrare che [[$\\mu_{\\sigma_n}\\to\\mu_\\sigma$ debolmente se e solo se $\\sigma_n\\to\\sigma$]].',
+        indizi: ['Due direzioni: la caratteristica $e^{-\\sigma^2t^2/2}$ le tratta entrambe.'],
+        passi: ['($\\Leftarrow$) Le caratteristiche convergono per ogni $t$: Lévy.', '($\\Rightarrow$) Scegli $t=1$: $e^{-\\sigma_n^2/2}\\to e^{-\\sigma^2/2}$.', 'Logaritmo e radice, che sono continue.'], ris: 'Equivalenza dimostrata.', trap: 'La radice dà $\\sigma_n\\to\\sigma$ solo perché tutti i $\\sigma_n$ sono positivi.' },
+      { m: 'rip', titolo: 'Il massimo di esponenziali', fonte: 'Esercizio classico',
+        testo: 'Siano $X_i$ i.i.d. $\\text{Exp}(1)$. Trovare il limite in distribuzione di [[$\\max(X_1,\\dots,X_n)-\\ln n$]].',
+        indizi: ['Massimo, qui traslato invece che riscalato: stesso metodo.'],
+        passi: ['$P(\\max X_i\\le x+\\ln n)=\\left(1-\\frac{e^{-x}}n\\right)^n$ per $n$ grande.', 'Limite notevole con $a=e^{-x}$.'], ris: 'Legge di Gumbel: $e^{-e^{-x}}$ per ogni $x\\in\\R$.', trap: 'La formula della ripartizione vale solo se $x+\\ln n\\ge0$: per $x$ fissato, da un certo $n$ in poi.' }
+    ]
+  };
+
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function tex(s, d) {
     var m = Object.assign({}, (window.$docsify && window.$docsify.katexMacros) || { '\\R': '\\mathbb{R}', '\\dd': '\\,\\mathrm{d}' });

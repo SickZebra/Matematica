@@ -39,7 +39,7 @@ La prima traccia della palestra, letta parola per parola.
 | [2. Densità congiunte e cambio di variabile](/probabilita-2/scalino-2.md) | 1–2 gennaio | dominio, jacobiano, casi |
 | [3. Valore atteso condizionato](/probabilita-2/scalino-3.md) | 3–4 gennaio | densità, congelamento, modello a due piani |
 | [4. Vettori gaussiani](/probabilita-2/scalino-4.md) | 5–6 gennaio | matrice, indipendenza, condizionamento |
-| 5. Limiti: LGN, caratteristiche, TLC | 7–9 gennaio | somma, media o massimo |
+| [5. Limiti: LGN, caratteristiche, TLC](/probabilita-2/scalino-5.md) | 7–9 gennaio | somma, media o massimo |
 | 6. Catene di Markov | 10–11 gennaio | classi, assorbimento, invariante |
 | 7. Coupling e approssimazione di Poisson | 12 gennaio, mattina | distanza o dominazione |
 | Simulazione completa a tempo | 12 pomeriggio e 13 gennaio | tutto mescolato |
