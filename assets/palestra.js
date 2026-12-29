@@ -262,6 +262,73 @@
     ]
   };
 
+  // Scalino 2: la mossa giusta con una densità congiunta
+  DATI['p2-dens'] = {
+    domanda: 'Quale mossa serve?',
+    metodi: [
+      { id: 'norm', nome: 'Disegno e integrale', segnale: 'una costante da trovare, o la probabilità di una regione' },
+      { id: 'marg', nome: 'Marginali e indipendenza', segnale: 'la legge di una sola componente, o “sono indipendenti?”' },
+      { id: 'cdf', nome: 'Ripartizione, poi derivo', segnale: 'la legge di **una sola** funzione che non è una somma' },
+      { id: 'somma', nome: 'Integrale lungo la somma', segnale: 'la legge di $X+Y$' },
+      { id: 'jac', nome: 'Inversa e jacobiano', segnale: 'la legge congiunta di **due** nuove variabili' },
+      { id: 'geo', nome: 'Aree o simmetria', segnale: 'densità costante, oppure variabili che si possono scambiare' }
+    ],
+    tracce: [
+      { m: 'norm', titolo: 'La costante della striscia', fonte: 'Padova, 22 febbraio 2013, es. 1', url: PD + '220213.pdf',
+        testo: 'Il vettore $(X,Y)$ ha densità $f(x,y)=c\\,e^{-x}$ per [[$x\\ge0$ e $x\\le y\\le x+1$]]. [[Determinare la costante $c$]].',
+        indizi: ['È una striscia obliqua: in verticale è sempre alta $1$.', 'Una sola condizione: l’integrale totale vale $1$.'],
+        passi: ['Integra prima in $y$: $\\int_x^{x+1}c\\,e^{-x}\\dd y=c\\,e^{-x}$.', 'Poi in $x$: $\\int_0^\\infty c\\,e^{-x}\\dd x=c$.'], ris: '$c=1$.', trap: 'Se integri prima in $x$ gli estremi cambiano a $y=1$ e i casi diventano due. L’ordine giusto li evita.' },
+      { m: 'jac', titolo: 'Prodotto ed esponenziale', fonte: 'Padova, 8 luglio 2013, es. 3b', url: PD + '080713.pdf',
+        testo: 'Il vettore $(X,Y)$ ha densità $f(x,y)=2x\\,e^y$ per $y>0$ e $0\\le x\\le e^{-y}$. Determinare la [[densità congiunta di $(Xe^{-Y},\\,Xe^Y)$]].',
+        indizi: ['Due variabili nuove da due vecchie: è un cambio di variabile nel piano.'],
+        passi: ['Con $w=xe^{-y}$ e $z=xe^y$: $x=\\sqrt{wz}$, $e^y=\\sqrt{z/w}$.', 'Il determinante della mappa diretta è $2x$, quindi il fattore è $\\frac1{2x}$.', '$y>0$ diventa $w<z$, e $x\\le e^{-y}$ diventa $z\\le1$.'], ris: '$f(w,z)=\\sqrt{\\frac zw}$ per $0<w<z<1$.', trap: 'Senza riscrivere il dominio la densità è incompleta. Controlla che l’integrale faccia $1$.' },
+      { m: 'marg', titolo: 'Un triangolo e un logaritmo', fonte: 'Padova, 12 giugno 2001, es. 2 (primo passo)', url: PDB + 'probB120601.pdf',
+        testo: 'Sia $T$ il [[triangolo di vertici $(0,0)$, $(0,1)$, $(1,1)$]] e $f(x,y)=-4\\ln(y)$ su $T$. Trovare la [[densità di $X$ e quella di $Y$]].',
+        indizi: ['È la zona $0<x<y<1$: gli estremi di una variabile dipendono dall’altra.', 'Marginale: integra nell’altra variabile, lungo la sezione del dominio.'],
+        passi: ['Fissato $y$, $x$ va da $0$ a $y$: $f_Y(y)=-4y\\ln y$.', 'Fissato $x$, $y$ va da $x$ a $1$: $f_X(x)=-4\\int_x^1\\ln y\\dd y$.', 'Primitiva di $\\ln y$: $y\\ln y-y$.'], ris: '$f_Y(y)=-4y\\ln y$ e $f_X(x)=4(1-x+x\\ln x)$ su $(0,1)$.', trap: 'La densità non dipende da $x$, ma $X$ e $Y$ sono dipendenti: il dominio è un triangolo.' },
+      { m: 'geo', titolo: 'Bersaglio dentro il disco', fonte: 'Roma Tre, 6 giugno 2014, es. 2', url: R3 + '2013/sol_esame3_cp410_2013.pdf',
+        testo: 'Un punto è scelto con legge [[uniforme sul disco]] di raggio $1$. Calcolare la probabilità che [[disti dal centro al più $\\frac1n$]].',
+        indizi: ['Densità costante: la probabilità è un rapporto di aree.', 'La regione è un disco più piccolo, di raggio $\\frac1n$.'],
+        passi: ['Area piccola: $\\frac\\pi{n^2}$. Area totale: $\\pi$.', 'Dividi.'], ris: '$\\frac1{n^2}$.', trap: 'Nel testo originale serve per Borel–Cantelli: $\\sum\\frac1{n^2}$ converge.' },
+      { m: 'cdf', titolo: 'La tangente di un angolo', fonte: 'Roma Tre, 7 febbraio 2017, es. 1', url: R3 + 'sol_esame2_cp410_2016.pdf',
+        testo: 'L’angolo $\\omega$ è [[uniforme su $\\left(-\\frac\\pi2,\\frac\\pi2\\right)$]]. Trovare la [[densità di $X=\\tan\\omega$]].',
+        indizi: ['La legge di partenza è la più semplice: le probabilità sono lunghezze divise per $\\pi$.', 'Una sola funzione, crescente: scrivi $P(X\\le x)$ e deriva.'],
+        passi: ['$P(\\tan\\omega\\le x)=P(\\omega\\le\\arctan x)=\\frac1\\pi\\left(\\arctan x+\\frac\\pi2\\right)$.', 'Deriva in $x$.'], ris: '$f_X(x)=\\frac1{\\pi(1+x^2)}$: è la Cauchy.', trap: 'La disuguaglianza non cambia verso solo perché la tangente è crescente su quell’intervallo.' },
+      { m: 'marg', titolo: 'Un prodotto già scritto', fonte: 'Roma Tre, 28 giugno 2017, es. 1', url: R3 + 'sol_esame3_cp410_2016.pdf',
+        testo: 'Su $[0,\\infty)^2$ una probabilità soddisfa [[$P([0,t)\\times[0,s))=(1-e^{-t})(1-e^{-2s})$]]. Le coordinate $X$ e $Y$ sono [[indipendenti]]?',
+        indizi: ['È la ripartizione congiunta, e si fattorizza in una parte con $t$ e una con $s$.', 'Basta la fattorizzazione della ripartizione: niente integrali.'],
+        passi: ['$s\\to\\infty$: $P(X<t)=1-e^{-t}$. $t\\to\\infty$: $P(Y<s)=1-e^{-2s}$.', 'La congiunta è il prodotto delle marginali per ogni $t,s\\ge0$.'], ris: 'Sì: $X\\sim\\text{Exp}(1)$ e $Y\\sim\\text{Exp}(2)$, indipendenti.', trap: 'Basta controllare i rettangoli, perché sono un π-sistema che genera i boreliani: scrivilo.' },
+      { m: 'somma', titolo: 'Somma sul quadrato', fonte: 'Slide di De Santis, lezione 6',
+        testo: 'Il vettore $(X,Y)$ ha densità $\\frac65(1-x+y^2)$ sul [[quadrato $(0,1)^2$]]. Trovare la [[densità di $T=X+Y$]].',
+        indizi: ['La retta $x+y=t$ esce dal quadrato in modi diversi prima e dopo $t=1$.', 'Una somma: $f_T(t)=\\int f(t-v,v)\\dd v$.'],
+        passi: ['Estremi: $\\max(0,t-1)<v<\\min(1,t)$.', 'Due casi: $0<t\\le1$ e $1<t<2$.', 'Controlla che in $t=1$ i due pezzi coincidano.'], ris: '$\\frac65\\left(t-\\frac{t^2}2+\\frac{t^3}3\\right)$ per $t\\le1$ e $\\frac65\\left(\\frac83-3t+\\frac{3t^2}2-\\frac{t^3}3\\right)$ per $t>1$.', trap: 'Qui $X$ e $Y$ non sono indipendenti: non puoi moltiplicare le marginali.' },
+      { m: 'cdf', titolo: 'Il rapporto non vede la scala', fonte: 'Slide di De Santis, lezione 6',
+        testo: 'Siano $X,Y$ [[i.i.d. $\\text{Exp}(\\lambda)$]]. Trovare la legge di [[$T=\\frac XY$]].',
+        indizi: ['La congiunta è il prodotto, sul quadrante positivo.', 'Una sola funzione: $\\{X\\le tY\\}$ è una regione sotto una retta.'],
+        passi: ['$P(X\\le tY)=\\int_0^\\infty\\lambda e^{-\\lambda y}(1-e^{-\\lambda ty})\\dd y$.', 'Il risultato è $1-\\frac1{1+t}$.', 'Deriva.'], ris: '$f_T(t)=\\frac1{(1+t)^2}$ per $t>0$.', trap: 'Se $\\lambda$ resta nel risultato c’è un errore: un rapporto non cambia se cambi unità di misura.' },
+      { m: 'marg', titolo: 'Normale attorno a un esponenziale', fonte: 'Roma Tre, 20 gennaio 2016, es. 1', url: R3 + 'sol_esame1_cp410_2015.pdf',
+        testo: 'La densità di $(X,Y)$ è $\\frac1{\\sqrt{2\\pi}}e^{-x-\\frac12(y-x)^2}$ per $x\\ge0$ e $y\\in\\R$. Trovare la [[densità di $X$]]. $X$ e $Y$ sono [[indipendenti]]?',
+        indizi: ['Integra in $y$: riconosci una normale di media $x$ e varianza $1$.', 'Il dominio qui è un prodotto, ma il termine $(y-x)^2$ mescola le variabili.'],
+        passi: ['$\\int_{\\R}\\frac1{\\sqrt{2\\pi}}e^{-(y-x)^2/2}\\dd y=1$, quindi $f_X(x)=e^{-x}$.', 'La densità di $Y$ dato $X=x$ è $N(x,1)$: dipende da $x$.'], ris: '$X\\sim\\text{Exp}(1)$, e non sono indipendenti.', trap: 'Non calcolare l’integrale gaussiano: riconoscilo.' },
+      { m: 'norm', titolo: 'Densità su un triangolo', fonte: 'Densità da Padova, eserciziario Dai Pra, es. 1.7; domanda adattata', url: PDB + 'eserciziprobB.pdf',
+        testo: 'Sia $f(x,y)=3(x+y)$ per [[$x,y>0$ e $x+y<1$]]. Calcolare [[$P\\left(X>\\frac12\\right)$]].',
+        indizi: ['Triangolo: fissato $x$, $y$ va da $0$ a $1-x$.', 'La probabilità di una regione è l’integrale doppio su quella regione.'],
+        passi: ['In $y$: $\\int_0^{1-x}3(x+y)\\dd y=\\frac32(1-x^2)$.', 'In $x$: $\\int_{1/2}^1\\frac32(1-x^2)\\dd x$.'], ris: '$\\frac5{16}$.', trap: 'La densità non è costante: qui il rapporto delle aree, che darebbe $\\frac14$, è sbagliato.' },
+      { m: 'jac', titolo: 'Totale e proporzione', fonte: 'Esercizio classico',
+        testo: 'Siano $X,Y$ i.i.d. $\\text{Exp}(\\lambda)$. Dimostrare che [[$U=X+Y$ e $V=\\frac X{X+Y}$ sono indipendenti]].',
+        indizi: ['Per l’indipendenza serve la legge **congiunta** di $(U,V)$: due variabili nuove.'],
+        passi: ['Inversa: $x=uv$, $y=u(1-v)$, con determinante $u$ in valore assoluto.', '$f(u,v)=\\lambda^2u\\,e^{-\\lambda u}$ per $u>0$ e $0<v<1$.', 'È un prodotto su un rettangolo.'], ris: 'Indipendenti: $U\\sim\\text{Gamma}(2,\\lambda)$ e $V$ uniforme su $(0,1)$.', trap: 'Trovare le due leggi separate non basta per l’indipendenza.' },
+      { m: 'somma', titolo: 'La media data la somma', fonte: 'Padova, eserciziario Dai Pra, es. 1.2', url: PDB + 'eserciziprobB.pdf',
+        testo: 'Il vettore $(X,Y)$ ha densità $f(x,y)$. Mostrare che $E(X\\mid$ [[$X+Y=z$]]$)=\\frac{\\int x\\,f(x,z-x)\\dd x}{\\int f(x,z-x)\\dd x}$.',
+        indizi: ['Serve la densità della somma: è il denominatore.'],
+        passi: ['Cambia variabile $(x,z)=(x,x+y)$: jacobiano $1$, densità $f(x,z-x)$.', 'La marginale di $Z=X+Y$ è $\\int f(x,z-x)\\dd x$.', 'Densità condizionata: rapporto delle due. Poi la media.'], ris: 'La formula richiesta, dove il denominatore è positivo.', trap: 'Non serve l’indipendenza di $X$ e $Y$.' },
+      { m: 'geo', titolo: 'Chi è il più grande', fonte: 'Esercizio classico',
+        testo: 'Siano $X,Y,Z$ [[i.i.d. con una densità]] qualsiasi. Calcolare [[$P(X>Y$ e $X>Z)$]].',
+        indizi: ['Scambiabili, e i pareggi hanno probabilità $0$.', 'Chiede solo l’ordine: la densità non conta.'],
+        passi: ['Uno dei tre è il più grande, quasi certamente.', 'Per simmetria le tre probabilità sono uguali e la loro somma è $1$.'], ris: '$\\frac13$.', trap: 'La densità serve per escludere i pareggi: con leggi discrete il risultato cambia.' }
+    ]
+  };
+
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function tex(s, d) {
     var m = Object.assign({}, (window.$docsify && window.$docsify.katexMacros) || { '\\R': '\\mathbb{R}', '\\dd': '\\,\\mathrm{d}' });

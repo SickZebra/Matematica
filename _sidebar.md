@@ -77,6 +77,7 @@
     - [📋 Programma](/probabilita-2/)
     - [🎯 Preparare lo scritto](/probabilita-2/scritto.md)
     - [🎯 Scalino 1: Borel–Cantelli](/probabilita-2/scalino-1.md)
+    - [🎯 Scalino 2: densità congiunte](/probabilita-2/scalino-2.md)
     - [🧱 Basi di teoria](/probabilita-2/basi-teoria.md)
     - [✅ Esami svolti](/probabilita-2/esami-svolti.md)
     - [🏋️ Esercizi simili](/probabilita-2/esami-simili.md)
