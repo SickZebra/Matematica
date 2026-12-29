@@ -329,6 +329,77 @@
     ]
   };
 
+  // Scalino 3: la mossa giusta con un valore atteso condizionato
+  DATI['p2-cond'] = {
+    domanda: 'Quale mossa serve?',
+    metodi: [
+      { id: 'legge', nome: 'Legge condizionata', segnale: 'una congiunta da cui ricavare la legge di una variabile, dato il valore dell’altra' },
+      { id: 'gelo', nome: 'Congelo la parte nota', segnale: 'una funzione di una parte nota e di una parte nuova **indipendente**' },
+      { id: 'piani', nome: 'Media e varianza totali', segnale: '“dato $Y=y$, $X$ ha legge…” e la domanda è un numero: $E[X]$ o $\\text{Var}(X)$' },
+      { id: 'simm', nome: 'Simmetria', segnale: 'variabili i.i.d. e si condiziona alla loro somma' },
+      { id: 'prop', nome: 'Proprietà: porto fuori, torre', segnale: 'nessuna legge esplicita, solo $E[\\,\\cdot\\mid\\mathcal G]$ da manipolare' },
+      { id: 'def', nome: 'Verifica con la definizione', segnale: 'c’è un candidato, o due σ-algebre da confrontare' }
+    ],
+    tracce: [
+      { m: 'legge', titolo: 'Sotto una curva', fonte: 'Padova, 8 luglio 2013, es. 3a', url: PD + '080713.pdf',
+        testo: 'Il vettore $(X,Y)$ ha [[densità $2x\\,e^y$ per $y>0$ e $0\\le x\\le e^{-y}$]]. Calcolare [[$E(Y\\mid X)$]].',
+        indizi: ['C’è la congiunta: marginale, rapporto, media.', 'Si conosce $X$: il dominio va riletto per $x$ fissato, cioè $0<y<-\\ln x$.'],
+        passi: ['$f_X(x)=2x\\int_0^{-\\ln x}e^y\\dd y=2(1-x)$.', '$f(y\\mid x)=\\frac{x\\,e^y}{1-x}$.', 'Media per parti.'], ris: '$E(Y\\mid X)=\\frac{X-\\ln X-1}{1-X}$.', trap: 'La marginale di $X$ si trova integrando in $y$, non in $x$.' },
+      { m: 'gelo', titolo: 'Una nuova uniforme', fonte: 'Padova, 22 febbraio 2013, es. 3b', url: PD + '220213.pdf',
+        testo: '$X_n\\in(0,1)$ è funzione di $U_1,\\dots,U_n$, e [[$U_{n+1}$ è uniforme su $(0,1)$ e indipendente da loro]]. Calcolare [[$P(U_{n+1}\\le X_n\\mid U_1,\\dots,U_n)$]].',
+        indizi: ['Una parte nota, $X_n$, e una nuova indipendente, $U_{n+1}$.', 'È il valore atteso condizionato di un’indicatrice.'],
+        passi: ['Congela $X_n=x$: $P(U_{n+1}\\le x)=x$.', 'Rimetti $X_n$ al posto di $x$.'], ris: '$X_n$.', trap: 'Cita l’indipendenza: senza quella non puoi congelare.' },
+      { m: 'simm', titolo: 'Due monete e il totale', fonte: 'Roma Tre, 3 febbraio 2015, es. 1c', url: R3 + 'sol_esame2_cp410_2014.pdf',
+        testo: 'Le variabili $Y$ e $Z$ sono [[indipendenti, entrambe $\\text{Be}\\left(\\frac12\\right)$]]. Descrivere [[$E[Y\\mid Y+Z]$]].',
+        indizi: ['Stessa legge e indipendenti: si possono scambiare.', 'La somma non cambia se scambi $Y$ e $Z$.'],
+        passi: ['Per simmetria $E[Y\\mid Y+Z]=E[Z\\mid Y+Z]$.', 'La somma delle due è $E[Y+Z\\mid Y+Z]=Y+Z$.'], ris: '$\\frac{Y+Z}2$.', trap: 'Controllo rapido: somma $2$ dà $1$, somma $0$ dà $0$, somma $1$ dà $\\frac12$.' },
+      { m: 'def', titolo: 'Cambiare nome all’informazione', fonte: 'Padova, 8 luglio 2013, es. 1', url: PD + '080713.pdf',
+        testo: 'Sia $X\\in L^1$, $Y$ a valori in $\\R^n$ e $\\varphi:\\R^n\\to\\R^n$ un [[diffeomorfismo]]. È sempre vero che [[$E[X\\mid Y]=E[X\\mid\\varphi(Y)]$]]?',
+        indizi: ['Quello che conta è che $\\varphi$ sia invertibile, con inversa misurabile.', 'Nessuna legge è data: confronta le σ-algebre.'],
+        passi: ['$\\varphi(Y)$ è funzione di $Y$: $\\sigma(\\varphi(Y))\\subseteq\\sigma(Y)$.', '$Y=\\varphi^{-1}(\\varphi(Y))$: vale anche l’inclusione opposta.', 'Il valore atteso condizionato dipende solo dalla σ-algebra.'], ris: 'Sì, sempre.', trap: 'Con una $\\varphi$ non iniettiva è falso: $Y^2$ non dice il segno di $Y$.' },
+      { m: 'prop', titolo: 'Il noto esce', fonte: 'Padova, eserciziario Dai Pra, es. 1.8', url: PDB + 'eserciziprobBs.pdf',
+        testo: 'Per la densità $8xy$ su $0\\le x\\le y\\le1$ si trova $E(Y\\mid X)=\\frac{2(1-X^3)}{3(1-X^2)}$. Quanto vale [[$E(XY\\mid X)$]]?',
+        indizi: ['Il fattore $X$ è già noto: esce dal valore atteso.'],
+        passi: ['$E(XY\\mid X)=X\\,E(Y\\mid X)$.'], ris: '$\\frac{2X(1-X^3)}{3(1-X^2)}$.', trap: 'Non rifare l’integrale: basta una riga.' },
+      { m: 'legge', titolo: 'Ritrovare il parametro', fonte: 'Padova, esercizi per il primo compitino, es. 0.1', url: PDB + 'es1comp.pdf',
+        testo: 'Sia $\\Lambda\\sim\\text{Exp}(1)$ e, [[dato $\\Lambda=\\lambda$, sia $X\\sim\\text{Exp}(\\lambda)$]]. Calcolare [[$E(\\Lambda^2\\mid X)$]].',
+        indizi: ['Moltiplicando ottieni la congiunta.', 'La domanda condiziona al contrario: serve la legge di $\\Lambda$ dato $X$.'],
+        passi: ['Congiunta: $\\lambda e^{-\\lambda(x+1)}$, e $f_X(x)=\\frac1{(x+1)^2}$.', 'Dato $X=x$: $\\Lambda\\sim\\text{Gamma}(2,x+1)$.', 'Momento secondo della Gamma: $\\frac{2\\cdot3}{(x+1)^2}$.'], ris: '$\\frac6{(X+1)^2}$.', trap: 'Riconosci la Gamma: eviti tre integrazioni per parti.' },
+      { m: 'piani', titolo: 'Un Poisson con parametro casuale', fonte: 'Slide di De Santis, lezione 9',
+        testo: 'Sia $Y\\sim\\text{Exp}(\\lambda)$ e, [[dato $Y=y$, sia $X\\sim\\text{Pois}(y)$]]. Calcolare [[$\\text{Var}(X)$]].',
+        indizi: ['Modello a due piani.', 'Un numero, non una variabile: varianza totale.'],
+        passi: ['$E[X\\mid Y]=Y$ e $\\text{Var}(X\\mid Y)=Y$.', '$\\text{Var}(X)=E[Y]+\\text{Var}(Y)$.'], ris: '$\\frac1\\lambda+\\frac1{\\lambda^2}$.', trap: 'La sola media delle varianze non basta: manca la varianza delle medie.' },
+      { m: 'prop', titolo: 'Errore e previsione', fonte: 'Roma Tre, 22 dicembre 2015, es. 1', url: R3 + 'sol_esonero2_cp410_2015.pdf',
+        testo: 'Sia $X\\in L^2$ con $E[X]=0$, $Z=E[X\\mid\\mathcal G]$ e $Y=X-Z$. Mostrare che [[$Y$ e $Z$ sono ortogonali]] e calcolare [[$E[Y^2+Z^2-X^2]$]].',
+        indizi: ['Ortogonali in $L^2$ vuol dire $E[YZ]=0$.', 'È il teorema di Pitagora: $X=Y+Z$.'],
+        passi: ['$Z$ è $\\mathcal G$-misurabile: $E[XZ]=E[Z\\,E[X\\mid\\mathcal G]]=E[Z^2]$.', 'Quindi $E[YZ]=E[XZ]-E[Z^2]=0$.', '$E[X^2]=E[Y^2]+2E[YZ]+E[Z^2]$.'], ris: '$E[YZ]=0$ e il valore richiesto è $0$.', trap: 'Prima condiziona a $\\mathcal G$, poi porta fuori $Z$: scrivi i due passaggi.' },
+      { m: 'legge', titolo: 'Somma di geometriche', fonte: 'Padova, 4 settembre 2001, es. 1', url: PDB + '040901solB.pdf',
+        testo: 'Siano $X,Y\\sim\\text{Ge}(p)$ indipendenti, a valori in $\\{0,1,\\dots\\}$, e $S=X+Y$. Determinare la [[legge di $X$ condizionata a $S=n$]].',
+        indizi: ['Chiede tutta la legge, non solo la media: la simmetria non basta.'],
+        passi: ['$P(X=k)P(Y=n-k)=p^2(1-p)^n$: non dipende da $k$.', '$P(S=n)=(n+1)p^2(1-p)^n$.', 'Dividi.'], ris: 'Uniforme su $\\{0,1,\\dots,n\\}$.', trap: 'La media è $\\frac n2$, come dice la simmetria. Ma la simmetria non dice che la legge è uniforme.' },
+      { m: 'prop', titolo: 'Media e quadrato', fonte: 'Padova, eserciziario Dai Pra, es. 1.3', url: PDB + 'eserciziprobB.pdf',
+        testo: 'Sia $Y\\in L^2$ con [[$E(Y\\mid\\mathcal G)=X$ ed $E(Y^2\\mid\\mathcal G)=X^2$]]. Mostrare che [[$X=Y$ q.c.]]',
+        indizi: ['La varianza condizionata è nulla.', 'Per un’uguaglianza q.c. basta $E[(X-Y)^2]=0$.'],
+        passi: ['$X$ è $\\mathcal G$-misurabile: $E[XY]=E[X\\,E(Y\\mid\\mathcal G)]=E[X^2]$.', '$E[Y^2]=E[X^2]$, prendendo la media.', '$E[(X-Y)^2]=E[X^2]-2E[X^2]+E[X^2]=0$.'], ris: '$X=Y$ quasi certamente.', trap: 'Una variabile non negativa con media nulla è nulla q.c.: citalo.' },
+      { m: 'legge', titolo: 'Media su un triangolo', fonte: 'Padova, eserciziario Dai Pra, es. 1.7', url: PDB + 'eserciziprobB.pdf',
+        testo: 'Il vettore $(X,Y)$ ha densità [[$3(x+y)$ per $x,y>0$ e $x+y<1$]]. Calcolare [[$E(Y\\mid X)$]].',
+        indizi: ['Per $x$ fissato, $y$ va da $0$ a $1-x$.', 'Densità non costante: la risposta non è il punto medio.'],
+        passi: ['$f_X(x)=\\frac32(1-x^2)$.', '$\\int_0^{1-x}3y(x+y)\\dd y=\\frac{(1-x)^2(2+x)}2$.', 'Dividi e semplifica un fattore $1-x$.'], ris: '$\\frac{(1-X)(2+X)}{3(1+X)}$.', trap: 'La soluzione stampata ha $(2-x)$ al posto di $(2+x)$. In $x=\\frac12$ darebbe $\\frac16$, meno del punto medio $\\frac14$, ma la densità cresce con $y$.' },
+      { m: 'gelo', titolo: 'Una soglia nota', fonte: 'Esercizio classico',
+        testo: 'Siano $X$ e $Y$ [[indipendenti]], con ripartizione $F_X$. Calcolare [[$P(X+Y\\le t\\mid Y)$]].',
+        indizi: ['Autorizza il congelamento.', 'Conosci $Y$: la soglia per $X$ diventa $t-Y$.'],
+        passi: ['Per $y$ fissato: $P(X\\le t-y)=F_X(t-y)$.', 'Rimetti $Y$.'], ris: '$F_X(t-Y)$.', trap: 'Prendendo la media ritrovi la formula di convoluzione.' },
+      { m: 'piani', titolo: 'Clienti e spesa', fonte: 'Esercizio classico',
+        testo: 'In un giorno entrano $N\\sim\\text{Pois}(\\lambda)$ clienti, ciascuno spende $X_i$, [[i.i.d. e indipendenti da $N$]], con media $\\mu$ e varianza $\\sigma^2$. Calcolare [[media e varianza dell’incasso]].',
+        indizi: ['Dato $N=n$, è una somma di $n$ addendi.', 'Due numeri: media totale e varianza totale.'],
+        passi: ['$E[S\\mid N]=N\\mu$ e $\\text{Var}(S\\mid N)=N\\sigma^2$.', '$E[S]=\\lambda\\mu$.', '$\\text{Var}(S)=\\lambda\\sigma^2+\\lambda\\mu^2$.'], ris: '$\\lambda\\mu$ e $\\lambda(\\sigma^2+\\mu^2)$.', trap: 'Dimenticare $\\text{Var}(N\\mu)$: anche il numero di clienti è casuale.' },
+      { m: 'def', titolo: 'Orologio fermato a t', fonte: 'Padova, eserciziario Dai Pra, es. 1.5', url: PDB + 'eserciziprobBs.pdf',
+        testo: 'Sia $S\\sim\\text{Exp}(1)$ e $S_t=\\min(S,t)$. Calcolare [[$E(S\\mid S_t)$]].',
+        indizi: ['$S_t$ non ha una densità, perché vale $t$ con probabilità $e^{-t}$: indovina il candidato e verificalo.'],
+        passi: ['Se $S_t<t$ conosci $S$. Se $S_t=t$ l’assenza di memoria dà $t+1$.', 'Candidato: $Z=S_t\\mathbf 1_{\\{S_t<t\\}}+(t+1)\\mathbf 1_{\\{S_t=t\\}}$.', 'Controlla $E[Z;S_t\\le s]=E[S;S_t\\le s]$ per ogni $s$.'], ris: '$S_t\\mathbf 1_{\\{S_t<t\\}}+(t+1)\\mathbf 1_{\\{S_t=t\\}}$.', trap: 'Intuizione e verifica sono due cose: all’esame servono entrambe.' }
+    ]
+  };
+
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function tex(s, d) {
     var m = Object.assign({}, (window.$docsify && window.$docsify.katexMacros) || { '\\R': '\\mathbb{R}', '\\dd': '\\,\\mathrm{d}' });
