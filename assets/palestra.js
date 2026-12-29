@@ -605,6 +605,79 @@
     ]
   };
 
+  // Scalino 7: la mossa giusta per confrontare due leggi
+  var DUR = 'https://maths.dur.ac.uk/stats/courses/StochProc34/1516Coupling34.pdf';
+  var KIT = 'https://ae.iti.kit.edu/download/swalzer/2025-probability-and-computing/blatt-09-coupling-sol.pdf';
+  DATI['p2-coup'] = {
+    domanda: 'Quale mossa serve?',
+    metodi: [
+      { id: 'comune', nome: 'Massa comune', segnale: '“calcolare” la distanza in variazione totale, con due densità esplicite' },
+      { id: 'coup', nome: 'Costruisco un coupling', segnale: '“mostrare che la distanza è al più…”, oppure due processi che prima o poi coincidono' },
+      { id: 'evento', nome: 'Un evento solo', segnale: 'devi mostrare che la distanza è grande, o che non va a zero' },
+      { id: 'pois', nome: 'Approssimazione di Poisson', segnale: 'una somma di tante indicatrici indipendenti e rare, con l’errore' },
+      { id: 'ord', nome: 'Stessa uniforme, ordine', segnale: '“domina”, “crescente”, una disuguaglianza tra medie senza calcolarle' },
+      { id: 'rec', nome: 'Record e ranghi', segnale: '“nuovo massimo”, “record”, valori con legge continua' }
+    ],
+    tracce: [
+      { m: 'comune', titolo: 'Bernoulli contro Poisson', fonte: 'Slide di De Santis, lezione 18',
+        testo: '[[Calcolare $d_{TV}$]] tra $\\text{Ber}(p)$ e $\\text{Pois}(p)$.',
+        indizi: ['Si chiede il valore esatto, e le due leggi sono esplicite.'],
+        passi: ['Le due leggi hanno massa comune solo in $0$ e in $1$.', 'In $0$ il minimo è $1-p$, in $1$ è $pe^{-p}$.', '$1-(1-p)-pe^{-p}$.'], ris: '$p(1-e^{-p})\\le p^2$.', trap: 'In $0$ il minimo è $1-p$, non $e^{-p}$: vale $1-p\\le e^{-p}$.' },
+      { m: 'coup', titolo: 'Quanto spesso coincidono', fonte: 'EPFL, Advanced Probability, esame finale 2024-25, es. 2a', url: 'https://moodle.epfl.ch/pluginfile.php/3414794/mod_resource/content/7/final_fall_2024.pdf',
+        testo: 'Siano $X$ e $Y$ [[definite sullo stesso spazio]]. Mostrare che $$P(X=Y)\\le1-d_{TV}(X,Y).$$',
+        indizi: ['Stesso spazio: la coppia $(X,Y)$ è già un coupling.'],
+        passi: ['$P(X\\in A)-P(Y\\in A)\\le P(X\\in A,\\ Y\\notin A)$.', 'Quell’evento è contenuto in $\\{X\\ne Y\\}$.', 'Prendi il sup su $A$: $d_{TV}\\le P(X\\ne Y)$.'], ris: 'È la disuguaglianza di coupling, letta al contrario.', trap: 'Non serve l’indipendenza: vale per qualunque coppia.' },
+      { m: 'ord', titolo: 'Un logaritmo senza integrali', fonte: 'Slide di De Santis, lezione 18',
+        testo: 'Siano $X\\sim\\text{Exp}(\\lambda_1)$ e $Y\\sim\\text{Exp}(\\lambda_2)$ con $\\lambda_1>\\lambda_2$. Mostrare che [[$E[\\ln(1+X^2)]\\le E[\\ln(1+Y^2)]$]].',
+        indizi: ['Una disuguaglianza tra medie di una funzione crescente: niente integrali.'],
+        passi: ['Con $U$ uniforme: $\\hat X=-\\frac1{\\lambda_1}\\ln U$, $\\ \\hat Y=-\\frac1{\\lambda_2}\\ln U$.', '$\\hat X\\le\\hat Y$ sempre.', '$\\ln(1+x^2)$ cresce su $[0,\\infty)$: passa alla media.'], ris: 'Dimostrato.', trap: 'Parametro più grande vuol dire esponenziale più piccola.' },
+      { m: 'pois', titolo: 'Mille prove rare', fonte: 'Slide di De Santis, lezione 18',
+        testo: 'Sia $S\\sim\\text{Bin}(1000,\\frac2{1000})$. [[Approssimare $P(S\\ge3)$ e stimare l’errore]].',
+        indizi: ['Tante prove, probabilità piccola, e l’errore esplicito: Poisson con $\\sum p_i^2$.'],
+        passi: ['$\\lambda=1000\\cdot\\frac2{1000}=2$.', '$P(Z\\ge3)=1-e^{-2}(1+2+2)=1-5e^{-2}$.', 'Errore: $1000\\cdot\\frac4{10^6}$.'], ris: '$\\approx0{,}3233$, con errore al più $0{,}004$.', trap: 'Il TLC qui è una cattiva idea: la media è solo $2$.' },
+      { m: 'evento', titolo: 'Sfasati di 43', fonte: 'Karlsruhe (KIT), Probability and Computing 2025, foglio 9, es. 1', url: KIT,
+        testo: 'Due passeggiate semplici partono da $0$ e da $43$. Mostrare che la distanza in variazione totale tra le posizioni al tempo $n$ [[non tende a zero]].',
+        indizi: ['Per dire che è grande basta un evento che le distingue.'],
+        passi: ['Al tempo $n$ la prima ha la parità di $n$, la seconda la parità opposta.', 'Prendi $A$ = numeri con la parità di $n$.', '$P(W_n\\in A)-P(V_n\\in A)=1-0$.'], ris: '$d_{TV}=1$ per ogni $n$.', trap: 'Un coupling dà solo stime dall’alto: qui non serve a niente.' },
+      { m: 'coup', titolo: 'Sfasati di 42', fonte: 'Karlsruhe (KIT), Probability and Computing 2025, foglio 9, es. 1', url: KIT,
+        testo: 'Due passeggiate semplici partono da $0$ e da $42$. Mostrare che la distanza tra le leggi al tempo $n$ [[tende a zero]].',
+        indizi: ['Due processi che possono incontrarsi: falli muovere insieme e aspetta l’incontro.'],
+        passi: ['La seconda fa i passi opposti della prima finché si incontrano in $21$. Poi si muovono uguali.', 'Le due leggi sono giuste: cambiare segno a un passo simmetrico non cambia nulla.', '$d_{TV}\\le P(T>n)\\to0$, dove $T$ è il tempo dell’incontro. La passeggiata raggiunge $21$ quasi certamente.'], ris: 'Dimostrato.', trap: 'Con $43$ il punto d’incontro sarebbe $21{,}5$: non si incontrano mai.' },
+      { m: 'comune', titolo: 'Due campane spostate', fonte: 'Esercizio classico',
+        testo: '[[Calcolare la distanza in variazione totale]] tra $N(0,1)$ e $N(\\mu,1)$, con $\\mu>0$.',
+        indizi: ['Due densità esplicite: cerca il punto d’incrocio.'],
+        passi: ['Per simmetria si incrociano in $\\frac\\mu2$.', 'La distanza è la differenza di massa a sinistra di $\\frac\\mu2$.', '$\\Phi\\left(\\frac\\mu2\\right)-\\Phi\\left(-\\frac\\mu2\\right)$.'], ris: '$2\\Phi\\left(\\frac\\mu2\\right)-1$.', trap: 'Controlla i casi limite: $0$ per $\\mu=0$, tende a $1$ per $\\mu\\to\\infty$.' },
+      { m: 'rec', titolo: 'Nessun nuovo massimo', fonte: 'Dalle slide di De Santis, lezione 18, con una domanda in più',
+        testo: 'Si osservano $n$ valori indipendenti con la [[stessa legge continua]]. Calcolare la probabilità che dopo il valore $m$ [[non ci siano più record]].',
+        indizi: ['Continua: niente pareggi, tutti gli ordinamenti hanno la stessa probabilità.', 'Nessun record dopo $m$ vuol dire massimo tra i primi $m$.'],
+        passi: ['Il massimo è in ogni posizione con probabilità $\\frac1n$.', 'Le posizioni buone sono $m$.'], ris: '$\\frac mn$.', trap: 'La legge dei valori non conta, purché sia continua. Con i pareggi il conto cambia.' },
+      { m: 'ord', titolo: 'Più prove, più successi', fonte: 'Slide di De Santis, lezione 18',
+        testo: 'Se $n\\le m$ e $p\\le q$, mostrare che $\\text{Bin}(n,p)$ è [[stocasticamente dominata]] da $\\text{Bin}(m,q)$.',
+        indizi: ['Dominazione: cerca un coupling con $\\hat X\\le\\hat Y$.'],
+        passi: ['Prendi $U_1,\\dots,U_m$ uniformi indipendenti.', '$\\hat X=\\sum_{i\\le n}\\mathbf 1_{\\{U_i\\le p\\}}$, $\\ \\hat Y=\\sum_{i\\le m}\\mathbf 1_{\\{U_i\\le q\\}}$.', 'Ogni addendo di $\\hat X$ è al più quello di $\\hat Y$.'], ris: '$\\hat X\\le\\hat Y$, quindi la dominazione.', trap: 'Confrontare le ripartizioni a mano è lunghissimo.' },
+      { m: 'evento', titolo: 'Vicine in legge, lontane in distanza', fonte: 'Esercizio classico',
+        testo: 'Sia $X_n$ uniforme su $\\left\\{\\frac1n,\\frac2n,\\dots,1\\right\\}$ e $U$ uniforme su $(0,1)$. Si ha $X_n\\to U$ in legge. [[È vero che $d_{TV}(X_n,U)\\to0$?]]',
+        indizi: ['Cerca un evento che le separi: una è discreta, l’altra continua.'],
+        passi: ['Prendi $A=\\Q$.', '$P(X_n\\in A)=1$ e $P(U\\in A)=0$.'], ris: 'No: $d_{TV}=1$ per ogni $n$.', trap: 'La convergenza in variazione totale è molto più forte di quella in legge.' },
+      { m: 'ord', titolo: 'Stessa media, varianza più piccola', fonte: 'Durham, Stochastic Processes, es. 3.11b', url: DUR,
+        testo: 'Siano $X\\sim N(\\mu,\\sigma^2)$ e $Y\\sim N(\\mu,\\tau^2)$ con $\\sigma<\\tau$. [[Una domina l’altra?]]',
+        indizi: ['Dominare vuol dire $F_X\\ge F_Y$ in ogni punto: confronta le due ripartizioni.'],
+        passi: ['Per $x>\\mu$: $F_X(x)>F_Y(x)$.', 'Per $x<\\mu$ la disuguaglianza si rovescia.', 'Oppure: dominazione e medie uguali darebbero leggi uguali.'], ris: 'No, nessuna delle due.', trap: 'Con la stessa varianza e medie diverse invece sì: vince la media più grande.' },
+      { m: 'pois', titolo: 'Probabilità tutte diverse', fonte: 'Durham, Stochastic Processes, teorema 3.22, con numeri nuovi', url: DUR,
+        testo: 'Una [[somma di Bernoulli indipendenti]] ha parametri $p_i=\\frac i{1000}$ per $i=1,\\dots,20$. Approssimare la probabilità che la somma sia zero e [[stimare l’errore]].',
+        indizi: ['Parametri diversi: la binomiale non si può usare, la Poisson sì.', 'Errore: $\\sum p_i^2$.'],
+        passi: ['$\\lambda=\\frac{210}{1000}=0{,}21$.', '$e^{-0{,}21}\\approx0{,}8106$.', '$\\sum p_i^2=\\frac{2870}{10^6}$.'], ris: '$0{,}8106$ con errore al più $0{,}0029$.', trap: 'Servono $\\sum_{i=1}^{20}i=210$ e $\\sum_{i=1}^{20}i^2=2870$.' },
+      { m: 'coup', titolo: 'Due Poisson vicine', fonte: 'Dal coupling di Durham, Stochastic Processes, es. 3.6', url: DUR,
+        testo: 'Con $\\lambda\\le\\mu$, mostrare che la distanza tra $\\text{Pois}(\\lambda)$ e $\\text{Pois}(\\mu)$ [[è al più $\\mu-\\lambda$]].',
+        indizi: ['Solo una stima dall’alto: basta un coupling furbo.'],
+        passi: ['$\\hat Y=\\hat X+D$ con $D\\sim\\text{Pois}(\\mu-\\lambda)$ indipendente.', 'Sono diverse solo se $D\\ge1$.', '$1-e^{-(\\mu-\\lambda)}\\le\\mu-\\lambda$.'], ris: 'Dimostrato.', trap: 'Se le prendi indipendenti sono diverse quasi sempre, e la stima non dice nulla.' },
+      { m: 'rec', titolo: 'Contare i record', fonte: 'Slide di De Santis, lezione 18',
+        testo: 'Sia $R$ il [[numero di record]] tra il valore $m+1$ e il valore $n$, con legge continua. Dare la legge approssimata di $R$ e l’errore.',
+        indizi: ['Teorema di Rényi: indicatori indipendenti con probabilità $\\frac1k$.'],
+        passi: ['$R=\\sum_{k=m+1}^nI_k$ con $I_k\\sim\\text{Ber}(\\frac1k)$ indipendenti.', '$\\lambda=\\sum_{k=m+1}^n\\frac1k\\approx\\ln\\frac nm$.', 'Errore: $\\sum_{k=m+1}^n\\frac1{k^2}\\le\\frac1m$.'], ris: '$R$ è quasi $\\text{Pois}\\left(\\ln\\frac nm\\right)$.', trap: 'L’errore è piccolo solo se $m$ è grande: contare anche i primi record rovina la stima.' }
+    ]
+  };
+
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function tex(s, d) {
     var m = Object.assign({}, (window.$docsify && window.$docsify.katexMacros) || { '\\R': '\\mathbb{R}', '\\dd': '\\,\\mathrm{d}' });
