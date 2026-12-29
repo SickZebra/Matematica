@@ -400,6 +400,73 @@
     ]
   };
 
+  // Scalino 4: la mossa giusta con un vettore gaussiano
+  DATI['p2-gauss'] = {
+    domanda: 'Quale mossa serve?',
+    metodi: [
+      { id: 'aff', nome: 'Trasformazione lineare', segnale: 'la legge di combinazioni lineari di un vettore normale' },
+      { id: 'ind', nome: 'Covarianza nulla', segnale: '“sono indipendenti?” oppure “per quale $\\alpha$ sono indipendenti?”' },
+      { id: 'cond', nome: 'Condizionamento gaussiano', segnale: '“dato $X_2=x$”, con un vettore normale' },
+      { id: 'deg', nome: 'Nucleo di Σ', segnale: 'una relazione lineare q.c., oppure la domanda “ha densità?”' },
+      { id: 'cong', nome: 'È congiuntamente normale?', segnale: 'due variabili normali costruite a mano, non linearmente' },
+      { id: 'chi', nome: 'Proiezioni e chi quadro', segnale: 'somme di **quadrati** di normali, media e varianza campionarie' }
+    ],
+    tracce: [
+      { m: 'aff', titolo: 'Senza eseguire calcoli', fonte: 'Padova, eserciziario Dai Pra, es. 1.10b', url: PDB + 'eserciziprobB.pdf',
+        testo: 'Sia $(X,Y)$ [[gaussiano]] con medie $0$, $\\text{Var}(X)=1$, $\\text{Var}(Y)=4$, $\\text{Cov}(X,Y)=1$. Determinare, senza eseguire calcoli, la [[densità di $X+Y$]].',
+        indizi: ['Congiuntamente normale: le combinazioni lineari sono normali.', 'Bastano media e varianza della somma.'],
+        passi: ['Media $0$.', 'Varianza $1+4+2\\cdot1=7$.'], ris: '$X+Y\\sim N(0,7)$.', trap: 'Non dimenticare il doppio della covarianza: $1+4=5$ è l’errore tipico.' },
+      { m: 'ind', titolo: 'Scegli alfa', fonte: 'Padova, eserciziario Dai Pra, es. 1.10c', url: PDB + 'eserciziprobB.pdf',
+        testo: 'Con lo stesso vettore gaussiano, $\\text{Var}(X)=1$ e $\\text{Cov}(X,Y)=1$, trovare $\\alpha$ per cui [[$\\alpha X+Y$ è indipendente da $X$]].',
+        indizi: ['Vettore normale: indipendenza e covarianza nulla sono la stessa cosa.'],
+        passi: ['$(\\alpha X+Y,X)$ è congiuntamente normale.', '$\\text{Cov}(\\alpha X+Y,X)=\\alpha+1$.'], ris: '$\\alpha=-1$.', trap: 'La prima riga va scritta: senza, la covarianza nulla non basta.' },
+      { m: 'deg', titolo: 'La terza è di troppo', fonte: 'Padova, esercizi per il primo compitino, es. 0.4c', url: PDB + 'es1comp.pdf',
+        testo: 'Sia $X\\sim N(0,\\Sigma)$ in $\\R^3$ con $$\\Sigma=\\begin{pmatrix}2&0&2\\\\0&1&1\\\\2&1&3\\end{pmatrix}$$ Trovare $a_1,a_2$ tali che [[$X_3=a_1X_1+a_2X_2$ q.c.]]',
+        indizi: ['Una relazione lineare quasi certa: varianza nulla, cioè un vettore nel nucleo di $\\Sigma$.'],
+        passi: ['Cerca $(a_1,a_2,-1)$ con $\\Sigma a=0$.', 'Prima riga: $2a_1-2=0$. Seconda: $a_2-1=0$.', 'Controlla la terza: $2+1-3=0$.'], ris: '$X_3=X_1+X_2$ q.c.', trap: 'Non servono gli autovalori: basta il nucleo.' },
+      { m: 'cond', titolo: 'Due componenti, nota la terza', fonte: 'Slide di De Santis, lezione 15',
+        testo: 'Sia $X\\sim N(0,V)$ con $$V=\\begin{pmatrix}2&1&1\\\\1&3&2\\\\1&2&4\\end{pmatrix}$$ Determinare la [[legge di $(X_1,X_2)$ dato $X_3=2$]].',
+        indizi: ['Condizionamento di un vettore normale: media lineare, covarianza che non dipende dal valore osservato.'],
+        passi: ['$v=\\text{Cov}\\big((X_1,X_2),X_3\\big)=(1,2)^T$ e $\\sigma_3^2=4$.', 'Media: $\\frac24v=\\left(\\frac12,1\\right)^T$.', 'Covarianza: $\\begin{pmatrix}2&1\\\\1&3\\end{pmatrix}-\\frac14vv^T$.'], ris: 'Normale con media $\\left(\\frac12,1\\right)^T$ e covarianza $\\begin{pmatrix}\\frac74&\\frac12\\\\\\frac12&2\\end{pmatrix}$.', trap: '$vv^T$ è una matrice $2\\times2$, non un numero.' },
+      { m: 'cong', titolo: 'Una moneta davanti', fonte: 'Controesempio classico',
+        testo: 'Sia $X\\sim N(0,1)$ e sia [[$\\varepsilon=\\pm1$]] equiprobabile e indipendente da $X$. Posto $Y=\\varepsilon X$, le variabili $X$ e $Y$ sono scorrelate. Sono [[indipendenti]]?',
+        indizi: ['$Y$ non è lineare in $X$: il coefficiente è casuale.', 'Scorrelate e normali non basta: serve **congiuntamente** normali.'],
+        passi: ['$\\text{Cov}(X,Y)=E[\\varepsilon]E[X^2]=0$ e $Y\\sim N(0,1)$.', 'Ma $|X|=|Y|$ sempre.', '$P(X+Y=0)=\\frac12$: $X+Y$ non è normale.'], ris: 'No, e il vettore $(X,Y)$ non è normale.', trap: 'È il controesempio da sapere: spiega perché la parola “congiuntamente” conta.' },
+      { m: 'chi', titolo: 'Media e varianza non si parlano', fonte: 'Padova, eserciziario Dai Pra, es. 1.16c', url: PDB + 'eserciziprobB.pdf',
+        testo: 'Siano $X_1,\\dots,X_n$ i.i.d. $N(0,1)$. Mostrare che $\\bar X_n$ e [[$S_n^2=\\frac1{n-1}\\sum(X_i-\\bar X_n)^2$]] sono indipendenti e che [[$(n-1)S_n^2\\sim\\chi^2(n-1)$]].',
+        indizi: ['Somma di quadrati degli scarti: è la norma di una proiezione.', 'I gradi di libertà sono la dimensione del sottospazio.'],
+        passi: ['$P$ = proiezione sulla retta di $(1,\\dots,1)$: $PX=(\\bar X_n,\\dots,\\bar X_n)$.', '$(I-P)X$ è il vettore degli scarti, in dimensione $n-1$.', 'Cochran: $PX$ e $(I-P)X$ sono indipendenti, con norme al quadrato chi quadro.'], ris: 'Indipendenti, con $n-1$ gradi di libertà.', trap: 'Sono $n-1$ e non $n$, perché la somma degli scarti è sempre $0$.' },
+      { m: 'aff', titolo: 'Rendere standard un vettore', fonte: 'Padova, eserciziario Dai Pra, es. 1.12c', url: PDB + 'eserciziprobB.pdf',
+        testo: 'Sia $X\\sim N(0,\\Sigma)$ con $\\Sigma$ [[non degenere]]. Trovare una matrice $C$ tale che [[$CX\\sim N(0,I)$]].',
+        indizi: ['Gli autovalori sono tutti positivi: puoi dividere per le loro radici.', 'Vuoi $C\\Sigma C^T=I$.'],
+        passi: ['Teorema spettrale: $O\\Sigma O^T=\\Lambda$, con $O$ ortogonale e gli autovettori nelle righe.', '$OX\\sim N(0,\\Lambda)$: componenti già indipendenti.', 'Dividi ogni componente per $\\sqrt{\\lambda_i}$.'], ris: '$C=\\Lambda^{-1/2}O$. Va bene anche $\\Sigma^{-1/2}$.', trap: '$C$ non è unica: moltiplicarla a sinistra per una matrice ortogonale dà un’altra soluzione.' },
+      { m: 'cond', titolo: 'Una parte del totale', fonte: 'Padova, 4 luglio 2001, es. 3', url: PDB + '040701B.pdf',
+        testo: 'Siano $X_1,\\dots,X_n$ [[indipendenti $N(0,1)$]] e $S_n$ la loro somma. Trovare la [[legge di $X_1$ dato $S_n=s$]].',
+        indizi: ['Normali **e** indipendenti: il vettore è congiuntamente normale.', 'Condizionamento: serve $\\text{Cov}(X_1,S_n)=1$.'],
+        passi: ['$X_1-\\frac{S_n}n$ è indipendente da $S_n$.', 'Ha varianza $1-\\frac1n$.', 'Aggiungi $\\frac sn$.'], ris: '$N\\left(\\frac sn,1-\\frac1n\\right)$.', trap: 'La simmetria dà subito la media $\\frac sn$, ma non la legge.' },
+      { m: 'ind', titolo: 'Somma e differenza', fonte: 'Esercizio classico',
+        testo: 'Sia $(X,Y)$ un [[vettore normale]] qualsiasi. Quando $X+Y$ e $X-Y$ sono [[indipendenti]]?',
+        indizi: ['Congiuntamente normale, e le due nuove variabili sono lineari.', 'Covarianza nulla.'],
+        passi: ['$\\text{Cov}(X+Y,X-Y)=\\text{Var}(X)-\\text{Var}(Y)$.', 'I termini misti si cancellano.'], ris: 'Se e solo se $\\text{Var}(X)=\\text{Var}(Y)$.', trap: 'La covarianza tra $X$ e $Y$ non conta: non serve che siano indipendenti.' },
+      { m: 'chi', titolo: 'Due quadrati nascosti', fonte: 'Esercizio classico',
+        testo: 'Siano $X_1,\\dots,X_4$ i.i.d. $N(0,1)$. Trovare la legge di [[$\\frac{(X_1+X_2)^2}2+\\frac{(X_3-X_4)^2}2$]].',
+        indizi: ['Somma di quadrati: chiediti se dentro ci sono $N(0,1)$ indipendenti.'],
+        passi: ['$\\frac{X_1+X_2}{\\sqrt2}\\sim N(0,1)$ e $\\frac{X_3-X_4}{\\sqrt2}\\sim N(0,1)$.', 'Dipendono da variabili diverse: indipendenti.'], ris: '$\\chi^2_2$, cioè $\\text{Exp}\\left(\\frac12\\right)$.', trap: 'I gradi di libertà contano i quadrati indipendenti, non le $X_i$ usate.' },
+      { m: 'cong', titolo: 'Il segno che cambia lontano', fonte: 'Controesempio classico',
+        testo: 'Sia $X\\sim N(0,1)$ e $c>0$. Si ponga [[$Y=X$ se $|X|\\le c$ e $Y=-X$ se $|X|>c$]]. $Y$ è normale? E [[il vettore $(X,Y)$]]?',
+        indizi: ['Costruzione a mano, non lineare.', 'Normali una per una non vuol dire normali insieme: prova una combinazione.'],
+        passi: ['La densità di $X$ è pari, quindi $Y\\sim N(0,1)$.', '$X+Y=2X\\mathbf 1_{\\{|X|\\le c\\}}$ è limitata e non costante.', 'Una normale non costante non è mai limitata.'], ris: '$Y$ sì, $(X,Y)$ no.', trap: 'Per smentire basta **una** combinazione lineare non normale.' },
+      { m: 'ind', titolo: 'Due combinazioni in tre variabili', fonte: 'Slide di De Santis, lezione 14, esercizio 2',
+        testo: 'Sia $X\\sim N_3(\\mu,\\Sigma)$ con $$\\Sigma=\\begin{pmatrix}2&0&1\\\\0&1&0\\\\1&0&3\\end{pmatrix}$$ Posti $U=X_1+X_2$ e $V=X_2-X_3$, stabilire se sono [[indipendenti]].',
+        indizi: ['Lineari in $X$: basta $\\text{Cov}(U,V)$.'],
+        passi: ['$\\text{Cov}(U,V)=\\Sigma_{12}-\\Sigma_{13}+\\Sigma_{22}-\\Sigma_{23}$.', '$=0-1+1-0=0$.', '$(U,V)$ è congiuntamente normale.'], ris: 'Sì, sono indipendenti.', trap: 'La media $\\mu$ non serve per l’indipendenza.' },
+      { m: 'deg', titolo: 'Tre variabili, due libere', fonte: 'Esercizio classico',
+        testo: 'Siano $X,Y$ i.i.d. $N(0,1)$. Il vettore [[$(X,\\,Y,\\,X-Y)$]] è normale? [[Ha una densità in $\\R^3$]]?',
+        indizi: ['La terza componente è combinazione delle prime due.', 'Densità se e solo se $\\det\\Sigma\\ne0$.'],
+        passi: ['È immagine lineare di $(X,Y)$: è normale.', '$a=(1,-1,-1)$ dà $a^TX=0$ q.c.: $\\Sigma$ è singolare.', 'Vive in un piano, che ha volume $0$.'], ris: 'È normale, ma non ha densità.', trap: 'Normale non vuol dire “con densità”.' }
+    ]
+  };
+
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function tex(s, d) {
     var m = Object.assign({}, (window.$docsify && window.$docsify.katexMacros) || { '\\R': '\\mathbb{R}', '\\dd': '\\,\\mathrm{d}' });
