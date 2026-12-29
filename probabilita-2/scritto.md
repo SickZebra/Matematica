@@ -35,7 +35,7 @@ La prima traccia della palestra, letta parola per parola.
 
 | Scalino | Quando | Riconosci |
 |---|---|---|
-| 1. Borel–Cantelli e legge 0-1 | 30–31 dicembre | termine o serie, indipendenti o no |
+| [1. Borel–Cantelli e legge 0-1](/probabilita-2/scalino-1.md) | 30–31 dicembre | termine o serie, indipendenti o no |
 | 2. Densità congiunte e cambio di variabile | 1–2 gennaio | dominio, jacobiano, casi |
 | 3. Valore atteso condizionato | 3–4 gennaio | densità, congelamento, modello a due piani |
 | 4. Vettori gaussiani | 5–6 gennaio | matrice, indipendenza, condizionamento |
