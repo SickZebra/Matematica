@@ -4,7 +4,7 @@ Scritto del **14 gennaio 2027**. L'obiettivo: leggere la traccia e sapere subito
 
 ## 🏋️ Leggi la traccia
 
-Leggi, scegli il metodo, poi guarda quali parole lo dicevano. Le tracce vengono da scritti veri di Padova e Pisa e dagli esercizi nelle slide del prof. De Santis. I testi sono riformulati, i dati sono quelli originali.
+Leggi, scegli il metodo, poi guarda quali parole lo dicevano. Sono 35 tracce, da scritti veri di Padova, Pisa, Roma Tre, Cambridge e MIT e dagli esercizi nelle slide del prof. De Santis. I testi sono riformulati, i dati sono quelli originali.
 
 <div class="palestra" data-palestra="probabilita-2"></div>
 
@@ -60,3 +60,5 @@ Nei cinque scritti di Padova del 2013 (corso di Calcolo delle Probabilità per M
 > È un'indicazione, non una previsione: è un'altra università. Le martingale non compaiono nelle slide di De Santis, che invece dedicano molto spazio a vettori gaussiani, coupling e catene di Markov. Uno scritto vero del professore vale più di tutto questo.
 
 **Fonti:** [31 gennaio](https://www.math.unipd.it/~daipra/didattica/CP12/310113.pdf), [22 febbraio](https://www.math.unipd.it/~daipra/didattica/CP12/220213.pdf), [8 luglio](https://www.math.unipd.it/~daipra/didattica/CP12/080713.pdf), [4 settembre](https://www.math.unipd.it/~daipra/didattica/CP12/040913.pdf) e [23 settembre](https://www.math.unipd.it/~daipra/didattica/CP12/230913.pdf) 2013 (Padova); [raccolta di Pisa](https://web.dm.unipi.it/trevisan/teaching/269AA/269AA-raccolta.pdf).
+
+**Altri scritti con soluzioni:** [raccolta di Roma Tre](http://www.mat.uniroma3.it/users/caputo/didattica/cp410/raccolta_cp410.html) (circa trenta prove, dal 2006 al 2018), [domande di Cambridge sulle catene di Markov](https://www.statslab.cam.ac.uk/~rrw1/markov/MarkovChainTriposQuestions.pdf), [Padova 2001](https://www.math.unipd.it/~daipra/didattica/modB01/).
