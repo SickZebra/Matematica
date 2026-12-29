@@ -42,7 +42,7 @@ La prima traccia della palestra, letta parola per parola.
 | [5. Limiti: LGN, caratteristiche, TLC](/probabilita-2/scalino-5.md) | 7–9 gennaio | somma, media o massimo |
 | [6. Catene di Markov](/probabilita-2/scalino-6.md) | 10–11 gennaio | classi, assorbimento, invariante |
 | [7. Coupling e approssimazione di Poisson](/probabilita-2/scalino-7.md) | 12 gennaio, mattina | distanza o dominazione |
-| Simulazione completa a tempo | 12 pomeriggio e 13 gennaio | tutto mescolato |
+| [Simulazione completa a tempo](/probabilita-2/simulazione.md) | 12 pomeriggio e 13 gennaio | tutto mescolato |
 
 ## 📊 Che cosa esce davvero
 

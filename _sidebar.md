@@ -83,6 +83,7 @@
     - [🎯 Scalino 5: limiti](/probabilita-2/scalino-5.md)
     - [🎯 Scalino 6: catene di Markov](/probabilita-2/scalino-6.md)
     - [🎯 Scalino 7: coupling e Poisson](/probabilita-2/scalino-7.md)
+    - [⏱️ Simulazione dello scritto](/probabilita-2/simulazione.md)
     - [🧱 Basi di teoria](/probabilita-2/basi-teoria.md)
     - [✅ Esami svolti](/probabilita-2/esami-svolti.md)
     - [🏋️ Esercizi simili](/probabilita-2/esami-simili.md)
