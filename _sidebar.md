@@ -75,6 +75,7 @@
     - [📄 Formulario](/matlab/formulario.md)
   - Probabilità II
     - [📋 Programma](/probabilita-2/)
+    - [🎯 Preparare lo scritto](/probabilita-2/scritto.md)
     - [🧱 Basi di teoria](/probabilita-2/basi-teoria.md)
     - [✅ Esami svolti](/probabilita-2/esami-svolti.md)
     - [🏋️ Esercizi simili](/probabilita-2/esami-simili.md)

@@ -1,0 +1,38 @@
+/* Palestra "Leggi la traccia" (assets/palestra.js) */
+.palestra { font-family: var(--sans); margin: 1.4rem 0 2.4rem; }
+.palestra button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.palestra button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pal-testa { display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pal-punti { display: flex; margin: .2rem 0 .5rem; }
+.pal-punti button { flex: 1; height: 28px; padding: 0 1.5px; border: 0; background: none; }
+.pal-punti button::before { content: ""; display: block; height: 6px; border-radius: 3px; background: var(--card-border); }
+.pal-punti .si::before { background: var(--accent); }
+.pal-punti .no::before { background: var(--giallo); }
+.pal-punti .qui::before { height: 12px; }
+.pal-traccia { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.1rem 1.1rem .8rem; }
+.pal-testo { font-family: var(--serif); font-size: 1.16rem; line-height: 1.75; color: var(--ink); }
+.pal-blocco { display: block; overflow-x: auto; overflow-y: hidden; }
+.pal-traccia small { display: block; margin-top: .7rem; font-size: .82rem; color: var(--muted); }
+.palestra mark { background: none; color: inherit; padding: .1em 0; }
+.palestra mark sup { display: none; }
+.svelata mark { background: var(--giallo-velo); box-shadow: inset 0 -2px 0 var(--giallo); border-radius: 3px; padding: .1em .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.svelata mark sup { display: inline; font: 700 .68em var(--sans); color: var(--giallo); margin-left: .2em; }
+.palestra .pal-domanda { font-size: 1.12rem; font-weight: 700; color: var(--ink); margin: 1.1rem 0 .6rem; }
+.pal-metodi { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .5rem; }
+.pal-metodi button { min-height: 48px; padding: .6rem .9rem; text-align: left; font-weight: 600; background: var(--accent-soft); color: var(--accent); border: 1px solid transparent; border-radius: 10px; }
+.pal-metodi button:hover { border-color: var(--accent); }
+.palestra .pal-err { color: var(--ink); margin: 0 0 .8rem; }
+.palestra h4 { margin: 1rem 0 .3rem; font-size: 1rem; }
+.palestra ol { margin: .2rem 0 .8rem; padding-left: 1.5rem; }
+.palestra li { margin: .45rem 0; line-height: 1.55; }
+.pal-indizi li::marker { color: var(--giallo); font-weight: 700; }
+.palestra details { border: 1px solid var(--card-border); border-radius: 12px; padding: .2rem 1rem; }
+.palestra summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--accent); cursor: pointer; }
+.palestra details p { overflow-x: auto; overflow-y: hidden; }
+.pal-trap { color: var(--ink); }
+.pal-trap strong:first-child { color: var(--giallo); }
+.pal-nav { display: flex; gap: .5rem; margin-top: 1rem; }
+.pal-nav button { flex: 1; min-height: 46px; background: none; border: 1px solid var(--card-border); border-radius: 10px; font-weight: 600; }
+.pal-nav button:disabled { opacity: .4; cursor: default; }
+.pal-nav .pal-avanti { background: var(--s); border-color: var(--s); color: #fff; }
+.video-studio { display: block; width: 100%; max-width: 520px; margin: 1rem auto; border-radius: 14px; background: #f7f8f3; }
