@@ -2,9 +2,9 @@
 
 | CFU | Codice | Data appello | Utile anche per |
 |---|---|---|---|
-| 6 | 1051922 | da fissare | — |
+| 6 | 1051922 | 14 gennaio 2027 (scritto) | — |
 
-**Materiale:** [🧱 Basi di teoria](/probabilita-2/basi-teoria.md) · [✅ Esami svolti](/probabilita-2/esami-svolti.md) · [🏋️ Esercizi simili](/probabilita-2/esami-simili.md) · [📄 Formulario](/probabilita-2/formulario.md)
+**Materiale:** [🎯 Preparare lo scritto](/probabilita-2/scritto.md) · [🧱 Basi di teoria](/probabilita-2/basi-teoria.md) · [✅ Esami svolti](/probabilita-2/esami-svolti.md) · [🏋️ Esercizi simili](/probabilita-2/esami-simili.md) · [📄 Formulario](/probabilita-2/formulario.md)
 
 > [!NOTE]
 > Programma ricostruito sulle **slide delle lezioni 1–22** del prof. Emilio De Santis (mancano le lezioni 3, 4, 16 e 19: se le carichi, le aggiungo). La teoria segue le lezioni in **34 mattoncini** divisi in 9 parti, più tre complementi; ci sono **32 esercizi** svolti e il formulario. Parti dal [percorso dei mattoncini](/probabilita-2/basi-teoria.md).

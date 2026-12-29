@@ -13,6 +13,7 @@ Ruolo: docente e tutor universitario di Matematica. Lingua: italiano.
   - I colori passano da `--accent`, `--accent-soft`, `--card-bg`, `--card-border`, `--muted`, che cambiano con la materia (`data-materia`): non scrivere colori fissi.
   - Le emoji a inizio titolo o link (🧱 ✅ 🏋️ 📄 …) nei file Markdown diventano icone da sole: lasciale come sono.
   - Una materia nuova vuole: la voce in `index.html`, un colore in `tema.css` (chiaro e scuro) e un disegno in `motivi.js`.
+- `assets/palestra.js` e `assets/palestra.css`: palestra "Leggi la traccia" (tracce, indizi `[[...]]`, metodo) usata in `probabilita-2/scritto.md`. `assets/video/`: video brevi.
 - `assets/vendor/`: librerie (KaTeX, Docsify e plugin) servite dal sito, senza CDN. Per aggiornarne una segui `assets/vendor/README.md`.
 - `_sidebar.md`: menu laterale (va aggiornato se si aggiungono pagine).
 - Una cartella per esame (`analisi-2/`, `algebra-1/`, …) con:
