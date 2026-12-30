@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="assets/studio-app.css">
   <link rel="stylesheet" href="assets/tema.css">
   <link rel="stylesheet" href="assets/palestra.css">
+  <link rel="stylesheet" href="assets/interfaccia.css">
+  <script src="assets/aspetto.js"></script>
 </head>
 <body>
   <div id="app">Caricamento…</div>
@@ -48,7 +50,25 @@
         { slug: "matlab",                  nome: "Matlab",                  cfu: 3,  codice: "AAF1299",  data: null },
         { slug: "probabilita-2",           nome: "Probabilità II",          cfu: 6,  codice: "1051922",  data: "2027-01-14" },
         { slug: "storia-della-matematica", nome: "Storia della matematica", cfu: 6,  codice: "1051921",  data: null }
-      ]
+      ],
+      // Percorsi verso un appello: compaiono nella Home, nella pagina della materia e in cima alle pagine elencate.
+      // p: nome del file senza .md; dal / al: "AAAA-MM-GG"
+      percorsi: {
+        "probabilita-2": {
+          nome: "Verso lo scritto",
+          guida: { p: "scritto", titolo: "Leggi la traccia, trova il metodo" },
+          tappe: [
+            { p: "scalino-1", titolo: "Borel–Cantelli e legge 0-1", dal: "2026-12-30", al: "2026-12-31" },
+            { p: "scalino-2", titolo: "Densità congiunte e cambio di variabile", dal: "2027-01-01", al: "2027-01-02" },
+            { p: "scalino-3", titolo: "Valore atteso condizionato", dal: "2027-01-03", al: "2027-01-04" },
+            { p: "scalino-4", titolo: "Vettori gaussiani", dal: "2027-01-05", al: "2027-01-06" },
+            { p: "scalino-5", titolo: "Limiti: grandi numeri, caratteristiche, TLC", dal: "2027-01-07", al: "2027-01-09" },
+            { p: "scalino-6", titolo: "Catene di Markov", dal: "2027-01-10", al: "2027-01-11" },
+            { p: "scalino-7", titolo: "Coupling e approssimazione di Poisson", dal: "2027-01-12", al: "2027-01-12" },
+            { p: "simulazione", titolo: "Simulazione dello scritto", dal: "2027-01-12", al: "2027-01-13" }
+          ]
+        }
+      }
     };
 
     window.$docsify = {
@@ -95,6 +115,7 @@
   <script src="assets/motivi.js"></script>
   <script src="assets/tema.js"></script>
   <script src="assets/studio-app.js"></script>
+  <script src="assets/percorso.js"></script>
   <script src="assets/animazioni.js"></script>
   <script src="assets/animazioni-scene.js"></script>
   <script src="assets/palestra.js"></script>

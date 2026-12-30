@@ -16,7 +16,7 @@
   var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
   function palette() {
-    return darkMQ.matches ? {
+    return (window.Aspetto ? window.Aspetto.scuro() : darkMQ.matches) ? {
       dark: true, bg: '#1b1e25', fg: '#e6e9ef', muted: '#9aa3b2', grid: '#262a33', axis: '#596173',
       blue: '#8fb3ff', orange: '#ff9f6b', green: '#5cc28b', gold: '#e0b050', purple: '#b69cff',
       red: '#ff7b7b', teal: '#4fd1c5', pink: '#f28cc4'
@@ -644,7 +644,8 @@ SP.legend = function (items) { this.legendItems = items; this.drawLegend(); };
     }
   }
   function onTheme() { window.STUDIO_ANIM.attive.forEach(function (s) { s.redraw(); }); }
-  if (darkMQ.addEventListener) darkMQ.addEventListener('change', onTheme);
+  if (window.Aspetto) window.Aspetto.quando(onTheme);
+  else if (darkMQ.addEventListener) darkMQ.addEventListener('change', onTheme);
   else if (darkMQ.addListener) darkMQ.addListener(onTheme);
 
   window.STUDIO_ANIM.util = { num: num, tnum: tnum, tex: tex, rgba: rgba, mix: mix, clamp: clamp, niceStep: niceStep };
