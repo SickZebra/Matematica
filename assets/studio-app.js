@@ -84,7 +84,7 @@
   }
 
   /* ───────── 1. Barra in alto e indice della pagina ───────── */
-  var bar, tabs, heads = [], current = null, curPath = '/';
+  var bar, tabs, lato, heads = [], current = null, curPath = '/';
 
   function buildChrome() {
     var content = $('.content');
@@ -92,6 +92,7 @@
     bar = make('div', '',
       '<button type="button" class="st-ic" data-a="menu" aria-label="Menu delle materie"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
       '<button type="button" class="st-now" data-a="indice" aria-label="Indice della pagina"><span></span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button>' +
+      '<button type="button" class="st-ic st-aa" data-a="aspetto" aria-label="Testo e tema"><span><small>A</small>A</span></button>' +
       '<button type="button" class="st-ic" data-a="cerca" aria-label="Cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>' +
       '<i class="st-read"></i>');
     bar.id = 'st-bar';
@@ -100,7 +101,8 @@
       var b = e.target.closest('button');
       if (!b) return;
       e.stopPropagation(); // Docsify chiude il menu a ogni tocco sul corpo della pagina
-      if (b.dataset.a === 'menu') { var t = $('.sidebar-toggle'); if (t) t.click(); }
+      if (b.dataset.a === 'menu') { var t = $('.sidebar-toggle'); if (t) t.click(); ricordaMenu(); }
+      if (b.dataset.a === 'aspetto') openLook();
       if (b.dataset.a === 'indice') openIndex();
       if (b.dataset.a === 'cerca') openSearch();
     });
@@ -109,6 +111,17 @@
     tabs.setAttribute('aria-label', 'Pagine della materia');
     document.body.appendChild(tabs);
 
+    lato = make('nav');
+    lato.id = 'st-lato';
+    lato.setAttribute('aria-label', 'Indice della pagina');
+    document.body.appendChild(lato);
+    // Su iPad il menu parte chiuso, così la pagina ha tutta la larghezza; poi vale l'ultima scelta.
+    if (innerWidth > 768) {
+      var m = store.get('studio:menu');
+      document.body.classList.toggle('close', m ? m === 'chiuso' : innerWidth < 1300);
+    }
+    window.addEventListener('resize', function () { paintSide(); track(); });
+
     var side = $('.sidebar');
     if (side) {
       var s = make('button', 'st-side-search', I('cerca') + 'Cerca');
@@ -116,6 +129,36 @@
       s.addEventListener('click', function (e) { e.stopPropagation(); openSearch(); });
       side.insertBefore(s, $('.sidebar-nav', side));
     }
+  }
+
+  function ricordaMenu() {
+    if (innerWidth <= 768) return; // su iPhone il menu copre la pagina: non è una preferenza
+    store.set('studio:menu', document.body.classList.contains('close') ? 'chiuso' : 'aperto');
+    paintSide();
+    track();
+  }
+
+  /* Testo e tema (assets/aspetto.js) */
+  function openLook() {
+    var A = window.Aspetto, body = openSheet('Testo e tema', 'st-aspetto');
+    body.innerHTML = '<div class="as-riga"><b>Grandezza del testo <small></small></b><div class="as-seg"><button type="button" class="a1" data-m="-1" aria-label="Testo più piccolo">A</button><button type="button" class="a3" data-m="1" aria-label="Testo più grande">A</button></div></div>' +
+      '<p class="as-prova">Se $f$ è continua su $[a,b]$, allora ha massimo e minimo.</p>'.replace(/\$([^$]+)\$/g, function (x, t) { return tex(t); }) +
+      '<div class="as-riga"><b>Tema</b><div class="as-seg">' + [['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(function (t) { return '<button type="button" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div></div>';
+    function paint() {
+      $('small', body).textContent = A.percento() + '%';
+      $('[data-m="-1"]', body).disabled = A.misura() === 0;
+      $('[data-m="1"]', body).disabled = A.misura() === A.misure - 1;
+      $$('[data-t]', body).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === A.tema()); });
+    }
+    body.onclick = function (e) {
+      var b = e.target.closest('button');
+      if (!b || !(b.dataset.m || b.dataset.t)) return;
+      var h = current; // cambiando grandezza si resta sulla sezione che si stava leggendo
+      if (b.dataset.m) { A.misura(A.misura() + +b.dataset.m); if (h && h.tagName !== 'H1') goTo(h); }
+      if (b.dataset.t) A.tema(b.dataset.t);
+      paint();
+    };
+    paint();
   }
 
   function headText(h) {
@@ -146,6 +189,11 @@
   function openIndex() {
     var body = openSheet('Indice della pagina', 'st-indice');
     if (heads.length < 2) { body.innerHTML = '<p class="st-muted">Questa pagina è breve: non ha un indice.</p>'; return; }
+    var now = fillIndex(body, function (h) { closeSheet(); goTo(h); });
+    if (now) body.scrollTop = Math.max(0, now.offsetTop - body.clientHeight / 2);
+  }
+  // Elenco dei titoli della pagina; restituisce la voce della sezione corrente
+  function fillIndex(body, go) {
     var many = heads.filter(function (h) { return h.tagName === 'H3'; }).length > 60;
     var list = make('div', 'st-toc');
     var now = null;
@@ -154,11 +202,32 @@
       var b = make('button', h.tagName === 'H3' ? 'sub' : '', '<span>' + headHtml(h) + '</span>' + markOf(h));
       b.type = 'button';
       if (h === current || (many && current && parentHead(current) === h)) { b.classList.add('on'); now = b; }
-      b.addEventListener('click', function () { closeSheet(); goTo(h); });
+      b.testa = h;
+      b.addEventListener('click', function () { go(h); });
       list.appendChild(b);
     });
     body.appendChild(list);
-    if (now) body.scrollTop = Math.max(0, now.offsetTop - body.clientHeight / 2);
+    return now;
+  }
+  // Indice fisso a destra, quando accanto al testo c'è posto
+  function paintSide() {
+    if (!lato) return;
+    var menu = innerWidth > 768 && !document.body.classList.contains('close') ? $('.sidebar').offsetWidth : 0;
+    var ok = innerWidth - menu >= 1080 && heads.filter(function (h) { return h.tagName === 'H2'; }).length > 2 && !$('#dashboard');
+    document.body.classList.toggle('st-largo', ok);
+    lato.innerHTML = '';
+    if (ok) fillIndex(lato, goTo);
+  }
+  function followSide() {
+    if (!lato.firstChild) return;
+    var on = null;
+    $$('button', lato).forEach(function (b) {
+      var si = b.testa === current;
+      b.classList.toggle('on', si);
+      if (si) on = b;
+    });
+    if (!on && current) { var p = parentHead(current); $$('button', lato).forEach(function (b) { if (b.testa === p) { b.classList.add('on'); on = b; } }); }
+    if (on && (on.offsetTop < lato.scrollTop + 40 || on.offsetTop > lato.scrollTop + lato.clientHeight - 80)) lato.scrollTop = on.offsetTop - lato.clientHeight / 2;
   }
   function parentHead(h) {
     for (var i = heads.indexOf(h); i >= 0; i--) if (heads[i].tagName === 'H2') return heads[i];
@@ -192,7 +261,8 @@
       if (heads[i].getBoundingClientRect().top > 90) break;
       found = heads[i];
     }
-    if (found !== current) { current = found; paintNow(); }
+    if (found !== current) { current = found; paintNow(); followSide(); }
+    if (lato.firstChild) lato.style.setProperty('--lato-y', Math.max(bar.offsetHeight + 20, T.altezza() + 24 - y) + 'px');
     $('.st-read', bar).style.transform = 'scaleX(' + (max > 200 ? Math.min(1, Math.max(0, y / max)) : 0) + ')';
     bar.classList.toggle('scrolled', y > 8);
     var su = y < T.altezza() - 60;
@@ -694,7 +764,7 @@
     Object.keys(o).forEach(function (k) {
       var v = o[k], mine = store.get(k);
       if (k.indexOf('studio:') !== 0 || typeof v !== 'string' || v === mine) return;
-      if (/^studio:(task|check):/.test(k)) { if (v === '1') { store.set(k, v); n++; } return; }
+      if (/^studio:(task|check|tappa):/.test(k)) { if (v === '1') { store.set(k, v); n++; } return; }
       if (/^studio:(card|es):/.test(k)) {
         var a = JSON.parse(v), b = store.json(k);
         if (a && typeof a.t === 'number' && (!b || a.t > b.t)) { store.set(k, v); n++; }
@@ -747,8 +817,10 @@
       paintMaterial(i);
       T.titoli(section());
       T.menu();
+      paintSide();
       suHero = null;
       paintNow();
+      track();
       paintHome();
       var rv = $('#ripasso'), tr = $('#trasferisci');
       if (rv) buildReview(rv, q.materia);

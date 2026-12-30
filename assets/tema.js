@@ -20,12 +20,16 @@
     dimostrazione: '<path d="M7 4.500h12v13a2.500 2.500 0 0 1-2.500 2.500H6M7 4.500A2.500 2.500 0 0 0 4.500 7v1.500H7zM7 4.500v13A2.500 2.500 0 0 1 4.500 20H6M10.500 9h5M10.500 13h5"/>',
     mappa: '<path d="M9 5L3.500 7v12.500L9 17.500l6 2 5.500-2V5L15 7zM9 5v12.500M15 7v12.500"/>',
     info: '<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.2"/>',
+    obiettivo: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12v.1"/>',
+    tempo: '<circle cx="12" cy="13.500" r="7"/><path d="M12 13.500V9.500M9.500 3.500h5"/>',
+    fatto: '<path d="M5.500 12.500l4.500 4.500L18.500 8"/>',
+    avanti: '<path d="M9.500 6l6 6-6 6"/>',
     cerca: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>'
   };
   // Le emoji dei file Markdown diventano icone; quelle non in elenco a inizio titolo spariscono.
   var EMOJI = {
     '📋': 'programma', '🧱': 'teoria', '🏋': 'esercizi', '✅': 'esami', '📄': 'formule', '🃏': 'ripasso', '🏠': 'casa', '📅': 'piano', '📱': 'telefono',
-    '🗂': 'errori', '🎬': 'animazioni', '👁': 'occhio', '💡': 'idea', '📜': 'dimostrazione', '🗺': 'mappa', '📌': 'info'
+    '🗂': 'errori', '🎬': 'animazioni', '👁': 'occhio', '💡': 'idea', '📜': 'dimostrazione', '🗺': 'mappa', '📌': 'info', '🎯': 'obiettivo', '⏱': 'tempo'
   };
   function icona(n) { return '<svg class="st-i" viewBox="0 0 24 24" aria-hidden="true">' + P[n] + '</svg>'; }
 
@@ -55,7 +59,7 @@
         f.textContent = m[1];
         n.nodeValue = n.nodeValue.slice(m[0].length - 1);
         n.parentNode.insertBefore(f, n);
-      } else if (h.tagName === 'H3' && (m = n.nodeValue.match(/^\s*(Esercizio\s+\d+)\s*(⭐*)\s*/))) {
+      } else if (h.tagName === 'H3' && (m = n.nodeValue.match(/^\s*((?:Esercizio|Modello|Prova)\s+\d+)\s*(⭐*)\s*/))) {
         f = document.createElement('span');
         f.className = 'es-n';
         f.innerHTML = m[1] + (m[2] ? difficolta(m[2].length) : '') + '<span class="sep"> · </span>';
@@ -66,7 +70,18 @@
     });
     section.querySelectorAll('summary, p a, li a, td a').forEach(deEmoji);
   }
-  function menu() { document.querySelectorAll('.sidebar-nav a').forEach(deEmoji); }
+  function menu() {
+    document.querySelectorAll('.sidebar-nav a').forEach(deEmoji);
+    // Ogni materia nel menu ha il suo colore
+    document.querySelectorAll('.sidebar-nav li.level-2').forEach(function (li) {
+      var a = li.querySelector('a'), m = a && (a.getAttribute('href') || '').match(/^#\/([^/]+)\//);
+      if (!m || li.hasAttribute('data-materia')) return;
+      li.setAttribute('data-materia', m[1]);
+      var t = document.createElement('span');
+      t.className = 'tinta';
+      li.insertBefore(t, li.firstChild);
+    });
+  }
 
   // Colore della pagina, anche per la barra di stato di iPhone e iPad.
   function colore(slug) {

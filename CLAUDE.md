@@ -13,6 +13,9 @@ Ruolo: docente e tutor universitario di Matematica. Lingua: italiano.
   - I colori passano da `--accent`, `--accent-soft`, `--card-bg`, `--card-border`, `--muted`, che cambiano con la materia (`data-materia`): non scrivere colori fissi.
   - Le emoji a inizio titolo o link (🧱 ✅ 🏋️ 📄 …) nei file Markdown diventano icone da sole: lasciale come sono.
   - Una materia nuova vuole: la voce in `index.html`, un colore in `tema.css` (chiaro e scuro) e un disegno in `motivi.js`.
+- `assets/aspetto.js`: pulsante Aa (grandezza del testo, tema chiaro/scuro/automatico). Va caricato in `<head>` dopo i CSS. Nei CSS usa sempre `@media (prefers-color-scheme: …)` al primo livello: lo script forza quella regola quando il tema è scelto a mano.
+- `assets/percorso.js`: prossimo esame nella Home e tappe verso un appello, da `STUDIO.percorsi` in `index.html` (pagine, titoli, date). Se cambiano le date in `scritto.md`, aggiorna anche quelle. `assets/interfaccia.css`: menu laterale, indice a lato, prossimo esame, percorso.
+- Un file nuovo in `assets/` va aggiunto anche all'elenco in `sw.js`, aumentando il numero di `CACHE`.
 - `assets/palestra.js` e `assets/palestra.css`: palestra "Leggi la traccia" (tracce, indizi `[[...]]`, metodo) usata in `probabilita-2/scritto.md`. `assets/video/`: video brevi.
 - `assets/vendor/`: librerie (KaTeX, Docsify e plugin) servite dal sito, senza CDN. Per aggiornarne una segui `assets/vendor/README.md`.
 - `_sidebar.md`: menu laterale (va aggiornato se si aggiungono pagine).

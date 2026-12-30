@@ -6,12 +6,14 @@
 2. Tocca **Condividi** (il quadrato con la freccia) → **Aggiungi alla schermata Home**.
 3. Si apre a schermo intero come un'app. Dopo la prima visita funziona anche **senza connessione**.
 
-Il tema chiaro o scuro segue automaticamente le impostazioni del telefono.
+Il tema chiaro o scuro segue le impostazioni del telefono. Con il pulsante **Aa** in alto puoi sceglierlo tu e cambiare la **grandezza del testo**.
 
 ## Orientarsi nelle pagine
 
 - **Barra in alto:** mostra la sezione che stai leggendo. Toccala per aprire l'**indice della pagina**. ☰ apre il menu delle materie, la lente la ricerca.
 - **Schede in basso:** Programma, Teoria, Esercizi, Esami e Formule della materia in cui sei. Si nascondono mentre leggi e tornano appena scorri verso l'alto.
+- **iPad:** ☰ apre e chiude il menu, e il sito ricorda come l'hai lasciato. In orizzontale, con il menu chiuso, l'indice della pagina resta a destra del testo.
+- **Prossimo esame:** la Home mostra i giorni che mancano e la tappa da cui ripartire. In fondo a ogni tappa tocca **Segna la tappa come completata**.
 - **Riprendi:** quando riapri una pagina ti propone di tornare al punto in cui eri. La Home ricorda le ultime tre pagine.
 - **Ricerca:** cerca in tutte le materie e mostra per primi le definizioni e i teoremi. Se sei dentro una materia puoi limitarla a quella.
 
@@ -22,7 +24,7 @@ Il tema chiaro o scuro segue automaticamente le impostazioni del telefono.
 
 ## Portare i progressi da iPhone a iPad
 
-Spunte, esercizi segnati, carte e posizione di lettura restano sul dispositivo. Per averli anche sull'altro, copia il codice qui e incollalo lì. I progressi si **uniscono**: niente di quello che c'è già viene cancellato.
+Spunte, tappe, esercizi segnati, carte e posizione di lettura restano sul dispositivo. Per averli anche sull'altro, copia il codice qui e incollalo lì. I progressi si **uniscono**: niente di quello che c'è già viene cancellato.
 
 <div id="trasferisci"></div>
 

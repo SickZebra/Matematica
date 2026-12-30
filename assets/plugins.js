@@ -126,8 +126,9 @@
   /* ───────── 3. Dashboard nella Home ───────── */
   function countdown(dateStr) {
     if (!dateStr) return { txt: 'Data da fissare', cls: 'muted' };
-    var d = new Date(dateStr + 'T09:00:00');
-    var days = Math.ceil((d - new Date()) / 86400000);
+    var d = new Date(dateStr + 'T00:00:00'), oggi = new Date();
+    oggi.setHours(0, 0, 0, 0);
+    var days = Math.round((d - oggi) / 86400000);
     var fmt = d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
     if (days < 0) return { txt: fmt + ' · passato', cls: 'muted' };
     if (days === 0) return { txt: 'OGGI!', cls: 'urgent' };
@@ -149,11 +150,12 @@
   }
 
   function buildDashboard(el) {
-    var esami = (window.STUDIO && window.STUDIO.esami) || [];
+    // Prima gli esami con una data, dal più vicino
+    function peso(e) { return e.data && countdown(e.data).txt.indexOf('passato') < 0 ? e.data : '9'; }
+    var esami = ((window.STUDIO && window.STUDIO.esami) || []).slice().sort(function (a, b) { return peso(a) < peso(b) ? -1 : peso(a) > peso(b) ? 1 : 0; });
     var cfuTot = esami.reduce(function (s, e) { return s + e.cfu; }, 0);
     el.innerHTML =
-      '<div class="dash-summary"><span><b>' + esami.length + '</b> esami da preparare</span>' +
-      '<span><b>' + cfuTot + '</b> CFU</span><span id="dash-global">…</span></div>' +
+      '<div class="dash-summary"><h2>Le tue materie</h2><span><b>' + esami.length + '</b> esami · <b>' + cfuTot + '</b> CFU<span id="dash-global"></span></span></div>' +
       '<div class="cards">' + esami.map(function (e) {
         var c = countdown(e.data);
         return '<a class="card" data-materia="' + e.slug + '" href="#/' + e.slug + '/">' + (window.Motivi ? window.Motivi(e.slug) : '') +
@@ -180,7 +182,7 @@
         .then(function () {
           if (--pending === 0) {
             var g = document.getElementById('dash-global');
-            if (g) g.innerHTML = '<b>' + Math.round(100 * tot.cfuDone / cfuTot) + '%</b> avanzamento pesato sui CFU';
+            if (g) g.innerHTML = ' · <b>' + Math.round(100 * tot.cfuDone / cfuTot) + '%</b> del programma';
           }
         });
     });
