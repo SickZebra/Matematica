@@ -28,19 +28,20 @@
 /* ───────── Testata: il disegno sfuma prima del titolo ───────── */
 #st-hero .motivo { -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 62%); mask-image: linear-gradient(to right, transparent 8%, #000 62%); }
 #st-hero .in { min-height: 200px; }
-#st-hero h1 { max-width: 7.4em; }
+#st-hero h1, #st-hero.casa h1 { max-width: 7.4em; }
 #st-hero .giu { max-width: min(30em, 66%); }
 #st-hero:not(.casa) .motivo { width: 220px; height: 220px; margin-top: -92px; right: -44px; }
 #st-hero.casa .in { min-height: 320px; }
-#st-hero.casa .motivo { width: 290px; height: 290px; }
+#st-hero.casa .motivo { width: 240px; height: 240px; right: -56px; }
 @media (min-width: 48em) {
   #st-hero .in { min-height: 230px; }
   #st-hero:not(.casa) .motivo { width: 250px; height: 250px; margin-top: -106px; right: 4px; }
   #st-hero h1 { max-width: 11em; }
+  #st-hero.casa h1 { max-width: 8.5em; }
   body:not(.close) #st-hero:not(.casa) .motivo { right: -40px; }
   body:not(.close) #st-hero h1 { max-width: 8em; }
   #st-hero.casa .in { min-height: 340px; }
-  #st-hero.casa .motivo { width: 330px; height: 330px; }
+  #st-hero.casa .motivo { width: 330px; height: 330px; right: 0; }
 }
 
 /* ───────── Menu laterale ───────── */
@@ -66,7 +67,7 @@
 .sidebar-nav li.level-2 > .tinta::after { content: ""; width: 10px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.85); box-shadow: 0 5px 0 -.5px rgba(255,255,255,.55); transform: translateY(-3px); }
 .sidebar-nav li.level-2 > ul { margin: 6px -26px 4px -24px !important; padding: 0 0 0 12px !important; border-left: 2px solid var(--s-line); }
 .sidebar-nav li.level-2 li { margin: 0 !important; padding: 0 !important; }
-.sidebar-nav li.level-2 li > a { min-height: 42px; padding: 6px 10px !important; border-radius: 9px; font-weight: 500; line-height: 1.3; white-space: normal; }
+.sidebar-nav li.level-2 li > a { background-image: none !important; min-height: 42px; padding: 6px 10px !important; border-radius: 9px; font-weight: 500; line-height: 1.3; white-space: normal; }
 .sidebar-nav li.level-2 li::before, .sidebar-nav li.level-2 li::after, .sidebar-nav li.level-2 li > a::before, .sidebar-nav li.level-2 li > a::after { content: none !important; }
 .sidebar-nav li.level-2 li.active > a { background: var(--s-tint); font-weight: 700; }
 @media (hover: hover) { .sidebar-nav li.level-2 li > a:hover, .sidebar-nav > ul > li > p > a:hover { background: var(--s-tint); } }
