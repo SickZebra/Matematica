@@ -15,6 +15,7 @@ Ruolo: docente e tutor universitario di Matematica. Lingua: italiano.
   - Una materia nuova vuole: la voce in `index.html`, un colore in `tema.css` (chiaro e scuro) e un disegno in `motivi.js`.
 - `assets/aspetto.js`: pulsante Aa (grandezza del testo, tema chiaro/scuro/automatico). Va caricato in `<head>` dopo i CSS. Nei CSS usa sempre `@media (prefers-color-scheme: …)` al primo livello: lo script forza quella regola quando il tema è scelto a mano.
 - `assets/percorso.js`: prossimo esame nella Home e tappe verso un appello, da `STUDIO.percorsi` in `index.html` (pagine, titoli, date). Se cambiano le date in `scritto.md`, aggiorna anche quelle. `assets/interfaccia.css`: menu laterale, indice a lato, prossimo esame, percorso.
+- `assets/video.js` e `assets/video.css`: video spiegazioni. Una riga in `DATI` per ogni video, collegata alla sezione tramite il suo numero; il pulsante sotto il titolo e la pagina `video.md` si creano da soli. File in `assets/video/<materia>/`, 864×1080, circa 4 MB l'uno (GitHub Pages regge circa 1 GB in tutto), con copertina `.jpg` dello stesso nome. Se rinumeri le sezioni di `basi-teoria.md`, aggiorna anche `DATI`.
 - Un file nuovo in `assets/` va aggiunto anche all'elenco in `sw.js`, aumentando il numero di `CACHE`.
 - `assets/palestra.js` e `assets/palestra.css`: palestra "Leggi la traccia" (tracce, indizi `[[...]]`, metodo) usata in `probabilita-2/scritto.md`. `assets/video/`: video brevi.
 - `assets/vendor/`: librerie (KaTeX, Docsify e plugin) servite dal sito, senza CDN. Per aggiornarne una segui `assets/vendor/README.md`.

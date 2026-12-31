@@ -3,13 +3,13 @@
      non risponde entro NET_TIMEOUT (metro, aula con segnale debole) usa la copia salvata.
    - Alla prima installazione scarica tutte le pagine elencate in _sidebar.md, così
      funzionano offline anche quelle mai aperte. */
-const CACHE = 'studio-v17';
+const CACHE = 'studio-v18';
 const NET_TIMEOUT = 3000;
 const CORE = ['./', 'index.html', 'assets/plugins.js', 'assets/rimandi.js', 'assets/animazioni.js', 'assets/animazioni-scene.js', 'assets/studio.css', 'manifest.webmanifest',
   'README.md', '_sidebar.md', 'piano-esami.md', 'registro-errori.md', 'come-usare.md',
   'assets/icon-180.png', 'assets/icon-512.png'];
 
-const APP = ['assets/studio-app.js', 'assets/studio-app.css', 'assets/tema.js', 'assets/tema.css', 'assets/motivi.js', 'assets/palestra.js', 'assets/palestra.css', 'assets/aspetto.js', 'assets/percorso.js', 'assets/interfaccia.css', 'ripasso.md'];
+const APP = ['assets/studio-app.js', 'assets/studio-app.css', 'assets/tema.js', 'assets/tema.css', 'assets/motivi.js', 'assets/palestra.js', 'assets/palestra.css', 'assets/aspetto.js', 'assets/percorso.js', 'assets/interfaccia.css', 'assets/video.js', 'assets/video.css', 'ripasso.md'];
 // Librerie: la cartella contiene la versione, quindi il contenuto non cambia mai.
 const VENDOR = [
   'assets/vendor/caratteri-1/grotesk.woff2',
@@ -95,6 +95,8 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // I video restano fuori dalla copia offline: pesano troppo, e Safari li chiede a pezzi (Range).
+  if (/\.mp4(\?|$)/.test(e.request.url)) return;
   if (e.request.url.includes('/assets/vendor/')) { // dalla copia salvata, senza aspettare la rete
     e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
