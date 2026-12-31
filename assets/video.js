@@ -26,7 +26,56 @@
       { s: '14', a: '_14-paleyzygmund-e-kochenstone', f: '14-paley-zygmund', t: 'Paley–Zygmund e Kochen–Stone', d: 129 },
       { s: '15', a: '_15-valore-atteso-condizionato', f: '15-valore-atteso-condizionato', t: 'Valore atteso condizionato', d: 128 },
       { s: '16', a: '_16-densità-condizionata-e-varianza-totale', f: '16-densita-condizionata', t: 'Densità condizionata', d: 132 },
-      { s: '17', a: '_17-funzione-generatrice-dei-momenti', f: '17-funzione-generatrice', t: 'Funzione generatrice dei momenti', d: 111 }
+      { s: '17', a: '_17-funzione-generatrice-dei-momenti', f: '17-funzione-generatrice', t: 'Funzione generatrice dei momenti', d: 111 },
+      { s: '18', a: '_18-schede-delle-leggi-notevoli', f: '18-leggi-notevoli', t: 'Le leggi notevoli', d: 130 },
+      { s: '19', a: '_19-legge-debole-e-legge-forte', f: '19-grandi-numeri', t: 'Leggi dei grandi numeri', d: 104 },
+      { s: '20', a: '_20-applicazioni-bernstein-monte-carlo-glivenkocantelli', f: '20-monte-carlo', t: 'Bernstein, Monte Carlo, Glivenko', d: 102 },
+      { s: '21', a: '_21-matrice-di-covarianza', f: '21-matrice-di-covarianza', t: 'Matrice di covarianza', d: 137 },
+      { s: '22', a: '_22-vettori-normali', f: '22-vettori-normali', t: 'Vettori normali', d: 133 },
+      { s: '23', a: '_23-indipendenza-condizionamento-e-cochran', f: '23-indipendenza-e-cochran', t: 'Indipendenza e Cochran', d: 147 },
+      { s: '24', a: '_24-funzione-caratteristica', f: '24-funzione-caratteristica', t: 'Funzione caratteristica', d: 109 },
+      { s: '25', a: '_25-modi-di-convergenza-lévy-e-slutsky', f: '25-modi-di-convergenza', t: 'Modi di convergenza', d: 154 },
+      { s: '26', a: '_26-teorema-del-limite-centrale', f: '26-limite-centrale', t: 'Teorema limite centrale', d: 136 },
+      { s: '27', a: '_27-variazione-totale-e-coupling', f: '27-variazione-totale', t: 'Variazione totale e coupling', d: 122 },
+      { s: '28', a: '_28-approssimazione-di-poisson-e-record', f: '28-poisson-e-record', t: 'Poisson e record', d: 147 },
+      { s: '29', a: '_29-dominazione-stocastica-e-strassen', f: '29-dominazione-stocastica', t: 'Dominazione stocastica', d: 158 },
+      { s: '30', a: '_30-matrici-stocastiche-e-costruzione-della-catena', f: '30-catene-di-markov', t: 'Catene di Markov', d: 110 },
+      { s: '31', a: '_31-tempi-darresto-e-proprietà-di-markov-forte', f: '31-tempi-d-arresto', t: 'Tempi d’arresto e Markov forte', d: 142 },
+      { s: '32', a: '_32-classi-probabilità-di-assorbimento-e-tempi-medi', f: '32-assorbimento', t: 'Classi e assorbimento', d: 109 },
+      { s: '33', a: '_33-distribuzioni-invarianti', f: '33-distribuzioni-invarianti', t: 'Distribuzioni invarianti', d: 114 },
+      { s: '34', a: '_34-periodo-e-convergenza-allequilibrio', f: '34-equilibrio', t: 'Periodo ed equilibrio', d: 136 },
+      { s: 'A1', a: 'a1-martingale', f: '35-martingale', t: 'Martingale', d: 140 },
+      { s: 'A2', a: 'a2-teorema-darresto-e-convergenza-delle-martingale', f: '36-teorema-d-arresto', t: 'Teorema d’arresto', d: 117 },
+      { s: 'A3', a: 'a3-ricorrenza-e-teorema-ergodico-per-le-catene', f: '37-ricorrenza-ergodico', t: 'Ricorrenza e teorema ergodico', d: 136 },
+      { s: '7', a: '_7-indipendenza-e-borelcantelli-ii', f: 'es-infinite-lampadine', t: 'Infinite volte: zero o uno', d: 295, e: 1 },
+      { s: '7', a: '_7-indipendenza-e-borelcantelli-ii', f: 'es-c-e-un-tetto', t: 'C’è un tetto?', d: 235, e: 1 },
+      { s: '7', a: '_7-indipendenza-e-borelcantelli-ii', f: 'es-fughe-dal-tubo', t: 'A zero quasi certamente', d: 239, e: 1 },
+      { s: '7', a: '_7-indipendenza-e-borelcantelli-ii', f: 'es-il-record', t: 'Il record e l’asticella', d: 233, e: 1 },
+      { s: '7', a: '_7-indipendenza-e-borelcantelli-ii', f: 'es-punti-del-supporto', t: 'I punti del supporto', d: 231, e: 1 },
+      { s: '11', a: '_11-valore-atteso-e-teoremi-di-passaggio-al-limite', f: 'es-somma-di-infiniti-termini', t: 'Somma di infiniti termini', d: 230, e: 1 },
+      { s: '15', a: '_15-valore-atteso-condizionato', f: 'es-perche-si-puo-congelare', t: 'Perché si può congelare', d: 207, e: 1 },
+      { s: '15', a: '_15-valore-atteso-condizionato', f: 'es-il-prossimo-record', t: 'Il prossimo record', d: 356, e: 1 },
+      { s: '15', a: '_15-valore-atteso-condizionato', f: 'es-stessa-informazione', t: 'Stessa informazione', d: 214, e: 1 },
+      { s: '15', a: '_15-valore-atteso-condizionato', f: 'es-la-famiglia', t: 'La famiglia che cresce', d: 244, e: 1 },
+      { s: '16', a: '_16-densità-condizionata-e-varianza-totale', f: 'es-la-fetta', t: 'La fetta', d: 301, e: 1 },
+      { s: '16', a: '_16-densità-condizionata-e-varianza-totale', f: 'es-disegna-dividi-media', t: 'Disegna, dividi, media', d: 244, e: 1 },
+      { s: '16', a: '_16-densità-condizionata-e-varianza-totale', f: 'es-la-striscia', t: 'La striscia', d: 201, e: 1 },
+      { s: '19', a: '_19-legge-debole-e-legge-forte', f: 'es-una-moneta-decide-la-media', t: 'Una moneta decide la media', d: 250, e: 1 },
+      { s: '19', a: '_19-legge-debole-e-legge-forte', f: 'es-verso-il-centro-del-cerchio', t: 'Verso il centro del cerchio', d: 230, e: 1 },
+      { s: '22', a: '_22-vettori-normali', f: 'es-la-miscela-non-normale', t: 'La miscela non normale', d: 269, e: 1 },
+      { s: '23', a: '_23-indipendenza-condizionamento-e-cochran', f: 'es-vettori-gaussiani', t: 'Separare due misure', d: 224, e: 1 },
+      { s: '24', a: '_24-funzione-caratteristica', f: 'es-prodotto-infinito-di-curve', t: 'Prodotto infinito di curve', d: 235, e: 1 },
+      { s: '25', a: '_25-modi-di-convergenza-lévy-e-slutsky', f: 'es-somma-di-monete', t: 'Somma di monete', d: 316, e: 1 },
+      { s: '25', a: '_25-modi-di-convergenza-lévy-e-slutsky', f: 'es-due-convergenze', t: 'Due convergenze a confronto', d: 237, e: 1 },
+      { s: '25', a: '_25-modi-di-convergenza-lévy-e-slutsky', f: 'es-sistema-che-dimentica', t: 'Il sistema che dimentica', d: 226, e: 1 },
+      { s: '25', a: '_25-modi-di-convergenza-lévy-e-slutsky', f: 'es-il-massimo', t: 'Il massimo di tante Cauchy', d: 210, e: 1 },
+      { s: '25', a: '_25-modi-di-convergenza-lévy-e-slutsky', f: 'es-le-campane', t: 'Le campane che si stabilizzano', d: 220, e: 1 },
+      { s: '27', a: '_27-variazione-totale-e-coupling', f: 'es-coupling-allo-specchio', t: 'Coupling allo specchio', d: 237, e: 1 },
+      { s: '32', a: '_32-classi-probabilità-di-assorbimento-e-tempi-medi', f: 'es-tre-teste-di-fila', t: 'Tre teste di fila', d: 257, e: 1 },
+      { s: '33', a: '_33-distribuzioni-invarianti', f: 'es-due-isole', t: 'Due isole', d: 227, e: 1 },
+      { s: 'A1', a: 'a1-martingale', f: 'es-un-gioco-equo', t: 'Un gioco equo', d: 223, e: 1 },
+      { s: 'A1', a: 'a1-martingale', f: 'es-il-piu-alto-dei-due', t: 'Il più alto dei due', d: 201, e: 1 },
+      { s: 'A2', a: 'a2-teorema-darresto-e-convergenza-delle-martingale', f: 'es-la-media-che-non-cambia', t: 'La media che non cambia', d: 256, e: 1 }
     ]
   };
   window.STUDIO_VIDEO = { dati: DATI };
@@ -126,7 +175,7 @@
         h.parentNode.insertBefore(bar, h.nextSibling);
       }
       var b = el('button', 'anim-pill video-pill' + (v.e ? '' : ' video-main'),
-        '<i class="video-play" aria-hidden="true"></i>' + (v.e ? '<span>Esercizio svolto:</span> ' + v.t : 'Video <span>' + durata(v.d) + '</span>'));
+        '<i class="video-play" aria-hidden="true"></i>' + (v.e ? '<span>Esercizio:</span> ' + v.t : 'Video <span>' + durata(v.d) + '</span>'));
       b.type = 'button';
       b.setAttribute('aria-label', etichetta(v) + ': ' + v.t + ', ' + durata(v.d));
       b.addEventListener('click', function () { apri(m, i, b); });
