@@ -61,6 +61,10 @@ Ogni volta che nel testo compare il nome di una definizione o di un teorema (per
 
 Viene collegata solo la **prima** occorrenza di ogni termine in ciascuna sezione, così il testo resta leggibile. Funziona anche offline: le pagine di teoria vengono salvate alla prima apertura del sito.
 
+## Video
+
+Sotto il titolo di ogni argomento di Probabilità II c'è il pulsante **Video**: una spiegazione di circa due minuti, con le pause per ragionare. L'elenco completo è nella pagina [🎬 Video](video.md). Serve la connessione.
+
 ## Animazioni interattive
 
 Nei concetti che si capiscono meglio in movimento (gradiente, Lagrange, ritratti di fase, TLC, autovettori, …) sotto il titolo della sezione c'è il pulsante **🎬 Animazione**: si apre a schermo intero con la spiegazione di cosa succede e cosa provare, e sotto il disegno una **legenda** dei colori. **▶︎** la avvia, i cursori cambiano i parametri e i punti con l'alone si trascinano con il dito. Funzionano anche offline. L'elenco completo è nella pagina [🎬 Animazioni](animazioni.md).
